@@ -354,11 +354,6 @@ private fun StepPage(step: TourStep, current: Boolean, more: Int, onShowMe: () -
             Spacer(Modifier.height(18.dp))
             PrismOutlinedButton(onClick = onShowMe, modifier = Modifier.testTag(WHATS_NEW_SHOW_ME_TAG)) { Text(tr(R.string.show_me), color = Color.White) }
         }
-        // 1.8.7.6: the release's last card may end with one quiet line to support Prism (once per release).
-        if (step.support) {
-            Spacer(Modifier.height(18.dp))
-            com.prism.music.ui.support.SupportWhatsNewLine(step.since, current)
-        }
         // 1.8.8: the older releases skipped, folded into one line that opens the Guide (plan-tour.md D7).
         if (more > 0) {
             Spacer(Modifier.height(14.dp))

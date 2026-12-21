@@ -238,7 +238,7 @@ class SmoothScrollingTest {
         showRoot(fastScreen = true)
         assertEquals(1, rowCount())
         // Its explanation is only behind the ⓘ.
-        val info = "What refresh rate Prism asks your screen for"
+        val info = "What refresh rate Everwave asks your screen for"
         assertTrue(compose.onAllNodes(hasText(info, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
         compose.onNode(hasContentDescription("More about $title"), useUnmergedTree = true).performClick()
         compose.waitForIdle()

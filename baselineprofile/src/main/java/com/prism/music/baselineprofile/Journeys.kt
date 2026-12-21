@@ -8,7 +8,7 @@ import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
 
 /** The app these journeys drive: the release build (and the build types the plugin derives from it). */
-const val PACKAGE = "com.prism.music"
+const val PACKAGE = "com.meetsali.everwave"
 
 /**
  * What people do most in Prism, scripted with UI Automator: the screens whose code should be compiled ahead

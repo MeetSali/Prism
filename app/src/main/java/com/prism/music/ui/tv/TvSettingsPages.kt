@@ -273,10 +273,12 @@ fun TvSettingsPlace(nav: TvNav) {
                 say(trp(R.plurals.removed_n_downloads, n))
             },
         ),
-        TvSettingGroup(tr(R.string.about_3), PrismIcons.Info, emptyList()) to listOf(
-            TvSettingRow(TvSetting(tr(R.string.tv_version, BuildConfig.VERSION_NAME)), TvSettingAction.Run {}),
-            TvSettingRow(TvSetting(tr(R.string.check_for_updates)), TvSettingAction.Run { scope.launch { say(runCatching { c.updates.checkNow()?.let { tr(R.string.tv_update_ready, it) } ?: tr(R.string.you_re_up_to_date) }.getOrElse { it.message ?: tr(R.string.you_re_up_to_date) }) } }),
-        ),
+        TvSettingGroup(tr(R.string.about_3), PrismIcons.Info, emptyList()) to buildList {
+            add(TvSettingRow(TvSetting(tr(R.string.tv_version, BuildConfig.VERSION_NAME)), TvSettingAction.Run {}))
+            if (com.prism.music.data.UpdateChecker.ENABLED) {
+                add(TvSettingRow(TvSetting(tr(R.string.check_for_updates)), TvSettingAction.Run { scope.launch { say(runCatching { c.updates.checkNow()?.let { tr(R.string.tv_update_ready, it) } ?: tr(R.string.you_re_up_to_date) }.getOrElse { it.message ?: tr(R.string.you_re_up_to_date) }) } }))
+            }
+        },
     )
     val rows = groups.getOrNull(group)?.second.orEmpty()
     Box(Modifier.fillMaxSize()) {

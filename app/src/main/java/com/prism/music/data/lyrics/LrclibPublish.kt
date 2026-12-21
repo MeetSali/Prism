@@ -249,7 +249,7 @@ class LrclibPublisher(
 
     companion object {
         const val DEFAULT_BASE_URL = "https://lrclib.net"
-        val DEFAULT_USER_AGENT: String = "Prism/${BuildConfig.VERSION_NAME} (https://github.com/Yigder/Prism)"
+        val DEFAULT_USER_AGENT: String = "Everwave/${BuildConfig.VERSION_NAME} (https://github.com/MeetSali/Prism)"
         private val JSON_MEDIA = "application/json; charset=utf-8".toMediaType()
     }
 }

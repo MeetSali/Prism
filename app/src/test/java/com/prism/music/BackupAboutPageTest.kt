@@ -137,8 +137,8 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     private val supported = t(R.string.i_ve_supported_prism)
     private val supporters = t(R.string.supporters)
 
-    /** Debug builds (as the tests are) also have the design gallery's row; 1.8.7.6 adds Support Prism's three. */
-    private val aboutRows = if (BuildConfig.DEBUG) 6 else 5
+    /** Debug builds (as the tests are) also have the design gallery's row; Everwave adds the version/derivation row and removes Support Prism's three. */
+    private val aboutRows = if (BuildConfig.DEBUG) 4 else 3
 
     private fun groupTitles() = compose.onAllNodes(hasTestTag(SettingsTags.GROUP)).fetchSemanticsNodes()
         .map { g -> g.children.first().config[SemanticsProperties.Text].first().text }
@@ -178,25 +178,22 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     @Test fun fourGroupsWithinTheBudgets() {
         show()
         assertBudgets("defaults")
-        assertEquals(listOf(backupGroup, updatesGroup, aboutGroup, diagnosticsGroup), groupTitles())
-        assertEquals(listOf(2, 1, aboutRows, 2), groupSizes())
+        assertEquals(listOf(backupGroup, aboutGroup, diagnosticsGroup), groupTitles())
+        assertEquals(listOf(2, aboutRows, 2), groupSizes())
         assertEquals("nothing differs from how Prism comes", 0, changedRows())
         // No group is named as the page, and none as one of its own rows.
         assertTrue(groupTitles().none { it == SettingsPageId.BACKUP_ABOUT.title })
         for (g in groupTitles()) assertFalse("a group and a row are both \"$g\"", hasRow(g))
-        assertEquals("four groups: the jump chips are there", 1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
-        // Diagnostics is a group like the others: the "More options" fold is gone.
-        assertEquals(0, shown(t(R.string.more_options)))
         // Actions and other screens are Link rows; the one setting is a Switch.
-        for (title in listOf(backUp, restore, check, source, licenses)) assertEquals(title, SettingsTags.ROW_LINK, typeOf(title))
+        for (title in listOf(backUp, restore, t(R.string.app_name), source, licenses)) assertEquals(title, SettingsTags.ROW_LINK, typeOf(title))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(diagnostics))
         // What each says of itself.
-        assertEquals("before any check: the Prism that is installed", installed, valueOf(check))
+        assertEquals(installed, valueOf(t(R.string.app_name)))
         assertEquals(t(R.string.open_on_github), valueOf(source))
         assertEquals(t(R.string.gpl_3_0_or_later), valueOf(licenses))
         // No update is known of: nothing is drawn for one.
         assertEquals(0, compose.onAllNodes(hasTestTag(BACKUP_ABOUT_UPDATE)).fetchSemanticsNodes().size)
-        // The root's line still says which Prism this is.
+        // The root's line still says which Everwave version this is.
         assertTrue(BuildConfig.VERSION_NAME in SettingsPageId.BACKUP_ABOUT.value(stored))
     }
 
@@ -244,7 +241,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue(hasRow(shareLog) && hasRow(clearLog))
         assertEquals(SettingsTags.ROW_LINK, typeOf(shareLog))
         assertEquals(SettingsTags.ROW_LINK, typeOf(clearLog))
-        assertEquals(listOf(2, 1, aboutRows, 4), groupSizes())
+        assertEquals(listOf(2, aboutRows, 4), groupSizes())
         assertBudgets("diagnostics on")
         assertEquals(1, changedRows())
 
@@ -253,7 +250,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertEquals(listOf("$diagnostics: ${t(R.string.on_2)} → ${t(R.string.off)}"), lines)
         until("the reset") { !it.audioDiagnostics }
         assertEquals(0, changedRows())
-        assertEquals(listOf(2, 1, aboutRows, 2), groupSizes())
+        assertEquals(listOf(2, aboutRows, 2), groupSizes())
     }
 
     /** Clearing starts the log again and says so; nothing else on the page changes. */
@@ -272,7 +269,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         var shared = 0
         showContent(share = { shared++ })
         assertEquals("drawing the page shares nothing", 0, shared)
-        assertEquals(listOf(2, 1, aboutRows, 4), groupSizes())
+        assertEquals(listOf(2, aboutRows, 4), groupSizes())
         val at = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(crashedAt))
         assertEquals(tr(R.string.tap_to_share_its_details, at), valueOf(lastCrash))
         tap(lastCrash)
@@ -280,7 +277,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         // With the log on as well: the group's fullest state, six rows.
         tap(diagnostics)
         until("audio_diagnostics") { it.audioDiagnostics }
-        assertEquals(listOf(2, 1, aboutRows, 6), groupSizes())
+        assertEquals(listOf(2, aboutRows, 6), groupSizes())
         assertBudgets("a crash kept, diagnostics on")
         tap(shareLog)
         assertEquals(2, shared)
@@ -288,7 +285,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         tap(forgetCrashes)
         assertFalse(file.exists())
         assertFalse(hasRow(lastCrash) || hasRow(forgetCrashes))
-        assertEquals(listOf(2, 1, aboutRows, 4), groupSizes())
+        assertEquals(listOf(2, aboutRows, 4), groupSizes())
         assertEquals(2, shared)
     }
 
@@ -398,50 +395,22 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertEquals(t(R.string.couldn_t_reach_github_try_again), updateCheckValue(UpdateCheck.Unreachable, null))
     }
 
-    /** A tap asks once, says it is asking, then says what it found; nothing is asked until the tap. */
+    /** With upstream updates disabled in Everwave, the Check for updates row is hidden and nothing is asked. */
     @Test fun checkForUpdatesSaysWhatItFound() {
         var asked = 0
-        val first = CompletableDeferred<Unit>()
-        var answer: () -> String? = { null }
-        showContent(check = { asked++; if (asked == 1) first.await(); answer() })
+        showContent(check = { asked++; null })
         assertEquals("drawing the page asks nothing", 0, asked)
-        assertEquals(installed, valueOf(check))
-
-        tap(check)
-        assertEquals(1, asked)
-        assertEquals(t(R.string.asking_github), valueOf(check))
-        assertTrue("no second ask while the first is out", SemanticsProperties.Disabled in row(check).fetchSemanticsNode().config)
-        first.complete(Unit)
-        compose.waitUntil(5_000) { valueOf(check) == t(R.string.you_re_up_to_date) }
-
-        answer = { "9.9.9" }
-        tap(check)
-        compose.waitUntil(5_000) { valueOf(check) == tr(R.string.prism_is_out_tap_below_to, "9.9.9") }
-
-        answer = { throw java.io.IOException("offline") }
-        tap(check)
-        compose.waitUntil(5_000) { valueOf(check) == t(R.string.couldn_t_reach_github_try_again) }
-        assertEquals(3, asked)
-        assertBudgets("after checking")
+        assertFalse(hasRow(check))
     }
 
-    /** The update itself (Home's card, #201) sits under the Updates group, and the row names it before any tap. */
+    /** With upstream updates disabled in Everwave, no update banner or check row is shown in Backup & about. */
     @Test fun anUpdateIsOfferedUnderItsRow() {
         show()
-        assertEquals(newer, container.updates.available.value?.version)
-        val offer = tr(R.string.prism_is_available, newer)
-        assertEquals(offer, valueOf(check))
-        val card = compose.onNodeWithTag(BACKUP_ABOUT_UPDATE).fetchSemanticsNode()
-        assertEquals("the card's own title too", 2, shown(offer))
-        assertEquals(1, shown(t(R.string.tap_to_update)))
-        // Between Updates and About, in no group's card, as wide as the cards.
-        val cards = compose.onAllNodes(hasTestTag(SettingsTags.GROUP_CARD)).fetchSemanticsNodes()
-        assertTrue(card.boundsInRoot.top >= cards[1].boundsInRoot.bottom && card.boundsInRoot.bottom <= cards[2].boundsInRoot.top)
-        assertEquals(0, compose.onAllNodes(hasTestTag(BACKUP_ABOUT_UPDATE) and hasAnyAncestor(hasTestTag(SettingsTags.GROUP))).fetchSemanticsNodes().size)
-        val drawn = compose.onNode(hasText(t(R.string.tap_to_update)) and hasAnyAncestor(hasTestTag(BACKUP_ABOUT_UPDATE))).fetchSemanticsNode()
-        assertTrue("inside the page's gutters", drawn.boundsInRoot.left >= cards[1].boundsInRoot.left && drawn.boundsInRoot.right <= cards[1].boundsInRoot.right)
-        assertBudgets("an update offered")
-        assertEquals(listOf(2, 1, aboutRows, 2), groupSizes())
+        assertFalse(com.prism.music.data.UpdateChecker.ENABLED)
+        assertNull(container.updates.available.value)
+        assertFalse(hasRow(check))
+        assertEquals(0, compose.onAllNodes(hasTestTag(BACKUP_ABOUT_UPDATE)).fetchSemanticsNodes().size)
+        assertEquals(listOf(2, aboutRows, 2), groupSizes())
     }
 
     // ------------------------------------------------------------------ About
@@ -463,36 +432,12 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue(SettingsIndex.search(t(R.string.take_the_tour)).any { it.page == null && it.title == tour && it.route == Routes.GUIDE })
     }
 
-    /**
-     * 1.8.7.6 (plan-1.8.7.6 §4.1 S1–S3): Support Prism opens Ko-fi in the browser (nothing else leaves the phone), "I've
-     * supported Prism" is off as Prism comes and shows a heart when on, and Supporters opens its own screen. All three
-     * sit first in About, above "Source code", with their words behind the ⓘ.
-     */
+    /** Promotional Support Prism / Supporters rows are removed in Everwave. */
     @Test fun supportPrismsThreeRows() {
         showContent()
-        for (title in listOf(support, supported, supporters)) assertTrue(title, hasRow(title))
-        assertEquals(SettingsTags.ROW_LINK, typeOf(support))
-        assertEquals(SettingsTags.ROW_SWITCH, typeOf(supported))
-        assertEquals(SettingsTags.ROW_LINK, typeOf(supporters))
-        assertEquals("Ko-fi", valueOf(support))
-        // Above Source code, in this order.
-        fun top(title: String) = compose.onAllNodes(hasText(title)).fetchSemanticsNodes().first().boundsInRoot.top
-        assertTrue(top(support) < top(supported) && top(supported) < top(supporters) && top(supporters) < top(source))
-        // Explanations only behind the ⓘ.
-        assertEquals(0, shown(t(R.string.support_prism_info)))
-        assertEquals(0, shown(t(R.string.i_ve_supported_prism_info)))
-        tap(support)
-        assertEquals(listOf("https://ko-fi.com/yigder"), opened)
-        // The switch: off as Prism comes, the listener's word when on.
-        assertFalse(stored.behavior.supported)
-        assertFalse(AppSettings().behavior.supported)
-        tap(supported)
-        until("supported") { it.behavior.supported }
-        tap(supported)
-        until("supported off") { !it.behavior.supported }
-        tap(supporters)
-        compose.waitForIdle()
-        assertEquals(Routes.SUPPORTERS, navController!!.currentDestination?.route)
+        for (title in listOf(support, supported, supporters)) assertFalse(title, hasRow(title))
+        assertTrue(hasRow(source))
+        assertTrue(hasRow(licenses))
     }
 
     /** An empty Supporters list says so in one friendly line, with the way to Ko-fi; a list shows members first. */
@@ -535,7 +480,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue("search lines in groups the page doesn't have: ${lost.map { it.group + " › " + it.title }}", lost.isEmpty())
         fun line(title: String) = lines.single { it.title == title }
         // Every row of the page with default settings has its line, in the group it is drawn in.
-        for ((group, titles) in listOf(backupGroup to listOf(backUp, restore), updatesGroup to listOf(check), aboutGroup to listOf(support, supported, supporters, source, licenses), diagnosticsGroup to listOf(diagnostics, selfTest))) {
+        for ((group, titles) in listOf(backupGroup to listOf(backUp, restore), aboutGroup to listOf(source, licenses), diagnosticsGroup to listOf(diagnostics, selfTest))) {
             for (title in titles) assertEquals(title, group, line(title).group)
         }
         // The rows that follow the log say what to turn on, and stop saying it once that's on.
@@ -550,9 +495,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue(SettingsIndex.search("version").any { it.page == SettingsPageId.BACKUP_ABOUT })
         assertTrue(SettingsIndex.search("github").any { it.title == source })
         assertTrue(SettingsIndex.search("stutter").any { it.title == diagnostics })
-        assertTrue(SettingsIndex.search("ko-fi").any { it.title == support })
-        assertTrue(SettingsIndex.search("donate").any { it.title == support })
-        assertEquals(check, SettingsIndex.search("check for updates").first().title)
+        assertTrue(lines.none { it.title in listOf(support, supported, supporters, check) })
         // Links written before the rework still land: the old page's key, and its groups by their names.
         assertTrue(SettingsPageId.BACKUP_ABOUT.oldGroups.values.all { it in drawn })
         assertEquals(SettingsTarget(SettingsPageId.BACKUP_ABOUT), SettingsMap.resolve("about"))
@@ -567,7 +510,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     @Test fun atLargeTextNothingIsCutOff() {
         keepACrash()
         show(fontScale = 1.5f, over = everything)
-        assertEquals(listOf(2, 1, aboutRows, 6), groupSizes())
+        assertEquals(listOf(2, aboutRows, 6), groupSizes())
         assertBudgets("large text")
         assertNoTextCutOff("font scale 1.5")
     }

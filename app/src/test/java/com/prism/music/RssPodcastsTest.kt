@@ -197,7 +197,7 @@ class RssPodcastsTest {
         RssPodcasts(dir, client).add(url)
         val r = asked.single()
         for (h in listOf("Cookie", "Authorization", "X-Goog-AuthUser", "X-Goog-Visitor-Id", "X-Origin", "Origin", "Referer")) assertNull(h, r.header(h))
-        assertTrue(r.header("User-Agent")!!.startsWith("Prism/"))
+        assertTrue(r.header("User-Agent")!!.startsWith("Everwave/"))
         assertSame(CookieJar.NO_COOKIES, client.cookieJar)
         assertSame(CookieJar.NO_COOKIES, RssGuard.audioClient(network).cookieJar)
         assertEquals(0, RssGuard.audioClient(network).callTimeoutMillis)

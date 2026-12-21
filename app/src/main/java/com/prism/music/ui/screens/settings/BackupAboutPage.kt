@@ -166,7 +166,7 @@ internal fun BackupAboutContent(
     val restore = rememberRestoreFlow()
     // Prism also checks on its own (at most hourly), as Home does; pre-releases are never offered (UpdateChecker).
     val offered by c.updates.available.collectAsState()
-    LaunchedEffect(Unit) { c.updates.check() }
+    LaunchedEffect(Unit) { if (com.prism.music.data.UpdateChecker.ENABLED) c.updates.check() }
     var check by remember { mutableStateOf<UpdateCheck?>(null) }
     // A crash kept on the phone (CrashLog): there to share whether or not diagnostics are on.
     var crashAt by remember { mutableStateOf(CrashLog.lastAt(context)) }
@@ -188,39 +188,10 @@ internal fun BackupAboutContent(
             LinkRow(tr(R.string.back_up), info = tr(R.string.settings_library_replay_sign_in_you), action = true, onClick = backup)
             LinkRow(tr(R.string.restore_from_a_backup), info = tr(R.string.replaces_what_the_backup_holds_then), action = true, onClick = restore)
         }
-        group(tr(R.string.about_updates)) {
-            LinkRow(
-                tr(R.string.check_for_updates), value = updateCheckValue(check, offered?.version),
-                info = tr(R.string.prism_also_checks_on_its_own), enabled = check != UpdateCheck.Asking, action = true,
-            ) {
-                scope.launch {
-                    check = UpdateCheck.Asking
-                    check = runCatching { checkNow() }.fold({ v -> if (v != null) UpdateCheck.Newer(v) else UpdateCheck.Current }, { UpdateCheck.Unreachable })
-                }
-            }
-        }
-        // The update itself, installed from here (#201): the same card as Home's, which needs Home to be a tab.
-        if (offered != null) item(BACKUP_ABOUT_UPDATE) {
-            // The card brings its own 16 dp gutters; the page already has them.
-            Box(
-                Modifier.testTag(BACKUP_ABOUT_UPDATE).layout { measurable, constraints ->
-                    val gutter = 16.dp.roundToPx()
-                    val p = measurable.measure(constraints.copy(minWidth = 0, maxWidth = constraints.maxWidth + 2 * gutter))
-                    layout(constraints.maxWidth, p.height) { p.place(-gutter, 0) }
-                },
-            ) { UpdateBanner(inSettings = true) }
-        }
         // "Your data stays here" was a row that did nothing: its words are the group's ⓘ (§2.7).
         group(tr(R.string.about_3), info = tr(R.string.about_data_info)) {
-            // 1.8.7.6 Support Prism (plan-1.8.7.6 §4.1 S1–S3): Ko-fi opens in the browser, Prism never contacts it; the
-            // switch is the listener's word (nothing checks it) and turns every ask off; the names are shipped in the app.
-            LinkRow(tr(R.string.support_prism), value = KOFI, info = tr(R.string.support_prism_info), external = true) { SupportAsks.openKofi(uri) }
-            SwitchRow(
-                tr(R.string.i_ve_supported_prism), s.behavior.supported, info = tr(R.string.i_ve_supported_prism_info),
-                icon = if (s.behavior.supported) com.prism.music.ui.theme.PrismIcons.Heart else null,
-            ) { c.settings.setSupported(it) }
-            LinkRow(tr(R.string.supporters), value = tr(R.string.supporters_line)) { nav.go(Routes.SUPPORTERS) }
-            // The installed version is the Updates row's value line (and the root's); this one is where Prism comes from.
+            LinkRow(tr(R.string.app_name), value = tr(R.string.prism, BuildConfig.VERSION_NAME), info = tr(R.string.derived_from_prism_notice)) {}
+            // The installed version is shown above; this one is where Everwave's source code lives.
             LinkRow(tr(R.string.source_code), value = tr(R.string.open_on_github), external = true) { runCatching { uri.openUri(SOURCE_URL) } }
             // 1.8.9.6 (S6): the Guide moved to the Settings root (App group), where people looking for help look first.
             LinkRow(tr(R.string.open_source_licenses), value = tr(R.string.gpl_3_0_or_later)) { nav.go(Routes.settings(SettingsSection.LICENSES.key)) }
@@ -304,7 +275,8 @@ internal fun SupportersList(list: Supporters, openKofi: () -> Unit) {
         if (list.isEmpty) {
             com.prism.music.ui.screens.Group(tr(R.string.supporters), info = tr(R.string.supporters_info)) {
                 Box(Modifier.testTag(SupportersTags.EMPTY)) { com.prism.music.ui.screens.Note(tr(R.string.supporters_empty)) }
-                com.prism.music.ui.screens.Item(tr(R.string.support_prism), KOFI, onClick = openKofi) {
+                val supportLabel = tr(R.string.support_prism)
+                com.prism.music.ui.screens.Item(supportLabel, KOFI, onClick = openKofi) {
                     androidx.compose.material3.Icon(com.prism.music.ui.theme.PrismIcons.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -344,14 +316,11 @@ val backupAboutIndex: List<SettingEntry> by lazy {
     val about = tr(R.string.about_3)
     val diagnostics = tr(R.string.diagnostics)
     val logOn = SettingNeeds.turnOn(tr(R.string.playback_diagnostics)) { it.audioDiagnostics }
-    listOf(
+    listOfNotNull(
         SettingEntry(page, backup, tr(R.string.back_up), tr(R.string.backup_export_save_move_new_phone)),
         SettingEntry(page, backup, tr(R.string.restore_from_a_backup), tr(R.string.import_move_new_phone)),
-        SettingEntry(page, updates, tr(R.string.check_for_updates), tr(R.string.update_new_version)),
-        SettingEntry(page, about, tr(R.string.support_prism), KOFI + " " + tr(R.string.support_prism_keywords)),
-        SettingEntry(page, about, tr(R.string.i_ve_supported_prism), tr(R.string.i_ve_supported_prism_keywords)),
-        SettingEntry(page, about, tr(R.string.supporters), tr(R.string.supporters_keywords)),
         // "Your data stays here" is the group's ⓘ now: its words still find About.
+        SettingEntry(page, about, tr(R.string.app_name), tr(R.string.derived_from_prism_notice)),
         SettingEntry(page, about, tr(R.string.source_code), tr(R.string.app_name) + " " + tr(R.string.version_github) + " privacy " + tr(R.string.your_data_stays_here)),
         SettingEntry(page, about, tr(R.string.open_source_licenses), tr(R.string.license_gpl)),
         SettingEntry(page, diagnostics, tr(R.string.selftest_title), tr(R.string.selftest_keywords)),

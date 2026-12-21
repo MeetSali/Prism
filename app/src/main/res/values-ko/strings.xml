@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Everwave in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
-    <string name="app_name">Prism</string>
+    <string name="app_name">Everwave</string>
     <string name="tile_recognize">노래 인식</string>
-    <string name="tile_play">Prism</string>
+    <string name="tile_play">Everwave</string>
     <string name="downloads">다운로드</string>
     <string name="playback">재생</string>
     <string name="open_in_prism">Prism에서 재생</string>
-    <string name="widget_prism_name">Prism</string>
+    <string name="widget_prism_name">Everwave</string>
     <string name="widget_prism_desc">커버로 만든 반투명 유리 위의 지금 재생 중인 곡</string>
-    <string name="widget_spotify_name">Prism · Spotify 스타일</string>
+    <string name="widget_spotify_name">Everwave · Spotify 스타일</string>
     <string name="widget_spotify_desc">초록색 재생 버튼이 있는 얇고 어두운 바</string>
-    <string name="widget_apple_name">Prism · Apple Music 스타일</string>
+    <string name="widget_apple_name">Everwave · Apple Music 스타일</string>
     <string name="widget_apple_desc">커버 색상의 카드 위에 큰 커버</string>
-    <string name="widget_ytmusic_name">Prism · YouTube Music 스타일</string>
+    <string name="widget_ytmusic_name">Everwave · YouTube Music 스타일</string>
     <string name="widget_ytmusic_desc">어두운 배경에 좋아요 버튼과 빨간 진행 선</string>
-    <string name="widget_cover_name">Prism · 커버</string>
+    <string name="widget_cover_name">Everwave · 커버</string>
     <string name="widget_cover_desc">작은 정사각형을 채운 커버와 제목, 재생 버튼</string>
-    <string name="widget_disc_name">Prism · 디스크</string>
+    <string name="widget_disc_name">Everwave · 디스크</string>
     <string name="widget_disc_desc">둥근 디스크 모양의 커버와 곡이 재생될수록 채워지는 링</string>
-    <string name="widget_strip_name">Prism · 스트립</string>
+    <string name="widget_strip_name">Everwave · 스트립</string>
     <string name="widget_strip_desc">커버 색상의 얇은 바와 이전, 재생, 다음 버튼</string>
-    <string name="widget_recognize_name">Prism · 노래 인식</string>
-    <string name="widget_replay_song_name">Prism · 최애곡</string>
+    <string name="widget_recognize_name">Everwave · 노래 인식</string>
+    <string name="widget_replay_song_name">Everwave · 최애곡</string>
     <string name="widget_replay_song_desc">이번 주 최애곡 (Replay)</string>
-    <string name="widget_replay_name">Prism · Replay</string>
+    <string name="widget_replay_name">Everwave · Replay</string>
     <string name="widget_replay_desc">이번 주 최애곡과 최애 아티스트 (Replay)</string>
     <string name="widget_replay_song_label">이번 주 최애곡</string>
     <string name="widget_replay_artist_label">최애 아티스트</string>
@@ -38,20 +38,20 @@
     <string name="widget_recognize_listen">노래 인식하기</string>
     <string name="widget_recognize_open">인식한 노래</string>
     <string name="widget_recognize_play">인식한 노래 재생</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">EVERWAVE</string>
     <string name="widget_now_playing">지금 재생 중</string>
     <string name="widget_nothing">재생 중인 곡 없음</string>
     <string name="widget_tap_to_play">재생을 탭하면 듣던 곳부터 이어서 들을 수 있어요</string>
-    <string name="widget_open">Prism 열기</string>
+    <string name="widget_open">Everwave 열기</string>
     <string name="widget_play">재생</string>
     <string name="widget_pause">일시중지</string>
     <string name="widget_next">다음</string>
     <string name="widget_previous">이전</string>
     <string name="widget_like">좋아요</string>
-    <string name="your_prism">나의 Prism</string>
+    <string name="your_prism">나의 Everwave</string>
     <string name="home_the_player_and_lyrics_as">바꾸는 대로 보이는 홈, 플레이어, 가사</string>
-    <string name="that_isn_t_a_prism_look">Prism 룩이 아니에요</string>
-    <string name="that_file_isn_t_a_prism">Prism 룩 파일이 아니에요</string>
+    <string name="that_isn_t_a_prism_look">Everwave 룩이 아니에요</string>
+    <string name="that_file_isn_t_a_prism">Everwave 룩 파일이 아니에요</string>
     <string name="you_re_on_with_changes">%1$s 사용 중 (변경됨)</string>
     <string name="you_re_on">%1$s 사용 중</string>
     <string name="you_re_on_your_own_mix">직접 조합한 설정을 사용 중이에요</string>
@@ -63,7 +63,7 @@
     <string name="share">공유</string>
     <string name="go_back_to_as_saved">저장된 %1$s(으)로 되돌리기</string>
     <string name="restart_prism_to_see_its_icons">아이콘을 보려면 Prism을 다시 시작하세요</string>
-    <string name="prism_s_looks">Prism 룩</string>
+    <string name="prism_s_looks">Everwave 룩</string>
     <string name="your_looks">내 룩</string>
     <string name="looks_you_save_show_here_save">저장한 룩이 여기에 표시돼요. 위에서 저장하거나 아래에서 친구에게 받아 보세요.</string>
     <string name="get_a_look">룩 가져오기</string>
@@ -93,7 +93,7 @@
     <string name="from_github">GitHub에서</string>
     <string name="add_your_look">내 룩 추가하기</string>
     <string name="by_pull_request_on_github">GitHub에 공유하기</string>
-    <string name="save_your_look_share_it_as">룩을 저장하고 텍스트로 공유한 다음, 그 코드를 Prism 저장소의 themes/index.json에 추가하세요. 방법은 페이지에 나와 있어요.</string>
+    <string name="save_your_look_share_it_as">룩을 저장하고 텍스트로 공유한 다음, 그 코드를 Everwave 저장소의 themes/index.json에 추가하세요. 방법은 페이지에 나와 있어요.</string>
     <string name="use">%1$s 사용</string>
     <string name="more_for">%1$s 더보기</string>
     <string name="in_use">사용 중</string>
@@ -113,7 +113,7 @@
     <string name="scan_it_in_prism_settings_customize">Prism에서 스캔하세요: 설정 → 룩 → 룩 가져오기</string>
     <string name="too_much_for_a_qr_code">QR 코드에 담기엔 너무 커요. 텍스트나 파일로 보내세요</string>
     <string name="codes_leave_out_photos_and_your">코드에는 사진과 내 글꼴이 빠져요. 파일에는 담을 수 있어요.</string>
-    <string name="here_s_my_prism_look_share">내 Prism 룩 \"%1$s\"이에요. 이 메시지를 Prism으로 공유하면 볼 수 있어요:\n\n%2$s</string>
+    <string name="here_s_my_prism_look_share">내 Everwave 룩 \"%1$s\"이에요. 이 메시지를 Prism으로 공유하면 볼 수 있어요:\n\n%2$s</string>
     <string name="send">%1$s 보내기</string>
     <string name="send_as_text">텍스트로 보내기</string>
     <string name="look">룩</string>
@@ -235,7 +235,7 @@
     <string name="added_to_your_library">보관함에 추가됨</string>
     <string name="copying">\"%1$s\" 복사 중…</string>
     <string name="has_no_songs_to_copy">\"%1$s\"에 복사할 곡이 없어요</string>
-    <string name="saved_as_a_prism_playlist">\"%1$s\"을(를) Prism 재생목록으로 저장했어요(%2$s)</string>
+    <string name="saved_as_a_prism_playlist">\"%1$s\"을(를) Everwave 재생목록으로 저장했어요(%2$s)</string>
     <string name="no_mix">믹스 없음</string>
     <string name="mix">%1$s 믹스</string>
     <string name="drag_to_move">드래그해서 이동</string>
@@ -269,12 +269,12 @@
     <string name="photos">사진</string>
     <string name="couldn_t_use_that_picture">그 사진은 사용할 수 없어요</string>
     <string name="type_a_name_first">먼저 이름을 입력하세요</string>
-    <string name="your_prism_account_is_ready">Prism Account가 준비됐어요</string>
-    <string name="remove_your_prism_account">Prism Account를 삭제할까요?</string>
+    <string name="your_prism_account_is_ready">Everwave Account가 준비됐어요</string>
+    <string name="remove_your_prism_account">Everwave Account를 삭제할까요?</string>
     <string name="only_your_name_and_picture_go">이름과 사진만 삭제돼요. 좋아요, 재생목록, 다운로드, Replay 등 이 휴대전화의 다른 모든 것은 그대로 남아요.</string>
     <string name="remove">삭제</string>
     <string name="keep_it">유지</string>
-    <string name="your_prism_account">내 Prism Account</string>
+    <string name="your_prism_account">내 Everwave Account</string>
     <string name="who_you_are_in_prism_kept">Prism에서의 나를 나타내며, 이 휴대전화와 백업에 저장돼요. 이메일도, 비밀번호도, 서버도 없어요.</string>
     <string name="pick_a_picture">사진 선택</string>
     <string name="your_picture">내 사진</string>
@@ -290,7 +290,7 @@
     <string name="copy_again">다시 복사</string>
     <string name="copy_into_prism">Prism으로 복사</string>
     <string name="last_copied">마지막 복사: %1$s</string>
-    <string name="remove_prism_account">Prism Account 삭제</string>
+    <string name="remove_prism_account">Everwave Account 삭제</string>
     <string name="top_songs">%1$s: 인기곡</string>
     <string name="top_songs_2">인기곡</string>
     <string name="livestreams">라이브 스트림</string>
@@ -345,12 +345,12 @@
     <string name="gentle_motion">은은한 움직임</string>
     <string name="color_fields_drift_waves_roll_and">색이 흐르고, 물결이 일고, 파문이 천천히 퍼져요</string>
     <string name="reset_all_to_ambient">모두 앰비언트로 초기화</string>
-    <string name="prism_backup">"Prism 백업 "</string>
+    <string name="prism_backup">"Everwave 백업 "</string>
     <string name="t_1f_gb" formatted="false">%.1f GB</string>
     <string name="t_0f_mb" formatted="false">%.0f MB</string>
     <string name="backup_failed">백업 실패: %1$s</string>
     <string name="backed_up">백업 완료</string>
-    <string name="back_up_prism">Prism 백업</string>
+    <string name="back_up_prism">Everwave 백업</string>
     <string name="pick_what_goes_into_the_file">파일에 담을 항목을 고르세요.</string>
     <string name="about_2">약 %1$s.</string>
     <string name="keep_it_private_it_can_sign">" 다른 사람에게 보여 주지 마세요. 내 계정으로 로그인할 수 있어요."</string>
@@ -367,13 +367,13 @@
     <string name="restore_from_a_backup">백업에서 복원</string>
     <string name="replaces_what_the_backup_holds_then">백업에 담긴 항목을 바꾸고 다시 시작해요</string>
     <string name="couldn_t_save_it">저장할 수 없어요: %1$s</string>
-    <string name="moving_to_prism">Prism %1$s(으)로 옮기는 중</string>
+    <string name="moving_to_prism">Everwave %1$s(으)로 옮기는 중</string>
     <string name="save_a_backup_downloads_is_a">백업 저장하기(다운로드 폴더를 추천해요)</string>
-    <string name="save_the_new_prism">새 Prism 저장하기</string>
-    <string name="keep_prism_apk_next_to_it">Prism-%1$s.apk를 같은 곳에 두세요</string>
-    <string name="prism_apk">Prism-%1$s.apk</string>
-    <string name="uninstall_this_prism">지금 Prism 제거하기</string>
-    <string name="then_open_prism_apk_from_your">그런 다음 파일에서 Prism-%1$s.apk를 여세요</string>
+    <string name="save_the_new_prism">새 Everwave 저장하기</string>
+    <string name="keep_prism_apk_next_to_it">Everwave-%1$s.apk를 같은 곳에 두세요</string>
+    <string name="prism_apk">Everwave-%1$s.apk</string>
+    <string name="uninstall_this_prism">지금 Everwave 제거하기</string>
+    <string name="then_open_prism_apk_from_your">그런 다음 파일에서 Everwave-%1$s.apk를 여세요</string>
     <string name="when_the_new_prism_opens_tap">새 Prism이 열리면 \"백업에서 복원\"을 탭하고 백업을 선택하세요.</string>
     <string name="uninstall">제거</string>
     <string name="qr_code">QR 코드</string>
@@ -385,10 +385,10 @@
     <string name="made_on_s_phone_too">%1$s님의 휴대전화에도 만들었어요</string>
     <string name="couldn_t_reach_s_phone_on">%1$s님의 휴대전화에 연결할 수 없어요(다른 Wi-Fi에 있나요?). 상대방도 가지려면 내 코드를 스캔하게 하세요.</string>
     <string name="that_s_your_own_code">내 코드예요</string>
-    <string name="that_isn_t_a_prism_blend">Prism Blend 코드가 아니에요</string>
+    <string name="that_isn_t_a_prism_blend">Everwave Blend 코드가 아니에요</string>
     <string name="blend_with">%1$s님과 Blend할까요?</string>
     <string name="not_a_blend_code">Blend 코드가 아니에요</string>
-    <string name="that_message_didn_t_hold_a">이 메시지에는 Prism Blend 코드가 없어요.</string>
+    <string name="that_message_didn_t_hold_a">이 메시지에는 Everwave Blend 코드가 없어요.</string>
     <string name="prism_makes_a_playlist_from_your">Prism이 두 사람의 취향을 합쳐 재생목록을 만들어요. 내 코드(\"공유하는 정보\"에 있는 내용)는 Wi-Fi로 상대방 휴대전화에 바로 전송되어 두 사람 모두 갖게 돼요.</string>
     <string name="prism_makes_a_playlist_from_your_2">Prism이 이 휴대전화에서 두 사람의 취향을 합쳐 재생목록을 만들어요. 내 코드(\"공유하는 정보\"에 있는 내용)는 내가 다시 보낼 때만 상대방에게 전달돼요.</string>
     <string name="make_the_blend">Blend 만들기</string>
@@ -407,7 +407,7 @@
     <string name="share_as_a_picture">이미지로 공유</string>
     <string name="change_the_cover">커버 바꾸기</string>
     <string name="pick_a_cover">커버 선택</string>
-    <string name="use_prism_s_cover">Prism 커버 사용</string>
+    <string name="use_prism_s_cover">Everwave 커버 사용</string>
     <string name="send_my_code_back">내 코드 다시 보내기</string>
     <string name="save_to_youtube_music">YouTube Music에 저장</string>
     <string name="saved_as_a_private_playlist">비공개 재생목록으로 저장됨</string>
@@ -478,14 +478,14 @@
     <string name="good_morning_afternoon_evening">좋은 아침이에요 / 좋은 오후예요 / 좋은 저녁이에요</string>
     <string name="off">사용 안 함</string>
     <string name="your_own">내 항목</string>
-    <string name="to_pin_an_album_playlist_artist">앨범, 재생목록, 아티스트, 믹스를 섹션으로 고정하려면 Prism 어디에서든 길게 누르고 \"홈에 고정\"을 고르세요.</string>
+    <string name="to_pin_an_album_playlist_artist">앨범, 재생목록, 아티스트, 믹스를 섹션으로 고정하려면 Everwave 어디에서든 길게 누르고 \"홈에 고정\"을 고르세요.</string>
     <string name="from_prism">Prism에서</string>
     <string name="from_youtube_music">YouTube Music에서</string>
     <string name="open_home_once_to_load_youtube">YouTube Music 섹션을 불러오려면 홈을 한 번 여세요</string>
     <string name="everything_s_already_on_home">모든 항목이 이미 홈에 있어요</string>
     <string name="shown_as_tiles_after_the_shortcuts">바로가기 다음에 타일로 표시돼요</string>
     <string name="your_playlists_show_up_here_once_2">보관함을 불러오면 재생목록이 여기에 표시돼요</string>
-    <string name="prism_playlists">Prism 재생목록</string>
+    <string name="prism_playlists">Everwave 재생목록</string>
     <string name="youtube_music_playlists">YouTube Music 재생목록</string>
     <string name="original_order">원래 순서</string>
     <string name="title">제목</string>
@@ -493,7 +493,7 @@
     <string name="oldest_first">오래된순</string>
     <string name="this_mix_isn_t_made_yet">아직 만들어지지 않은 믹스예요</string>
     <string name="this_playlist_isn_t_on_this">이 재생목록은 더 이상 이 휴대전화에 없어요</string>
-    <string name="prism_playlist_on_this_phone">Prism 재생목록 · 이 휴대전화</string>
+    <string name="prism_playlist_on_this_phone">Everwave 재생목록 · 이 휴대전화</string>
     <string name="available_offline">오프라인 재생 가능</string>
     <string name="you_re_offline_and_this_song">오프라인 상태이고 이 곡은 다운로드되지 않았어요</string>
     <string name="saved_to_your_library">보관함에 저장됨</string>
@@ -549,7 +549,7 @@
     <string name="its_name_on_your_colors_and">내 색상과 패턴 위에 이름 넣기</string>
     <string name="or_a_cover_from_this_playlist">또는 이 재생목록의 커버</string>
     <string name="use_the_original_picture">원래 사진 사용</string>
-    <string name="the_picture_shows_everywhere_in_prism">사진은 Android Auto를 포함해 Prism 어디에서나 표시돼요. YouTube Music에서는 원래 사진이 유지돼요.</string>
+    <string name="the_picture_shows_everywhere_in_prism">사진은 Android Auto를 포함해 Everwave 어디에서나 표시돼요. YouTube Music에서는 원래 사진이 유지돼요.</string>
     <string name="hold_a_song_or_drag_its">곡을 길게 누르거나 손잡이를 드래그해서 옮기세요</string>
     <string name="recently_added">최근 추가</string>
     <string name="newest_first">최신순</string>
@@ -638,7 +638,7 @@
     <string name="a_slow_gentle_fade_of_a">2~3초에 걸쳐 천천히 부드럽게 바뀌어요.</string>
     <string name="songs_from_the_same_album_keep">같은 앨범의 곡은 같은 색상을 유지해요.</string>
     <string name="page_background">페이지 배경</string>
-    <string name="the_background_what_prism_s_own">③ 배경: Prism 화면이 놓이는 바탕이에요.</string>
+    <string name="the_background_what_prism_s_own">③ 배경: Everwave 화면이 놓이는 바탕이에요.</string>
     <string name="automatic_2">자동</string>
     <string name="plain">단색</string>
     <string name="accent_tint">강조 색조</string>
@@ -681,7 +681,7 @@
     <string name="tap_a_color_to_change_or">색상을 탭해서 바꾸거나 삭제하고, +로 추가하세요(2~7개).</string>
     <string name="reverse">반전</string>
     <string name="reset_colors">색상을 초기화할까요?</string>
-    <string name="style_light_accent_background_contrast_and">스타일, 빛, 강조 색상, 배경, 대비, 페이지 색상이 Prism 기본값으로 돌아가요. 저장한 색상은 그대로 남아요.</string>
+    <string name="style_light_accent_background_contrast_and">스타일, 빛, 강조 색상, 배경, 대비, 페이지 색상이 Everwave 기본값으로 돌아가요. 저장한 색상은 그대로 남아요.</string>
     <string name="reset">초기화</string>
     <string name="speakers_tvs">스피커 및 TV</string>
     <string name="play_on_a_speaker_or_tv">스피커나 TV에서 재생</string>
@@ -700,8 +700,8 @@
     <string name="they_ll_need_a_new_code">새 코드가 필요해져요</string>
     <string name="handoff">이어 듣기</string>
     <string name="available_for_handoff">이어 듣기 허용</string>
-    <string name="move_music_between_your_prism_devices">Prism 기기 간에 음악 옮기기</string>
-    <string name="other_devices_with_prism_on_this">같은 Wi-Fi에서 Prism을 쓰는 다른 기기가 재생 중인 음악을 이곳으로 옮기거나 가져갈 수 있어요. 재생 중인 기기에서 플레이어의 기기 목록을 열고 Prism 기기 아래에서 이 기기를 고르세요(이 기기에서 Prism이 열려 있거나 재생 중이어야 해요). 처음에는 입력할 코드가 표시돼요.</string>
+    <string name="move_music_between_your_prism_devices">Everwave 기기 간에 음악 옮기기</string>
+    <string name="other_devices_with_prism_on_this">같은 Wi-Fi에서 Prism을 쓰는 다른 기기가 재생 중인 음악을 이곳으로 옮기거나 가져갈 수 있어요. 재생 중인 기기에서 플레이어의 기기 목록을 열고 Everwave 기기 아래에서 이 기기를 고르세요(이 기기에서 Prism이 열려 있거나 재생 중이어야 해요). 처음에는 입력할 코드가 표시돼요.</string>
     <string name="type_it_on">%1$s %2$s · %3$s에 입력하세요</string>
     <string name="paired">페어링됨</string>
     <string name="name_on_the_cover">커버에 들어갈 이름</string>
@@ -724,7 +724,7 @@
     <string name="bass_boost">저음 강화</string>
     <string name="loudness">라우드니스</string>
     <string name="t_1f_db_2" formatted="false">+%.1f dB</string>
-    <string name="prism_spatial">Prism Spatial</string>
+    <string name="prism_spatial">Everwave Spatial</string>
     <string name="software_spatial_audio">소프트웨어 공간 음향</string>
     <string name="intensity">강도</string>
     <string name="your_presets">내 프리셋</string>
@@ -736,7 +736,7 @@
     <string name="hold_a_preset_to_share_or">프리셋을 길게 눌러 공유하거나 삭제하세요</string>
     <string name="add_a_shared_preset">공유받은 프리셋 추가</string>
     <string name="paste_a_code_someone_sent_you">누군가 보내 준 코드를 붙여넣으세요</string>
-    <string name="copy_a_prism_equalizer_code_first">먼저 Prism 이퀄라이저 코드를 복사하세요</string>
+    <string name="copy_a_prism_equalizer_code_first">먼저 Everwave 이퀄라이저 코드를 복사하세요</string>
     <string name="added">\"%1$s\" 추가됨</string>
     <string name="for_text">%1$s용</string>
     <string name="whenever_plays_the_music_it_plays">%1$s(으)로 음악을 재생할 때는 다른 기기의 이퀄라이저 설정과 관계없이 여기서 고른 프리셋으로 재생해요. \"설정대로\"는 위의 이퀄라이저를 따라요.</string>
@@ -811,16 +811,16 @@
     <string name="settings">설정</string>
     <string name="your_rewind_is_ready">Rewind %1$s이(가) 준비됐어요</string>
     <string name="continue_text">%1$s 이어서 듣기</string>
-    <string name="downloading_prism">Prism %1$s 다운로드 중…</string>
-    <string name="installing_prism">Prism %1$s 설치 중</string>
+    <string name="downloading_prism">Everwave %1$s 다운로드 중…</string>
+    <string name="installing_prism">Everwave %1$s 설치 중</string>
     <string name="confirm_in_android_s_installer">Android 설치 프로그램에서 확인하세요</string>
     <string name="update_didn_t_finish">업데이트를 완료하지 못했어요</string>
     <string name="tap_to_try_again_2">%1$s. 탭하여 다시 시도</string>
     <string name="allow_prism_to_install_updates">Prism이 업데이트를 설치하도록 허용</string>
     <string name="turn_on_allow_from_this_source">\"이 출처 허용\"을 켠 다음 돌아오세요</string>
-    <string name="prism_is_available">Prism %1$s 사용 가능</string>
+    <string name="prism_is_available">Everwave %1$s 사용 가능</string>
     <string name="tap_to_update">탭하여 업데이트</string>
-    <string name="prism_needs_a_reinstall">Prism %1$s은(는) 다시 설치해야 해요</string>
+    <string name="prism_needs_a_reinstall">Everwave %1$s은(는) 다시 설치해야 해요</string>
     <string name="tap_to_move_over_your_things">탭하여 옮기기. 내 데이터도 함께 옮겨져요</string>
     <string name="your_go_to_music">자주 듣는 음악</string>
     <string name="rewind">Rewind %1$s</string>
@@ -870,7 +870,7 @@
     <string name="will_be_deleted_from_your_youtube_2">\"%1$s\"이(가) YouTube Music 계정에서 삭제돼요. 다른 사람의 재생목록이면 내 보관함에서만 삭제돼요.</string>
     <string name="library_tiles">보관함 타일</string>
     <string name="tick_the_tiles_to_show_at">보관함 상단에 표시할 타일을 체크하세요. 길게 누르면 옮길 수 있어요.</string>
-    <string name="show_all_in_prism_s_order">모두 Prism 순서로 표시</string>
+    <string name="show_all_in_prism_s_order">모두 Everwave 순서로 표시</string>
     <string name="where_your_playlists_go">재생목록 위치</string>
     <string name="playlists_first">재생목록 먼저</string>
     <string name="tiles_first">타일 먼저</string>
@@ -957,7 +957,7 @@
     <string name="prism_is_free_software_under_the">Prism은 GNU 일반 공중 사용 허가서 버전 3 이상을 따르는 자유 소프트웨어예요. 자유롭게 사용하고, 연구하고, 공유하고, 수정할 수 있어요. 사본과 수정본은 소스 코드와 함께 같은 라이선스를 따라야 해요.</string>
     <string name="source_code">소스 코드</string>
     <string name="gnu_gpl_3_0">GNU GPL 3.0</string>
-    <string name="prism_s_license">Prism 라이선스</string>
+    <string name="prism_s_license">Everwave 라이선스</string>
     <string name="built_with">사용한 라이브러리</string>
     <string name="tap_one_to_read_its_license">탭하면 라이선스를 볼 수 있어요.</string>
     <string name="project_page">프로젝트 페이지</string>
@@ -1013,11 +1013,11 @@
     <string name="the_page_came_back_empty">페이지가 비어 있어요</string>
     <string name="couldn_t_reach_discord">Discord에 연결할 수 없어요</string>
     <string name="your_music_refracted">내 음악, 프리즘을 통해.</string>
-    <string name="make_a_prism_account">Prism Account 만들기</string>
+    <string name="make_a_prism_account">Everwave Account 만들기</string>
     <string name="kept_on_this_phone_no_email">이 휴대전화에 저장돼요. 이메일도, 비밀번호도, 서버도 없어요.</string>
     <string name="sign_in_with_google">Google로 로그인</string>
     <string name="northern_lights">Northern Lights</string>
-    <string name="prism_sample">Prism Sample</string>
+    <string name="prism_sample">Everwave Sample</string>
     <string name="somewhere_a_light_is_turning_on">Somewhere a light is turning on</string>
     <string name="every_color_finds_its_way">Every color finds its way</string>
     <string name="we_follow_the_line_of_the">We follow the line of the sound</string>
@@ -1084,7 +1084,7 @@
     <string name="filling_the_screen_as_now">화면 가득, 지금처럼</string>
     <string name="same_look_everywhere">어디서나 같은 모양</string>
     <string name="the_current_lyric_line_and_immersive">현재 가사 줄과 몰입 모드에도 이 설정을 적용해요</string>
-    <string name="on_the_line_above_the_progress">켜면 진행 표시줄 위의 가사 줄과 몰입 모드에서 여기서 고른 스타일, 색상, 굵기, 대문자로 가사를 표시해요. 끄면 Prism 기본 모양을 유지해요.</string>
+    <string name="on_the_line_above_the_progress">켜면 진행 표시줄 위의 가사 줄과 몰입 모드에서 여기서 고른 스타일, 색상, 굵기, 대문자로 가사를 표시해요. 끄면 Everwave 기본 모양을 유지해요.</string>
     <string name="moods_genres">분위기 및 장르</string>
     <string name="best_fits_for_you_first">나에게 잘 맞는 순서로</string>
     <string name="minimal_swipe_the_cover_for_the">"미니멀: 커버를 스와이프하면 다음 곡이나 이전 곡으로, 두 번 탭하면 앞뒤로 이동해요(아래의 제스처). "</string>
@@ -1098,23 +1098,23 @@
     <string name="in_a_capsule">캡슐 안에</string>
     <string name="apart">따로따로</string>
     <string name="one_glass_capsule_as_now">유리 캡슐 하나(지금처럼)</string>
-    <string name="spread_across_the_row_as_in">Prism 1.6처럼 한 줄에 펼쳐서</string>
+    <string name="spread_across_the_row_as_in">Everwave 1.6처럼 한 줄에 펼쳐서</string>
     <string name="back_to_lyrics_video_and_up">가사, 동영상, 다음 트랙으로 되돌리기</string>
     <string name="notification_and_car">알림 및 자동차</string>
     <string name="your_phone_s_notification_and_lock">휴대전화 알림과 잠금 화면에는 재생 버튼 옆에 처음 두 개가 표시되고, Android Auto에는 이 순서대로 모두 표시돼요. 길게 누르면 옮길 수 있어요.</string>
-    <string name="back_to_prism_s_buttons">Prism 기본 버튼으로 되돌리기</string>
+    <string name="back_to_prism_s_buttons">Everwave 기본 버튼으로 되돌리기</string>
     <string name="under_the_title">제목 아래</string>
     <string name="top_to_bottom_as_they_sit">플레이어에 놓인 순서대로 위에서 아래로 표시돼요. 길게 누르면 옮길 수 있어요. 진행 표시줄, 컨트롤, 버튼은 항상 표시돼요.</string>
-    <string name="back_to_prism_s_order">Prism 기본 순서로 되돌리기</string>
+    <string name="back_to_prism_s_order">Everwave 기본 순서로 되돌리기</string>
     <string name="the_volume_slider_changes">볼륨 슬라이더 조절 대상</string>
-    <string name="only_prism_gets_quieter_or_louder">Prism 소리만 작아지거나 커지고, 다른 앱과 휴대전화 볼륨은 그대로예요. 휴대전화 볼륨 버튼은 계속 휴대전화 볼륨을 조절해요.</string>
+    <string name="only_prism_gets_quieter_or_louder">Everwave 소리만 작아지거나 커지고, 다른 앱과 휴대전화 볼륨은 그대로예요. 휴대전화 볼륨 버튼은 계속 휴대전화 볼륨을 조절해요.</string>
     <string name="like_the_phone_s_volume_buttons">휴대전화 볼륨 버튼처럼 모든 앱의 미디어 볼륨을 조절해요.</string>
     <string name="title_and_times">제목 및 시간</string>
     <string name="under_the_cover_s_left_edge">커버 왼쪽 끝 아래</string>
     <string name="in_the_middle">가운데</string>
     <string name="title_size">제목 크기</string>
     <string name="title_weight">제목 굵기</string>
-    <string name="light_is_prism_s_own_and">가늘게는 Prism 기본값으로 텍스트 및 아이콘 → 굵기를 따라요. 굵게를 고르면 아티스트 이름도 더 굵어져요.</string>
+    <string name="light_is_prism_s_own_and">가늘게는 Everwave 기본값으로 텍스트 및 아이콘 → 굵기를 따라요. 굵게를 고르면 아티스트 이름도 더 굵어져요.</string>
     <string name="scrolling_titles">제목 스크롤</string>
     <string name="a_long_title_scrolls_across_off">긴 제목이 옆으로 흘러가요(끄면 …로 끝나요)</string>
     <string name="times_under_the_progress_bar">진행 표시줄 아래 시간</string>
@@ -1129,7 +1129,7 @@
     <string name="the_waveform_keeps_its_own_height">파형은 자체 높이를 유지해요. 곡이 분석되기 전까지는 두께가 적용돼요.</string>
     <string name="a_dot_with_the_thumb_style">손잡이 스타일의 점</string>
     <string name="visualizer">비주얼라이저</string>
-    <string name="it_listens_to_prism_s_own">Prism 자체 소리를 사용하며(마이크 사용 안 함) 플레이어가 열려 있고 재생 중일 때만 작동해요. 오래된 휴대전화에서는 끄는 것이 플레이어를 가장 가볍게 해요.</string>
+    <string name="it_listens_to_prism_s_own">Everwave 자체 소리를 사용하며(마이크 사용 안 함) 플레이어가 열려 있고 재생 중일 때만 작동해요. 오래된 휴대전화에서는 끄는 것이 플레이어를 가장 가볍게 해요.</string>
     <string name="visualizer_color">비주얼라이저 색상</string>
     <string name="reduce_motion_is_on_so_it">동작 줄이기가 켜져 있어 움직이지 않아요.</string>
     <string name="a_thin_line">얇은 선</string>
@@ -1174,7 +1174,7 @@
     <string name="found_it">찾았어요</string>
     <string name="open_in_prism_2">Prism에서 열기</string>
     <string name="see_in_prism">Prism에서 보기</string>
-    <string name="not_found_in_prism_music">Prism Music에서 찾을 수 없어요</string>
+    <string name="not_found_in_prism_music">Everwave Music에서 찾을 수 없어요</string>
     <string name="listen_again">다시 듣기</string>
     <string name="recognize">인식</string>
     <string name="listening_s">듣는 중… %1$s초</string>
@@ -1192,7 +1192,7 @@
     <string name="tap_to_find_out_what_s">탭해서 지금 나오는 노래 찾기</string>
     <string name="it_ll_be_looked_up_when">다시 온라인이 되면 찾아보고, 찾으면 알림을 보내 드릴게요.</string>
     <string name="prism_listens_for_up_to_12_2">Prism이 최대 12초 동안 들어요. 소리는 휴대전화에 남고, 노래를 찾기 위해 소리의 지문만 Shazam으로 전송돼요.</string>
-    <string name="pause_prism_while_listening">듣는 동안 Prism 일시중지</string>
+    <string name="pause_prism_while_listening">듣는 동안 Everwave 일시중지</string>
     <string name="off_it_can_recognize_what_prism">끄면 Prism에서 재생 중인 곡도 인식할 수 있어요</string>
     <string name="lyrics">가사</string>
     <string name="again">다시</string>
@@ -1237,7 +1237,7 @@
     <string name="other_dates_2">다른 기간…</string>
     <string name="replay_3">Replay · %1$s</string>
     <string name="top_songs_of">%1$s 인기곡</string>
-    <string name="made_with_prism_replay">Prism Replay로 만듦</string>
+    <string name="made_with_prism_replay">Everwave Replay로 만듦</string>
     <string name="saved_to_youtube_music">\"%1$s\"을(를) YouTube Music에 저장했어요</string>
     <string name="couldn_t_create_playlist">재생목록을 만들 수 없어요</string>
     <string name="hours_by_month">월별 시간</string>
@@ -1255,8 +1255,8 @@
     <string name="d_h" formatted="false">%,d시간</string>
     <string name="show_minutes">분으로 보기</string>
     <string name="show_hours">시간으로 보기</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">EVERWAVE REWIND</string>
+    <string name="prism_replay">EVERWAVE REPLAY</string>
     <string name="the_same_time_last_month">지난달 같은 기간</string>
     <string name="the_month_before">그 전달</string>
     <string name="the_30_days_before">그 전 30일</string>
@@ -1265,7 +1265,7 @@
     <string name="rewind_2">"Rewind · "</string>
     <string name="replay_4">"Replay · "</string>
     <string name="rewind_3">Rewind</string>
-    <string name="my_prism">나의 Prism %1$s · %2$s</string>
+    <string name="my_prism">나의 Everwave %1$s · %2$s</string>
     <string name="share_this_slide">이 슬라이드 공유</string>
     <string name="couldn_t_share_this_slide">이 슬라이드를 공유할 수 없어요</string>
     <string name="your_year_in_music_2">나의 올해 음악.</string>
@@ -1324,7 +1324,7 @@
     <string name="save_top_100">Top 100 저장</string>
     <string name="save_playlist">재생목록 저장</string>
     <string name="top_100_of">%1$s Top 100</string>
-    <string name="made_with_prism_rewind">Prism Rewind로 만듦</string>
+    <string name="made_with_prism_rewind">Everwave Rewind로 만듦</string>
     <string name="watch_again">다시 보기</string>
     <string name="for_you">추천</string>
     <string name="arrange_search">검색 화면 정리</string>
@@ -1356,7 +1356,7 @@
     <string name="lyrics_in_the_car">자동차에서 가사 보기</string>
     <string name="account">계정</string>
     <string name="google_youtube_sign_in_sign_out">구글 유튜브 로그인 로그아웃 계정 전환 계정 추가 google youtube sign in</string>
-    <string name="prism_account">Prism Account</string>
+    <string name="prism_account">Everwave Account</string>
     <string name="profile_name_picture_photo_local_on">프로필 이름 사진 이 휴대전화 복사 보관함 유튜브 재생목록 profile</string>
     <string name="performance">성능</string>
     <string name="performance_mode">성능 모드</string>
@@ -1607,7 +1607,7 @@
     <string name="autoplay">자동재생</string>
     <string name="radio_continue_similar">라디오 계속 비슷한 곡</string>
     <string name="autoplay_from">자동재생 출처</string>
-    <string name="radio_your_music_prism_radio_youtube">라디오 내 음악 Prism 라디오 유튜브 오프라인 로컬</string>
+    <string name="radio_your_music_prism_radio_youtube">라디오 내 음악 Everwave 라디오 유튜브 오프라인 로컬</string>
     <string name="music_videos_audio">뮤직비디오 오디오</string>
     <string name="everywhere">어디서나</string>
     <string name="songs_not_videos_music_videos_audio">동영상 대신 노래 뮤직비디오 오디오</string>
@@ -1673,9 +1673,9 @@
     <string name="covers_blend_too">크로스페이드에서 커버도 섞임</string>
     <string name="cover_artwork_dissolve_fade_crossfade_apple">커버 아트워크 디졸브 페이드 크로스페이드 애플 뮤직 apple music</string>
     <string name="speed_pitch_and_fades">속도, 음높이, 페이드</string>
-    <string name="speed_when_prism_starts">Prism 시작 시 속도</string>
+    <string name="speed_when_prism_starts">Everwave 시작 시 속도</string>
     <string name="playback_speed_default_tempo_faster_slower">재생 속도 기본 템포 빠르게 느리게</string>
-    <string name="pitch_when_prism_starts">Prism 시작 시 음높이</string>
+    <string name="pitch_when_prism_starts">Everwave 시작 시 음높이</string>
     <string name="key_semitones_transpose_higher_lower_slowed">키 반음 조옮김 높게 낮게 슬로우 스피드업 나이트코어</string>
     <string name="sleep_timer_fades_out">취침 타이머 페이드아웃</string>
     <string name="sleep_fade_out_bedtime">취침 페이드아웃 잠자리</string>
@@ -1710,8 +1710,8 @@
     <string name="measure_songs_on_mobile_data">모바일 데이터에서 곡 측정</string>
     <string name="spatial_audio_3d_surround_atmos">공간 음향 3d 서라운드 애트모스 atmos</string>
     <string name="spatial_audio_width">공간 음향 폭</string>
-    <string name="prism_spatial_intensity">Prism Spatial 강도</string>
-    <string name="turn_on_prism_spatial_first">먼저 Prism Spatial을 켜세요</string>
+    <string name="prism_spatial_intensity">Everwave Spatial 강도</string>
+    <string name="turn_on_prism_spatial_first">먼저 Everwave Spatial을 켜세요</string>
     <string name="eq_bass_boost_treble_loudness_headphone">eq 이퀄라이저 저음 강화 고음 라우드니스 헤드폰 보정 autoeq harman 타깃</string>
     <string name="spectrum_line_underline_sung_lyric">스펙트럼 선 밑줄 부르는 가사</string>
     <string name="language">언어</string>
@@ -1740,7 +1740,7 @@
     <string name="merge_liked_music_video_duplicate_same">합치기 좋아요 뮤직비디오 중복 같은 곡 두 번</string>
     <string name="hide_the_status_bar">상태 표시줄 숨기기</string>
     <string name="status_bar_clock_notifications_full_screen">상태 표시줄 시계 알림 전체 화면 몰입</string>
-    <string name="volume_independent_app_volume_prism_s">볼륨 독립 앱 볼륨 Prism 자체 시스템 미디어</string>
+    <string name="volume_independent_app_volume_prism_s">볼륨 독립 앱 볼륨 Everwave 자체 시스템 미디어</string>
     <string name="lyrics_style">가사 스타일</string>
     <string name="prism_classic_karaoke_bold_card_glow">prism 클래식 노래방 볼드 카드 글로우 타자기 차분한 애니메이션 스윕 채우기</string>
     <string name="lyrics_bold_thin_light_heavy_font">가사 굵게 얇게 가늘게 두껍게 글꼴 굵기</string>
@@ -1879,7 +1879,7 @@
     <string name="fewer_options">옵션 적게</string>
     <string name="more_options">옵션 더보기</string>
     <string name="shown">표시됨</string>
-    <string name="customize_prism">Prism 맞춤 설정</string>
+    <string name="customize_prism">Everwave 맞춤 설정</string>
     <string name="playback_sound">재생 및 사운드</string>
     <string name="lyrics_sing">가사 및 따라 부르기</string>
     <string name="controls_gestures">컨트롤 및 제스처</string>
@@ -1903,7 +1903,7 @@
     <string name="showing_what_you_play_on_your">프로필에 재생 중인 곡을 표시하는 중</string>
     <string name="show_what_you_re_playing_on">프로필에 재생 중인 곡 표시</string>
     <string name="scrobble_what_you_play_to_your">재생한 곡을 Last.fm에 스크로블</string>
-    <string name="prism_backup_updates_diagnostics">Prism %1$s · 백업, 업데이트, 진단</string>
+    <string name="prism_backup_updates_diagnostics">Everwave %1$s · 백업, 업데이트, 진단</string>
     <string name="light_from_the_cover">커버에서 가져온 빛</string>
     <string name="accent_from_the_cover">커버에서 가져온 강조 색상</string>
     <string name="accent_from_the_wallpaper">배경화면에서 가져온 강조 색상</string>
@@ -1917,14 +1917,14 @@
     <string name="devices">기기</string>
     <string name="search_settings">설정 검색</string>
     <string name="no_settings_match">\"%1$s\"과(와) 일치하는 설정이 없어요</string>
-    <string name="prism">Prism %1$s</string>
+    <string name="prism">Everwave %1$s</string>
     <string name="unofficial_not_affiliated_with_google_or">비공식 · Google 또는 YouTube와 관련 없음</string>
     <string name="prism_has_no_server">Prism에는 서버가 없어요</string>
     <string name="your_history_replay_and_settings_live">기록, Replay, 설정은 이 휴대전화에만 저장돼요.</string>
-    <string name="a_minute_s_walk_through_prism">1분 만에 둘러보는 Prism</string>
+    <string name="a_minute_s_walk_through_prism">1분 만에 둘러보는 Everwave</string>
     <string name="gpl_3_0_or_later_and">GPL-3.0-or-later 및 사용한 라이브러리</string>
     <string name="design_gallery">디자인 갤러리</string>
-    <string name="every_component_of_the_redesign_in">Prism 디자인의 모든 부분을 상태별로</string>
+    <string name="every_component_of_the_redesign_in">Everwave 디자인의 모든 부분을 상태별로</string>
     <string name="on_prism_is_drawn_lightly">사용 중: Prism을 가볍게 표시해요</string>
     <string name="for_slower_phones_lighter_fewer_effects">느린 휴대전화용: 더 가볍게, 효과는 적게</string>
     <string name="pauses_every_feature_still_works_and">일시중지되는 항목: %1$s. 모든 기능은 그대로 작동하고, 끄면 내가 고른 설정이 원래대로 돌아와요.</string>
@@ -1932,7 +1932,7 @@
     <string name="paused_you_can_still_change_them">일시중지됨: %1$s. 계속 바꿀 수 있으며, 성능 모드를 끄면 표시돼요.</string>
     <string name="turn_off">끄기</string>
     <string name="automatic_3">자동(%1$s)</string>
-    <string name="home_charts_and_search_follow_this">홈, 차트, 검색이 이 국가를 따라요. 사는 곳에서 Prism Music을 쓸 수 없다면 사용할 수 있는 국가를 고르세요. 재생에도 적용하려면 Prism을 다시 시작하세요. 레이블이 내 국가에서 차단한 곡은 여전히 재생되지 않아요. 이는 이 설정이 아니라 접속 위치에 따라 정해져요.</string>
+    <string name="home_charts_and_search_follow_this">홈, 차트, 검색이 이 국가를 따라요. 사는 곳에서 Everwave Music을 쓸 수 없다면 사용할 수 있는 국가를 고르세요. 재생에도 적용하려면 Prism을 다시 시작하세요. 레이블이 내 국가에서 차단한 곡은 여전히 재생되지 않아요. 이는 이 설정이 아니라 접속 위치에 따라 정해져요.</string>
     <string name="automatic_follow_the_phone">자동(휴대전화 설정 따르기)</string>
     <string name="united_states">미국</string>
     <string name="a_log_for_tracking_down_stutters">끊김 원인을 찾기 위한 로그</string>
@@ -1944,22 +1944,22 @@
     <string name="diagnostics_cleared">진단을 지웠어요</string>
     <string name="asking_github">GitHub에 확인하는 중…</string>
     <string name="prism_also_checks_on_its_own">Prism이 알아서도 확인해요</string>
-    <string name="prism_is_out_tap_below_to">Prism %1$s 출시 · 아래를 탭해서 설치하세요</string>
+    <string name="prism_is_out_tap_below_to">Everwave %1$s 출시 · 아래를 탭해서 설치하세요</string>
     <string name="you_re_up_to_date">최신 버전이에요</string>
     <string name="couldn_t_reach_github_try_again">GitHub에 연결할 수 없어요 · 잠시 후 다시 시도하세요</string>
     <string name="sign_out_of_youtube_music">YouTube Music에서 로그아웃할까요?</string>
-    <string name="keep_a_copy_of_its_playlists">먼저 재생목록, 저장한 앨범, 아티스트의 사본을 Prism Account에 보관할까요? 좋아요 표시한 곡, 다운로드, Replay는 어느 쪽이든 남아요.</string>
+    <string name="keep_a_copy_of_its_playlists">먼저 재생목록, 저장한 앨범, 아티스트의 사본을 Everwave Account에 보관할까요? 좋아요 표시한 곡, 다운로드, Replay는 어느 쪽이든 남아요.</string>
     <string name="signed_out_playlists_and_albums_kept">로그아웃했어요. %1$s, %2$s을(를) Prism에 보관했어요</string>
     <string name="signed_out">로그아웃됨</string>
     <string name="keep_a_copy">사본 보관</string>
     <string name="just_sign_out">로그아웃만 하기</string>
-    <string name="prism_account_on_this_phone">Prism Account · 이 휴대전화</string>
+    <string name="prism_account_on_this_phone">Everwave Account · 이 휴대전화</string>
     <string name="your_name_and_picture_kept_on">이 휴대전화에 저장된 이름과 사진</string>
     <string name="youtube_music">YouTube Music · %1$s</string>
     <string name="signed_in">로그인됨</string>
     <string name="signed_in_2">로그인됨</string>
     <string name="optional_your_library_history_and_recommendation">선택사항: 보관함, 기록, 추천</string>
-    <string name="listening_to_prism_on_your_profile">프로필에 \"Prism 듣는 중\" 표시</string>
+    <string name="listening_to_prism_on_your_profile">프로필에 \"Everwave 듣는 중\" 표시</string>
     <string name="on_as">%1$s(으)로 사용 중</string>
     <string name="connecting_to_discord">Discord에 연결하는 중…</string>
     <string name="on_discord_as">Discord에서 %1$s(으)로 사용 중</string>
@@ -1994,12 +1994,12 @@
     <string name="tap_to_pick_a_different_file">탭해서 다른 파일 선택</string>
     <string name="on_top_of_your_phone_s">휴대전화 자체 글자 크기에 더해 적용돼요.</string>
     <string name="played_today">오늘 재생함</string>
-    <string name="prism_1_7_writes_big_titles">Prism 1.7은 큰 제목을 가늘고 얇게, Prism 1.6은 굵고 촘촘하게 표시했어요. 아래의 굵기와 간격은 어느 쪽에도 적용돼요.</string>
+    <string name="prism_1_7_writes_big_titles">Everwave 1.7은 큰 제목을 가늘고 얇게, Everwave 1.6은 굵고 촘촘하게 표시했어요. 아래의 굵기와 간격은 어느 쪽에도 적용돼요.</string>
     <string name="classic">클래식</string>
     <string name="bold_headings_as_in_1_6">1.6처럼 굵은 제목</string>
     <string name="light_titles_as_now">가는 제목(지금처럼)</string>
     <string name="how_heavy_all_of_prism_s">글꼴 자체 디자인에 더해, Prism의 모든 글자를 얼마나 굵게 하고 글자 사이를 얼마나 띄울지 정해요.</string>
-    <string name="page_section_and_album_titles_can">페이지, 섹션, 앨범 제목에 별도의 글꼴을 쓸 수 있어요. 예를 들어 큰 제목은 에디토리얼로, 나머지는 Prism 글꼴로요.</string>
+    <string name="page_section_and_album_titles_can">페이지, 섹션, 앨범 제목에 별도의 글꼴을 쓸 수 있어요. 예를 들어 큰 제목은 에디토리얼로, 나머지는 Everwave 글꼴로요.</string>
     <string name="same_as_the_text">본문과 같게</string>
     <string name="heart">하트</string>
     <string name="round_ends_and_softer_corners">둥근 끝과 부드러운 모서리</string>
@@ -2011,11 +2011,11 @@
     <string name="filled">채움</string>
     <string name="just_its_outline">윤곽선만</string>
     <string name="solid_with_a_glow">채운 모양에 은은한 빛</string>
-    <string name="prism_s_own_lit_with_your">내 빛으로 밝힌 Prism 고유 컨트롤, 또는 Prism 1.6처럼 강조 색상의 Android 기본 컨트롤.</string>
+    <string name="prism_s_own_lit_with_your">내 빛으로 밝힌 Everwave 고유 컨트롤, 또는 Everwave 1.6처럼 강조 색상의 Android 기본 컨트롤.</string>
     <string name="as_in_1_6">1.6처럼</string>
     <string name="lit_with_your_light_as_now">내 빛으로 밝히기(지금처럼)</string>
     <string name="reset_look_layout">모양 및 레이아웃을 초기화할까요?</string>
-    <string name="font_text_size_corners_spacing_navigation">글꼴, 글자 크기, 모서리, 간격, 내비게이션 바, 탭, 미니 플레이어, 플레이어 스타일이 Prism 기본값으로 돌아가요. 색상, 배경 등 나머지는 그대로 유지돼요.</string>
+    <string name="font_text_size_corners_spacing_navigation">글꼴, 글자 크기, 모서리, 간격, 내비게이션 바, 탭, 미니 플레이어, 플레이어 스타일이 Everwave 기본값으로 돌아가요. 색상, 배경 등 나머지는 그대로 유지돼요.</string>
     <string name="more_room_swipe_down_from_the">화면을 더 넓게. 위에서 아래로 스와이프하면 보여요</string>
     <string name="the_clock_battery_and_notification_icons">Prism이 열려 있는 동안 위쪽의 시계, 배터리, 알림 아이콘이 숨겨져요. 화면 위쪽 끝에서 아래로 스와이프하면 잠시 보여요. 몰입 모드와 전체 화면 동영상은 이전처럼 다른 바도 숨겨요.</string>
     <string name="never_shows_only_the_icons_words">항상: 아이콘과 이름. 선택됨: 보고 있는 탭에만 이름. 표시 안 함: 아이콘만. 글자만: 이름만.</string>
@@ -2028,7 +2028,7 @@
     <string name="swiping_right_goes_back_too">오른쪽으로 스와이프하면 이전 곡으로도 가요</string>
     <string name="swiping_left_skips_too">왼쪽으로 스와이프하면 다음 곡으로도 가요</string>
     <string name="reset_2">%1$s을(를) 초기화할까요?</string>
-    <string name="this_page_s_look_goes_back">이 페이지의 모양이 Prism 기본값으로 돌아가요. 나머지는 그대로 유지되고, 실행취소로 되돌릴 수 있어요.</string>
+    <string name="this_page_s_look_goes_back">이 페이지의 모양이 Everwave 기본값으로 돌아가요. 나머지는 그대로 유지되고, 실행취소로 되돌릴 수 있어요.</string>
     <string name="bring_it_back_from_customize_home">홈 맞춤 설정에서 다시 표시할 수 있어요</string>
     <string name="undo_2">실행취소: %1$s</string>
     <string name="all_settings">%1$s 설정 전체</string>
@@ -2082,9 +2082,9 @@
     <string name="tap_to_clear">%1$s · 지우기</string>
     <string name="kept_up_to_400_mb_so">다음에 바로 시작되도록 최대 400MB까지 보관해요.</string>
     <string name="similar_music_when_the_queue_ends">대기열이 끝나면 비슷한 음악 재생</string>
-    <string name="prism_s_own_radio_picked_on">내가 듣고, 좋아요 하고, 저장한 음악을 바탕으로 휴대전화에서 고르는 Prism 자체 라디오</string>
-    <string name="prism_music_s_radio_for_songs">들어 보지 못한 곡을 위한 Prism Music 라디오</string>
-    <string name="mostly_your_music_with_two_new">Prism Music 라디오 사이사이에 어울리는 내 곡을 섞어서</string>
+    <string name="prism_s_own_radio_picked_on">내가 듣고, 좋아요 하고, 저장한 음악을 바탕으로 휴대전화에서 고르는 Everwave 자체 라디오</string>
+    <string name="prism_music_s_radio_for_songs">들어 보지 못한 곡을 위한 Everwave Music 라디오</string>
+    <string name="mostly_your_music_with_two_new">Everwave Music 라디오 사이사이에 어울리는 내 곡을 섞어서</string>
     <string name="offline_it_s_always_your_music">. 오프라인에서는 항상 내 음악이에요.</string>
     <string name="autoplay_and_radios_play_songs">자동재생과 라디오에서 노래로 재생</string>
     <string name="a_music_video_in_autoplay_or">자동재생이나 라디오의 뮤직비디오는 노래로 재생되고, 노래 버전이 없는 동영상은 빠져요.</string>
@@ -2240,7 +2240,7 @@
     <string name="in_devices_connections">기기 및 연결에서</string>
     <string name="like_20h_4m">\"20시간 4분\"처럼</string>
     <string name="like_1_204_min">\"1,204분\"처럼</string>
-    <string name="your_accent_instead_of_prism_s">Prism 그라데이션 대신 내 강조 색상</string>
+    <string name="your_accent_instead_of_prism_s">Everwave 그라데이션 대신 내 강조 색상</string>
     <string name="on_december_1_when_your_year">12월 1일, 한 해가 정리되면</string>
     <string name="in_the_grid_auto_fits_as">그리드에서. 자동은 화면 너비에 맞게 최대한 많이 넣어요.</string>
     <string name="song_counts_owners_and_years">곡 수, 소유자, 연도</string>
@@ -2302,7 +2302,7 @@
     <string name="nothing_playing_yet">아직 재생 중인 곡이 없어요</string>
     <string name="everyone_needs_prism_on_the_same">• 모두 같은 Wi-Fi나 한 휴대전화의 핫스팟에서 Prism을 사용해야 해요.</string>
     <string name="each_phone_streams_the_music_itself">• 각 휴대전화가 직접 음악을 스트리밍하므로 게스트는 자기 데이터나 Wi-Fi를 써요.</string>
-    <string name="phones_talk_to_each_other_directly">• 휴대전화끼리 직접 연결돼요. Prism 서버가 없고, 세션이 끝나면 아무것도 공유되지 않아요.</string>
+    <string name="phones_talk_to_each_other_directly">• 휴대전화끼리 직접 연결돼요. Everwave 서버가 없고, 세션이 끝나면 아무것도 공유되지 않아요.</string>
     <string name="some_public_and_work_wi_fi">• 일부 공용 Wi-Fi나 회사 Wi-Fi는 휴대전화끼리 연결되지 않게 막아요. 그럴 때는 핫스팟을 쓰세요.</string>
     <string name="widget_color">위젯 색상</string>
     <string name="widget">위젯</string>
@@ -2357,7 +2357,7 @@
     <string name="bluetooth">Bluetooth</string>
     <string name="wired">유선</string>
     <string name="playing">" · 재생 중"</string>
-    <string name="prism_devices">Prism 기기</string>
+    <string name="prism_devices">Everwave 기기</string>
     <string name="bring_here">여기로 가져오기</string>
     <string name="connecting">" · 연결하는 중…"</string>
     <string name="none_found_they_show_here_when">찾은 기기가 없어요. 같은 Wi-Fi에서 Google Cast(Chromecast, Google TV)나 DLNA / UPnP(흔히 미디어 공유라고 해요)를 지원하는 기기가 여기에 표시돼요.</string>
@@ -2499,15 +2499,15 @@
     <string name="stats">통계</string>
     <string name="skip_tour">둘러보기 건너뛰기</string>
     <string name="back">뒤로</string>
-    <string name="what_s_new_in_prism">Prism %1$s의 새로운 기능</string>
+    <string name="what_s_new_in_prism">Everwave %1$s의 새로운 기능</string>
     <string name="welcome_to_prism">Prism에 오신 것을 환영해요</string>
     <string name="your_music_refracted_here_s_a">내 음악, 프리즘을 통해. 1분 만에 무엇을 할 수 있는지 둘러보세요. 스와이프하거나 시작을 탭하세요.</string>
     <string name="welcome_to_the_new_prism">새로운 Prism에 오신 것을 환영해요</string>
-    <string name="prism_is_redrawn_from_the_ground">Prism %1$s은(는) 처음부터 새로 디자인되었고, 그 어느 때보다 많은 걸 할 수 있어요. 1분 만에 둘러보세요. 스와이프하거나 시작을 탭하세요.</string>
+    <string name="prism_is_redrawn_from_the_ground">Everwave %1$s은(는) 처음부터 새로 디자인되었고, 그 어느 때보다 많은 걸 할 수 있어요. 1분 만에 둘러보세요. 스와이프하거나 시작을 탭하세요.</string>
     <string name="you_can_take_it_again_from">설정 → 백업 및 정보에서 다시 볼 수 있어요.</string>
     <string name="notifications_are_on">알림이 켜져 있어요.</string>
     <string name="allow_notifications">알림 허용</string>
-    <string name="turn_them_on_in_android_s">Android 설정에서 Prism 알림을 켜세요.</string>
+    <string name="turn_them_on_in_android_s">Android 설정에서 Everwave 알림을 켜세요.</string>
     <string name="your_starting_point_made_from_what">내가 듣는 음악으로 만든 시작 화면이에요.</string>
     <string name="the_replay_card_at_the_top">맨 위의 Replay 카드: 올해 지금까지의 기록(모양은 설정 → 홈 및 보관함 → Replay 카드에서 골라요)</string>
     <string name="quick_picks_songs_around_the_artists">빠른 선곡: 내가 듣는 아티스트와 관련된 곡, 옆으로 스와이프하면 더 볼 수 있어요</string>
@@ -2535,10 +2535,10 @@
     <string name="daily_mixes_group_the_artists_you">데일리 믹스는 내가 듣는 아티스트를 잘 어울리는 것끼리 묶어요</string>
     <string name="release_radar_finds_new_music_from">릴리즈 레이더는 팔로우하는 아티스트의 새 음악을 찾아요</string>
     <string name="made_for_you_also_has_mixes">맞춤 추천에는 내 음악으로 만든 믹스와 반복 재생도 있어요. 내 재생 기록만으로 만들어서 오프라인에서도 작동해요</string>
-    <string name="when_the_queue_ends_prism_s">대기열이 끝나면 Prism 라디오가 내 음악에서 골라요(설정 → 재생 → 대기열이 끝나면)</string>
+    <string name="when_the_queue_ends_prism_s">대기열이 끝나면 Everwave 라디오가 내 음악에서 골라요(설정 → 재생 → 대기열이 끝나면)</string>
     <string name="tap_shuffle_twice_on_a_playlist">재생목록에서 셔플을 두 번 탭하면 스마트 셔플: 새로운 곡이 섞여 들어가요</string>
     <string name="not_for_me_and_leave_out">\"관심 없음\"과 \"내 취향에서 제외\"로 원하지 않는 걸 빼요</string>
-    <string name="find_anything_in_prism_music_or">Prism Music에서 무엇이든 찾거나, 주변에서 나오는 노래를 알아보세요.</string>
+    <string name="find_anything_in_prism_music_or">Everwave Music에서 무엇이든 찾거나, 주변에서 나오는 노래를 알아보세요.</string>
     <string name="filters_for_songs_videos_albums_artists">노래, 동영상, 앨범, 아티스트, 팟캐스트, 라이브 필터</string>
     <string name="on_this_phone_searches_your_own">\"이 휴대전화\"로 내 음악 파일을 검색해요</string>
     <string name="the_waveform_button_in_the_search">검색창의 파형 버튼으로 노래를 인식해요</string>
@@ -2547,7 +2547,7 @@
     <string name="everything_you_keep_with_or_without">YouTube Music 계정이 있든 없든, 내가 모은 모든 것.</string>
     <string name="liked_songs_downloads_and_the_music">좋아요 표시한 곡, 다운로드, 휴대전화의 음악 파일</string>
     <string name="make_playlists_and_save_albums_without">재생목록을 만들고 앨범을 저장하세요. 계정이 없으면 이 휴대전화에 저장돼요</string>
-    <string name="a_prism_account_settings_at_the">Prism Account(설정 맨 위)는 내 이름과 사진(내 사진이나 Prism 사진)으로, 모두 이 휴대전화에 저장돼요. YouTube Music 보관함의 사본을 보관할 수도 있어요</string>
+    <string name="a_prism_account_settings_at_the">Everwave Account(설정 맨 위)는 내 이름과 사진(내 사진이나 Everwave 사진)으로, 모두 이 휴대전화에 저장돼요. YouTube Music 보관함의 사본을 보관할 수도 있어요</string>
     <string name="blend_makes_a_playlist_of_two">Blend는 친구와 두 사람의 취향을 담은 재생목록을 만들어요. 서로의 코드를 스캔하면 두 휴대전화 모두에 생겨요</string>
     <string name="listen_together_plays_in_step_with">함께 듣기로 같은 Wi-Fi의 친구와 맞춰서 들어요</string>
     <string name="your_listening_recapped_on_your_phone">휴대전화에서 정리한 나의 감상 기록.</string>
@@ -2556,7 +2556,7 @@
     <string name="share_any_slide_as_a_picture">어떤 슬라이드든 이미지로 공유</string>
     <string name="music_beyond_your_phone">휴대전화를 넘어서는 음악.</string>
     <string name="play_on_speakers_tvs_and_chromecasts">스피커, TV, Chromecast에서 재생: 컨트롤 아래의 기기 줄을 탭하세요</string>
-    <string name="control_prism_from_a_browser_on">컴퓨터 브라우저로 Prism 제어</string>
+    <string name="control_prism_from_a_browser_on">컴퓨터 브라우저로 Everwave 제어</string>
     <string name="hand_what_s_playing_to_another">재생 중인 음악을 Prism이 있는 다른 휴대전화나 태블릿으로 넘기기</string>
     <string name="prism_takes_its_color_from_what">Prism은 재생 중인 곡에서 색상을 가져와요. 원하는 만큼 바꿔 보세요.</string>
     <string name="appearance_the_spectrum_s_colors_or">테마 및 색상, 텍스트 및 아이콘: 빛의 색상(또는 흰색), 강조 색상, 글꼴, 아이콘, 배경</string>
@@ -2569,13 +2569,13 @@
     <string name="the_page_background_plain_tinted_with">페이지 배경: 단색, 강조 색상으로 물든 색, 또는 내 색상</string>
     <string name="each_group_says_everything_it_changes">각 그룹에서 앱의 어떤 부분이 바뀌는지 알려 줘요</string>
     <string name="smaller_things_that_make_prism_yours">Prism을 나답게 만드는 작은 것들.</string>
-    <string name="hold_prism_s_icon_for_search">Prism 아이콘을 길게 누르면 검색, 노래 인식, 좋아요 표시한 곡, 다운로드</string>
+    <string name="hold_prism_s_icon_for_search">Everwave 아이콘을 길게 누르면 검색, 노래 인식, 좋아요 표시한 곡, 다운로드</string>
     <string name="library_pick_its_tiles_or_put">보관함: 타일을 고르거나 재생목록을 먼저 표시(보관함 맨 위의 편집 버튼)</string>
-    <string name="pin_prism_playlists_to_home_customize">Prism 재생목록을 홈에 고정(홈 맞춤 설정 → 고정된 재생목록)</string>
+    <string name="pin_prism_playlists_to_home_customize">Everwave 재생목록을 홈에 고정(홈 맞춤 설정 → 고정된 재생목록)</string>
     <string name="song_credits_in_any_song_s">모든 곡의 메뉴에서 곡 크레딧 보기</string>
     <string name="see_which_downloads_failed_and_why">어떤 다운로드가 왜 실패했는지 확인</string>
     <string name="settings_customize_prism_looks_your_whole">설정 → 룩: 전체 모양을 한 번의 탭으로 저장, 전환, 공유해요.</string>
-    <string name="try_prism_s_own_paper_midnight">Prism 기본 룩을 써 보세요: 페이퍼, 미드나잇, 네온, 소프트, 스튜디오, 바이닐</string>
+    <string name="try_prism_s_own_paper_midnight">Everwave 기본 룩을 써 보세요: 페이퍼, 미드나잇, 네온, 소프트, 스튜디오, 바이닐</string>
     <string name="save_yours_update_it_when_you">내 룩을 저장하고, 바꾸면 업데이트하고, QR 코드나 코드, 파일로 공유하세요</string>
     <string name="browse_looks_people_shared_under_from">커뮤니티에서 사람들이 공유한 룩을 둘러보세요</string>
     <string name="one_look_by_day_and_another">일출과 일몰에 맞춰 낮에는 이 룩, 밤에는 저 룩</string>
@@ -2593,7 +2593,7 @@
     <string name="less_work_while_lists_scroll_while">목록을 스크롤할 때, 검색에 입력할 때, 곡을 재생할 때 할 일을 줄였어요</string>
     <string name="if_something_still_stutters_settings_backup">여전히 버벅이는 곳이 있다면 설정 → 백업 및 정보 → 진단에 어디서 그랬는지 기록되니 공유해 주세요</string>
     <string name="settings_customize_prism_lyrics_how_your">설정 → 가사 및 따라 부르기: 모든 선택지의 예시와 함께 가사 모양을 정해요.</string>
-    <string name="six_styles_prism_classic_karaoke_bold">6가지 스타일: Prism, 클래식 노래방, 볼드 카드, 글로우, 타자기, 차분하게</string>
+    <string name="six_styles_prism_classic_karaoke_bold">6가지 스타일: Everwave, 클래식 노래방, 볼드 카드, 글로우, 타자기, 차분하게</string>
     <string name="the_sung_line_and_the_others">부르는 줄과 다른 줄을 흰색, 내 빛, 강조 색상, 커버 색상, 또는 내 색상으로</string>
     <string name="weight_line_spacing_how_dim_the">굵기, 줄 간격, 다른 줄의 흐린 정도, 흐림 강도, 대문자, 그림자</string>
     <string name="the_sung_line_near_the_top">부르는 줄을 위쪽, 3분의 1 지점, 가운데에 두고, 다음 줄을 몇 줄 보여 줄지</string>
@@ -2602,7 +2602,7 @@
     <string name="a_few_things_you_asked_for">요청하신 몇 가지.</string>
     <string name="library_history_what_you_played_by">보관함 → 기록: 이 휴대전화나 계정에서 들은 곡을 날짜별로</string>
     <string name="liked_a_song_and_its_video">노래와 동영상 둘 다 좋아요 했나요? 노래로 한 번만 표시돼요</string>
-    <string name="prism_s_own_volume_apart_from">휴대전화와 별개인 Prism 자체 볼륨(설정 → 플레이어)</string>
+    <string name="prism_s_own_volume_apart_from">휴대전화와 별개인 Everwave 자체 볼륨(설정 → 플레이어)</string>
     <string name="hide_the_status_bar_customize_prism">상태 표시줄 숨기기(설정 → 탭 및 미니 플레이어)</string>
     <string name="settings_pages_are_tidier_tap_beside">설정 페이지가 더 깔끔해졌어요. 설정 옆의 ⓘ를 탭하면 자세히 볼 수 있어요</string>
     <string name="library_s_tiles_the_edit_button">보관함 타일: 보관함 맨 위의 편집 버튼</string>
@@ -2616,7 +2616,7 @@
     <string name="hold_a_playlist_move_to_a">재생목록을 길게 누르고 → 폴더로 이동. 보관함의 항목을 길게 누르고 → 맨 위에 고정</string>
     <string name="playlists_albums_and_artists_each_a">재생목록, 앨범, 아티스트를 각각 목록이나 그리드로. 가로 커버 2, 3, 4개</string>
     <string name="make_a_cover_for_a_playlist">재생목록 커버를 만들거나 아티스트에 내 사진 사용</string>
-    <string name="keep_youtube_playlists_and_copy_them">계정 없이 YouTube 재생목록을 보관하고 Prism 재생목록으로 복사</string>
+    <string name="keep_youtube_playlists_and_copy_them">계정 없이 YouTube 재생목록을 보관하고 Everwave 재생목록으로 복사</string>
     <string name="tabs_downloads_liked_songs_or_podcasts">탭: 다운로드, 좋아요 표시한 곡, 팟캐스트를 탭으로, 내가 정한 이름, 글자만, 스와이프로 전환</string>
     <string name="search_starts_from_your_music">검색은 내 음악에서 시작해요.</string>
     <string name="type_a_line_of_a_song">가사 한 줄을 입력해서 곡을 찾으세요</string>
@@ -2647,7 +2647,7 @@
     <string name="normalize_volume_s_level_and_albums">모든 곡을 같은 음량으로: 음량 레벨, 앨범은 원래대로 유지</string>
     <string name="your_own_equalizer_presets_shared_as">코드로 공유하는 나만의 이퀄라이저 프리셋, 자동차용과 이어폰용 따로</string>
     <string name="fades_for_the_sleep_timer_and">취침 타이머와 일시중지·재생 시 페이드</string>
-    <string name="liked_how_prism_1_6_looked">Prism 1.6의 모양이 좋았나요? 선택할 수 있게 돌아왔어요.</string>
+    <string name="liked_how_prism_1_6_looked">Everwave 1.6의 모양이 좋았나요? 선택할 수 있게 돌아왔어요.</string>
     <string name="the_classic_look_customize_prism_looks">클래식 룩: 설정 → 룩</string>
     <string name="or_only_its_icons_its_bold">또는 아이콘, 굵은 글자, 단순한 컨트롤만</string>
     <string name="the_player_s_buttons_apart_instead">플레이어 버튼을 캡슐 대신 따로따로</string>
@@ -2684,7 +2684,7 @@
     <string name="shuffle">셔플</string>
     <string name="remove_from_library">보관함에서 삭제</string>
     <string name="play_as_a_dj_set">DJ 세트로 재생</string>
-    <string name="save_a_copy_as_a_prism">사본을 Prism 재생목록으로 저장</string>
+    <string name="save_a_copy_as_a_prism">사본을 Everwave 재생목록으로 저장</string>
     <string name="unpin_from_home">홈에서 고정 해제</string>
     <string name="pin_to_home">홈에 고정</string>
     <string name="copy_link">링크 복사</string>
@@ -2783,7 +2783,7 @@
     <string name="nothing_found">찾은 항목 없음</string>
     <string name="no_shows_or_episodes_for_try">\"%1$s\"에 해당하는 프로그램이나 에피소드가 없어요. 프로그램 이름이나 진행자로 검색해 보세요.</string>
     <string name="no_podcasts_page_here">여기서는 팟캐스트 페이지를 사용할 수 없어요</string>
-    <string name="prism_music_s_podcasts_page_isn">내 국가에서는 Prism Music 팟캐스트 페이지를 제공하지 않아요. 검색으로는 여전히 프로그램과 에피소드를 찾을 수 있어요: 검색한 다음 팟캐스트나 에피소드를 고르세요.</string>
+    <string name="prism_music_s_podcasts_page_isn">내 국가에서는 Everwave Music 팟캐스트 페이지를 제공하지 않아요. 검색으로는 여전히 프로그램과 에피소드를 찾을 수 있어요: 검색한 다음 팟캐스트나 에피소드를 고르세요.</string>
     <string name="save_to_library">보관함에 저장</string>
     <string name="stop_listening">듣기 중지</string>
     <string name="listen">듣기</string>
@@ -2857,7 +2857,7 @@
     <string name="search_and_recognize">검색과 노래 인식</string>
     <string name="your_library">내 보관함</string>
     <string name="replay_and_rewind">Replay와 Rewind</string>
-    <string name="prism_connect">Prism Connect</string>
+    <string name="prism_connect">Everwave Connect</string>
     <string name="color_your_way">내 마음대로 색상</string>
     <string name="also_new">그 밖의 새로운 기능</string>
     <string name="the_player_your_way">내 마음대로 플레이어</string>
@@ -2869,7 +2869,7 @@
     <string name="settings_easier_to_find">더 찾기 쉬워진 설정</string>
     <string name="shapes_icons_and_type">모양, 아이콘, 글자</string>
     <string name="sound_your_way">내 마음대로 사운드</string>
-    <string name="classic_prism">클래식 Prism</string>
+    <string name="classic_prism">클래식 Everwave</string>
     <string name="stay_in_the_loop">소식 받기</string>
     <string name="scan_a_code">코드 스캔</string>
     <string name="your_likes_from_the_last_30">지난 30일 동안 좋아요 표시한 곡</string>
@@ -2890,7 +2890,7 @@
     <string name="recently_opened">최근에 연 항목</string>
     <string name="recent_searches">최근 검색어</string>
     <string name="moods_genres_for_you">나를 위한 분위기 및 장르</string>
-    <string name="prism_playback_diagnostics">Prism 재생 진단</string>
+    <string name="prism_playback_diagnostics">Everwave 재생 진단</string>
     <string name="now_playing">지금 재생 중</string>
     <string name="next_in_queue">대기열의 다음 곡</string>
     <string name="next_from">다음 재생: %1$s</string>
@@ -2898,7 +2898,7 @@
     <string name="that_look_code_couldn_t_be">룩 코드를 읽을 수 없어요</string>
     <string name="that_isn_t_a_youtube_or">YouTube나 YouTube Music 링크가 아니에요</string>
     <string name="couldn_t_start">%1$s을(를) 시작할 수 없어요</string>
-    <string name="point_at_a_prism_look_s">Prism 룩 코드를 비추세요</string>
+    <string name="point_at_a_prism_look_s">Everwave 룩 코드를 비추세요</string>
     <string name="hosting_code">호스팅 중 · 코드 %1$s</string>
     <string name="t_1_listening">" · 1명 듣는 중"</string>
     <string name="with">%1$s님과 함께</string>
@@ -3002,7 +3002,7 @@
     <string name="kugou_word_by_word_many_asian">단어별 · 아시아 노래가 많음</string>
     <string name="unison">Unison</string>
     <string name="lyrics_listeners_submit_few_songs_so">청취자가 올린 가사 · 아직 곡이 적음</string>
-    <string name="prism_music">Prism Music</string>
+    <string name="prism_music">Everwave Music</string>
     <string name="lyricfind_lines_or_plain">줄별 또는 일반 텍스트</string>
     <string name="genius">Genius</string>
     <string name="plain_text_also_fills_in_starred">일반 텍스트 · 별표로 가린 단어도 채워요</string>
@@ -3128,7 +3128,7 @@
     <string name="calm">차분하게</string>
     <string name="no_animation_the_line_simply_brightens">애니메이션 없이 줄만 밝아져요</string>
     <string name="the_phone_s_volume">휴대전화 볼륨</string>
-    <string name="prism_s_own_volume">Prism 자체 볼륨</string>
+    <string name="prism_s_own_volume">Everwave 자체 볼륨</string>
     <string name="thin">가늘게</string>
     <string name="near_the_top">위쪽</string>
     <string name="the_most_lines_ahead_show">다음 줄이 가장 많이 보여요</string>
@@ -3173,7 +3173,7 @@
     <string name="the_gallery_needs_a_newer_prism">갤러리를 보려면 최신 Prism이 필요해요</string>
     <string name="by_2">%1$s 제작</string>
     <string name="a_look">룩</string>
-    <string name="how_prism_comes_outfit_the_split">기본 상태: Prism 고유 글꼴, 스펙트럼 색, 부드러운 모서리</string>
+    <string name="how_prism_comes_outfit_the_split">기본 상태: Everwave 고유 글꼴, 스펙트럼 색, 부드러운 모서리</string>
     <string name="paper">페이퍼</string>
     <string name="light_serif_type_ink_instead_of">밝은 테마, 세리프 글꼴, 색 대신 잉크, 따뜻한 종이</string>
     <string name="midnight">미드나잇</string>
@@ -3185,7 +3185,7 @@
     <string name="black_and_white_nothing_extra">흑백, 단순한 플레이어, 음악의 색 외에는 색이 없음</string>
     <string name="white_light_no_accent_compact_classic">흰색 빛, 강조 색상 없음, 촘촘하게, 클래식 컨트롤</string>
     <string name="a_record_on_the_player_warm">플레이어 위의 레코드, 따뜻한 호박색, 세리프 제목</string>
-    <string name="prism_1_6_s_look_its">Prism 1.6의 모양: 그때의 아이콘, 굵은 글자, 단순한 컨트롤, 유리 효과 없음</string>
+    <string name="prism_1_6_s_look_its">Everwave 1.6의 모양: 그때의 아이콘, 굵은 글자, 단순한 컨트롤, 유리 효과 없음</string>
     <string name="your_light_s_colors">내 빛의 색상</string>
     <string name="spectrum_in_bands">띠 모양 스펙트럼</string>
     <string name="background_strength">배경 강도</string>
@@ -3217,7 +3217,7 @@
     <string name="lyrics_progress_line">가사 진행 선</string>
     <string name="lyrics_source_button">가사 출처 버튼</string>
     <string name="lyrics_source_button_info">따라 부르기 옆에 가사의 출처를 보여 주는 버튼. 탭하면 다른 출처를 고를 수 있습니다.</string>
-    <string name="tour_179_language">내 언어로 쓰는 Prism</string>
+    <string name="tour_179_language">내 언어로 쓰는 Everwave</string>
     <string name="tour_179_language_body">31개 언어. Prism은 휴대전화의 언어를 따르며, 다른 언어를 고를 수도 있습니다.</string>
     <string name="tour_179_language_youtube">곡 크레딧과 YouTube 자체 섹션도 그 언어로 나옵니다</string>
     <string name="tour_179_versions">곡이 잘못된 녹음으로 재생될 때 다른 버전 재생</string>
@@ -3298,10 +3298,10 @@
     <string name="that_look_file_is_too_big">룩 파일이 너무 커요</string>
     <string name="something_went_wrong">문제가 발생했어요</string>
     <string name="you_re_offline_check_your_connection">오프라인 상태예요. 연결을 확인하고 다시 시도하세요.</string>
-    <string name="prism_music_took_too_long_to">Prism Music의 응답이 너무 늦어요. 다시 시도하세요.</string>
+    <string name="prism_music_took_too_long_to">Everwave Music의 응답이 너무 늦어요. 다시 시도하세요.</string>
     <string name="couldn_t_connect_securely_on_public">안전하게 연결할 수 없어요. 공용 Wi-Fi나 VPN을 쓰고 있나요? 다른 네트워크로 시도해 보세요.</string>
     <string name="youtube_is_limiting_requests_right_now">지금 YouTube가 요청을 제한하고 있어요. 몇 분 후 다시 시도하세요.</string>
-    <string name="prism_music_is_having_trouble_right">지금 Prism Music에 문제가 있어요. 잠시 후 다시 시도하세요.</string>
+    <string name="prism_music_is_having_trouble_right">지금 Everwave Music에 문제가 있어요. 잠시 후 다시 시도하세요.</string>
     <string name="pairing_codes_when_another_device_wants">다른 기기가 여기서 재생하려고 할 때의 페어링 코드</string>
     <string name="new_releases">최신 음악</string>
     <string name="new_music_from_artists_you_follow">팔로우하는 아티스트의 새 음악</string>
@@ -3316,19 +3316,19 @@
     <string name="the_download_isn_t_prism">다운로드한 파일이 Prism이 아니에요</string>
     <string name="that_s_not_newer_than_this">지금 Prism보다 새로운 버전이 아니에요</string>
     <string name="couldn_t_open_that_file">파일을 열 수 없어요</string>
-    <string name="android_wouldn_t_install_it_over">Android가 지금 Prism 위에 설치하지 않았어요(서명이 달라요)</string>
+    <string name="android_wouldn_t_install_it_over">Android가 지금 Everwave 위에 설치하지 않았어요(서명이 달라요)</string>
     <string name="not_enough_space_to_install_the">업데이트를 설치할 공간이 부족해요</string>
     <string name="the_update_didn_t_install">업데이트를 설치하지 못했어요</string>
     <string name="settings_looks">설정 및 룩</string>
     <string name="everything_you_ve_set_your_looks">내가 정한 모든 설정, 룩, 글꼴, 배경</string>
-    <string name="prism_playlists_folders_and_pins_starred">Prism 재생목록, 폴더와 고정 항목, 별표한 아티스트, 내 커버, Blend, 다운로드한 곡 목록</string>
+    <string name="prism_playlists_folders_and_pins_starred">Everwave 재생목록, 폴더와 고정 항목, 별표한 아티스트, 내 커버, Blend, 다운로드한 곡 목록</string>
     <string name="listening_history_replay">감상 기록 및 Replay</string>
     <string name="what_you_ve_played_likes_replay">들은 곡, 좋아요, Replay와 Rewind, 저장된 가사, 최근 검색어</string>
     <string name="accounts">계정</string>
-    <string name="your_youtube_music_sign_in_and">YouTube Music 로그인과 Prism Account</string>
+    <string name="your_youtube_music_sign_in_and">YouTube Music 로그인과 Everwave Account</string>
     <string name="downloaded_songs">다운로드한 곡</string>
     <string name="the_audio_itself_otherwise_they_re">오디오 파일 자체(포함하지 않으면 복원 후 다시 가져와요)</string>
-    <string name="that_file_isn_t_a_prism_2">Prism 백업 파일이 아니에요</string>
+    <string name="that_file_isn_t_a_prism_2">Everwave 백업 파일이 아니에요</string>
     <string name="that_backup_is_from_a_newer">더 새로운 Prism에서 만든 백업이에요. 먼저 업데이트하세요</string>
     <string name="it_stopped_without_saying_why">이유 없이 멈췄어요</string>
     <string name="youtube_refused_the_download_link_403">YouTube가 다운로드 링크를 거부했어요(403). 다시 시도하면 새 링크를 받아요</string>
@@ -3443,13 +3443,13 @@
     <string name="october_december">10월–12월</string>
     <string name="your_rewind_is_ready_2">%1$s Rewind가 준비됐어요</string>
     <string name="your_year_in_music_your_top">나의 올해 음악: 가장 많이 들은 곡, 아티스트 등을 휴대전화에서 정리했어요.</string>
-    <string name="prism_s_own_icons">Prism 고유 아이콘</string>
+    <string name="prism_s_own_icons">Everwave 고유 아이콘</string>
     <string name="cupertino">쿠퍼티노</string>
     <string name="in_the_style_of_apple_s">Apple 앱 스타일: 채워진 탭, 뒤로 가기는 꺾쇠</string>
     <string name="facet">Facet</string>
     <string name="straight_lines_and_sharp_corners_every">직선과 각진 모서리: 모든 곡선을 면으로 깎았어요</string>
     <string name="drawn_in_dots_like_a_dot">도트 매트릭스 디스플레이처럼 점으로 그렸어요</string>
-    <string name="prism_1_6_s_icons_a">Prism 1.6의 아이콘: 예전 그대로 더 굵은 선</string>
+    <string name="prism_1_6_s_icons_a">Everwave 1.6의 아이콘: 예전 그대로 더 굵은 선</string>
     <string name="outline">윤곽선</string>
     <string name="lines_filled_in_when_picked">선택하면 채워지는 선</string>
     <string name="duotone">듀오톤</string>
@@ -3667,7 +3667,7 @@
     <string name="couldn_t_load_the_song">%1$s에서 곡을 불러올 수 없어요</string>
     <string name="load_failed">%1$s: 불러오기 실패(%2$s %3$s)</string>
     <string name="one_song_at_a_time">%1$s: 한 번에 한 곡만</string>
-    <string name="a_prism_device">Prism 기기</string>
+    <string name="a_prism_device">Everwave 기기</string>
     <string name="pairing_code_2">페어링 코드: %1$s %2$s</string>
     <string name="wants_to_play_music_on_this">%1$s에서 이 기기로 음악을 재생하려고 해요. 페어링하려면 %2$s에 이 코드를 입력하세요.</string>
     <string name="open_prism_on_first_android_only">먼저 %1$s에서 Prism을 여세요. Android는 Prism이 열려 있거나 이미 재생 중일 때만 그곳에서 재생을 시작하게 해요</string>
@@ -3696,7 +3696,7 @@
     <string name="failed_3">%1$s: %2$s 실패(%3$s %4$s)</string>
     <string name="failed_http">%1$s: %2$s 실패(HTTP %3$s)</string>
     <string name="a_friend">친구</string>
-    <string name="a_prism_listener">Prism 리스너</string>
+    <string name="a_prism_listener">Everwave 리스너</string>
     <string name="your_friend">내 친구</string>
     <string name="on_4">%2$s의 %1$s</string>
     <string name="autoeq_s_file_for_had_no">AutoEq의 %1$s 파일에 필터가 없어요</string>
@@ -3714,7 +3714,7 @@
     <string name="shared">공유됨</string>
     <string name="playlists_of">재생목록: %2$s개 중 %1$s개</string>
     <string name="albums_and_artists">앨범 및 아티스트</string>
-    <string name="prism_playlist">Prism 재생목록 · %1$s</string>
+    <string name="prism_playlist">Everwave 재생목록 · %1$s</string>
     <string name="my_playlist">내 재생목록</string>
     <string name="couldn_t_listen">들을 수 없어요</string>
     <string name="the_microphone_isn_t_available">마이크를 사용할 수 없어요</string>
@@ -3765,8 +3765,8 @@
     <string name="your_blend_name_all">Blend 이름: %1$s\n장르: %2$s\n</string>
     <string name="and_a_random_id_for_this_all">그리고 친구의 휴대전화가 새 코드가 어떤 Blend용인지 알 수 있도록 이 휴대전화의 임의 ID가 들어가요. 그 밖에는 아무것도 없어요: 기록, 시간, 계정 정보 모두 없어요. 재생하지 않을 아티스트와 취향에서 제외한 곡 및 재생목록도 여기서 빠져요.</string>
     <string name="download_again_in_premium_quality_256_all">%1$s을(를) Premium 음질(256kbps)로 다시 다운로드할까요? 각 곡을 처음부터 다시 받으며, 다 받기 전까지는 휴대전화가 아닌 인터넷에서 재생돼요.</string>
-    <string name="the_progress_bar_and_play_ring_all">플레이어와 미니 플레이어의 진행 표시줄과 재생 링, 모든 목록에서 재생 중인 곡(과 막대), 스위치, 현재 탭과 칩, 설정 아이콘, 홈의 Replay 카드와 이어서 듣기 줄, 좋아요 표시한 곡 커버, 가사 진행 선, 하이라이트 태그. 홈 화면 위젯은 Prism 고유 색상을 유지해요.</string>
-    <string name="lights_all_of_these_in_in_all">%1$s은(는) 이 모든 요소를 %2$s(으)로 밝혀요(%4$s 모드에서는 %3$s). 반투명 배경과 Prism 고유의 색깔 타일(분위기, 장르, Replay 카드)도 회색으로 바꾸고, 홈 화면 위젯도 회색으로 만들어요. 커버와 사진은 색을 유지하고, 강조 색상(②)은 원래 쓰이는 곳에 그대로 남아요.</string>
+    <string name="the_progress_bar_and_play_ring_all">플레이어와 미니 플레이어의 진행 표시줄과 재생 링, 모든 목록에서 재생 중인 곡(과 막대), 스위치, 현재 탭과 칩, 설정 아이콘, 홈의 Replay 카드와 이어서 듣기 줄, 좋아요 표시한 곡 커버, 가사 진행 선, 하이라이트 태그. 홈 화면 위젯은 Everwave 고유 색상을 유지해요.</string>
+    <string name="lights_all_of_these_in_in_all">%1$s은(는) 이 모든 요소를 %2$s(으)로 밝혀요(%4$s 모드에서는 %3$s). 반투명 배경과 Everwave 고유의 색깔 타일(분위기, 장르, Replay 카드)도 회색으로 바꾸고, 홈 화면 위젯도 회색으로 만들어요. 커버와 사진은 색을 유지하고, 강조 색상(②)은 원래 쓰이는 곳에 그대로 남아요.</string>
     <string name="artist_names_and_links_on_album_all">앨범과 재생목록 페이지의 아티스트 이름과 링크, 아티스트 페이지의 별표, 더보기, 신곡, 목록과 메뉴의 체크 표시와 선택된 줄, Replay의 상위 3개와 막대, 텍스트 커서, 심플 패턴 배경, 페이지 배경이 강조 색조일 때의 페이지 색조. 곡 목록과 플레이어 글자에는 쓰이지 않아요(플레이어는 플레이어 설정에서 테마나 내 배경을 골랐을 때만 써요).</string>
     <string name="wallpaper_taken_from_your_phone_s_all">배경화면: 다른 앱처럼 휴대전화 배경화면에서 가져오며, 배경화면을 바꾸면 함께 바뀌어요. 페이지 배경이 자동이면 시트와 단색 페이지도 배경화면의 색조를 띠어요.</string>
     <string name="the_ambient_frost_behind_home_search_all">홈, 검색, 보관함, Replay, 설정 뒤의 앰비언트 반투명 효과(자동은 커버 색상을 유지하고, 단색은 회색으로, 색조는 그 색으로 물들여요), 반투명 유리가 꺼졌을 때의 해당 페이지, 시트와 대화상자. 플레이어와, 사진 색상을 쓰는 앨범, 아티스트, 재생목록 페이지는 제외예요.</string>
@@ -3932,7 +3932,7 @@
     <string name="quick_tiles">빠른 타일</string>
     <string name="up_to_four_actions_as_tiles_at_the_top">메뉴 맨 위에 최대 4개의 동작을 둥근 타일로 둘 수 있어요. 타일을 탭하면 빠지고, 동작 옆의 핀을 탭하면 타일로 들어가요. 끈 동작은 사라지지 않고 메뉴 끝의 더보기 안에 있어요. 플레이어 설정과 이 메뉴 편집은 항상 남아요.</string>
     <string name="no_quick_tiles">타일 없음: 아래 동작을 고정해 추가하세요</string>
-    <string name="back_to_prism_s_menu">Prism 기본 메뉴로 되돌리기</string>
+    <string name="back_to_prism_s_menu">Everwave 기본 메뉴로 되돌리기</string>
     <string name="under_more">더보기 안에</string>
     <string name="quick_tile_s">빠른 타일: %1$s</string>
     <string name="what_s_on_the_player">플레이어에 표시할 항목</string>
@@ -3950,7 +3950,7 @@
     <string name="edit_this_menu_keywords">메뉴 ⋯ 점 더보기 옵션 곡 옵션 빠른 타일 동작 숨기기 표시 편집</string>
     <string name="what_plays_next">다음에 재생할 음악</string>
     <string name="when_the_queue_ends">대기열이 끝나면</string>
-    <string name="when_the_queue_ends_info">정지: 대기열이 끝나면 음악도 멈춰요. 내 음악: 내가 듣는 음악으로 만든 Prism만의 라디오예요. 내 음악과 새 곡: 주로 내 음악에 새 곡을 조금 섞어요. Prism Music: Prism Music 카탈로그로 만든 라디오예요. 오프라인에서는 항상 내 음악이에요.</string>
+    <string name="when_the_queue_ends_info">정지: 대기열이 끝나면 음악도 멈춰요. 내 음악: 내가 듣는 음악으로 만든 Prism만의 라디오예요. 내 음악과 새 곡: 주로 내 음악에 새 곡을 조금 섞어요. Everwave Music: Everwave Music 카탈로그로 만든 라디오예요. 오프라인에서는 항상 내 음악이에요.</string>
     <string name="music_videos_label">뮤직비디오</string>
     <string name="play_them">어디서나 동영상</string>
     <string name="songs_in_radios">라디오에서는 노래로</string>
@@ -4004,20 +4004,20 @@
     <string name="lyrics_glow">가사 글로우</string>
     <string name="bold_card_s_bold_lines">볼드 카드의 굵은 줄</string>
     <string name="glass_clear">투명</string>
-    <!-- 1.8.0 Prism on a TV -->
-    <string name="prism_on_a_tv">TV에서 Prism</string>
-    <string name="share_prism_with_a_tv">TV와 Prism 공유</string>
+    <!-- 1.8.0 Everwave on a TV -->
+    <string name="prism_on_a_tv">TV에서 Everwave</string>
+    <string name="share_prism_with_a_tv">TV와 Everwave 공유</string>
     <string name="from_this_phone_over_your_wi_fi">이 휴대전화에서 Wi-Fi로</string>
-    <string name="tv_share_info">휴대전화가 가진 Prism 사본을 같은 Wi-Fi의 TV에 전달해요. 이 페이지를 벗어나면 공유가 멈춰요.</string>
+    <string name="tv_share_info">휴대전화가 가진 Everwave 사본을 같은 Wi-Fi의 TV에 전달해요. 이 페이지를 벗어나면 공유가 멈춰요.</string>
     <string name="tv_share_steps">TV에서: 앱 스토어에서 Downloader 앱을 받고 출처를 알 수 없는 앱을 설치할 수 있게 허용하세요. 그다음 앱에 이 주소를 입력하고 Prism을 설치하세요.</string>
     <string name="sent_finish_installing_on_the_tv">보냈어요. TV에서 설치를 마무리하세요.</string>
-    <string name="this_copy_can_t_be_shared">이 Prism 사본은 공유할 수 없어요.</string>
+    <string name="this_copy_can_t_be_shared">이 Everwave 사본은 공유할 수 없어요.</string>
     <string name="downloader_code">Downloader 코드</string>
     <string name="downloader_code_detail">%1$s, TV의 Downloader 앱용</string>
     <string name="downloader_code_info">TV의 Downloader에 입력하면 인터넷에서 최신 Prism을 받아요. 이 휴대전화 없이도 작동해요.</string>
     <string name="tv_install_keywords">tv android tv google tv fire tv 티비 텔레비전 설치 인스톨 apk 다운로드 내려받기 보내기 전송 downloader sideload</string>
     <!-- 1.8.0 TV -->
-    <string name="tv_update_ready">Prism %1$s 준비 완료</string>
+    <string name="tv_update_ready">Everwave %1$s 준비 완료</string>
     <string name="tv_update_note">지금 설치하세요: Android는 처음 한 번만 허용을 묻습니다</string>
     <string name="tv_up_next_line">다음 곡: %1$s</string>
     <string name="tv_seek_line">노래 위치: %1$s / %2$s</string>
@@ -4041,11 +4041,11 @@
     <string name="tv_signed_in_on">%1$s에 로그인됨</string>
     <string name="tv_look_sent">내 룩이 %1$s에 적용됨</string>
     <string name="bring_ask_title">%1$s(으)로 내 Prism을 가져갈까요?</string>
-    <string name="bring_ask_text">감상 기록, 좋아요, Prism 재생목록도 %1$s(으)로 가져갈까요?</string>
+    <string name="bring_ask_text">감상 기록, 좋아요, Everwave 재생목록도 %1$s(으)로 가져갈까요?</string>
     <string name="bring_ask_detail">별표한 아티스트, 곡 버전, 가사 타이밍, 하이라이트, 제외 항목도 홈 네트워크로 암호화되어 함께 갑니다. 로그인, 다운로드, 이 휴대전화의 설정은 여기에 남습니다.</string>
     <string name="bring_with_look">내 룩도</string>
     <string name="bring_yes">가져가기</string>
-    <string name="bring_my_prism">내 Prism 가져가기</string>
+    <string name="bring_my_prism">내 Everwave 가져가기</string>
     <string name="bring_sending">%1$s(으)로 Prism을 옮기는 중…</string>
     <string name="bring_done">내 Prism이 %1$s에 있습니다</string>
     <string name="bring_failed">마치지 못했습니다. 다시 시도하세요</string>
@@ -4080,7 +4080,7 @@
     <string name="tv_ambient_screen">앰비언트 화면</string>
     <string name="tv_ambient_after">리모컨 없이 %1$d분 후</string>
     <string name="tv_ambient_info">음악이 재생되고 리모컨을 내려놓으면, TV 화면 보호기 대신 곡과 가사가 천천히 움직이는 어두운 화면이 됩니다.</string>
-    <string name="tv_version">Prism %1$s</string>
+    <string name="tv_version">Everwave %1$s</string>
     <string name="tv_sing_check">이 TV가 충분히 빠른지 확인</string>
     <string name="tv_sing_checking">곡을 재생한 뒤 확인하세요: 약 1분 걸립니다</string>
     <string name="tv_sing_ready">충분히 빠름: 노래하기는 플레이어의 ⋯에 있습니다</string>
@@ -4093,7 +4093,7 @@
     <string name="desk_mode_detail">휴대전화가 충전되고 음악이 재생되는 동안</string>
     <string name="desk_mode_info">휴대전화가 잠들지 않고, 어두워진 화면에 곡과 커버, 가사가 표시돼요. 화면 잔상이 남지 않도록 화면이 천천히 움직여요. 화면을 터치하면 돌아와요.</string>
     <string name="desk_mode_keywords">항상 켜짐 거치대 충전 중 도크 시계 앰비언트 화면 보호기 침대 옆 화면 켜 두기 데스크 책상</string>
-    <string name="tour_180_tv">TV에서 만나는 Prism</string>
+    <string name="tour_180_tv">TV에서 만나는 Everwave</string>
     <string name="tour_180_tv_body">리모컨에 맞게 만든 똑같은 Prism을 Android TV와 Google TV에서 써 보세요.</string>
     <string name="tour_180_tv_phone">휴대전화가 TV에 로그인시키고 리모컨이 돼요</string>
     <string name="tour_180_tv_get">Downloader 앱으로 TV에 설치하세요: 코드 %1$s, 또는 이 휴대전화에서</string>
@@ -4109,7 +4109,7 @@
     <string name="tour_180_player_menu">이 메뉴 편집: 타일을 최대 4개까지 고정하고 나머지는 접어 두세요</string>
     <string name="tour_180_lyrics">네 부분으로 나뉜 가사</string>
     <string name="tour_180_lyrics_body">스타일에서 시작해 애니메이션, 텍스트, 배경, 효과를 고르세요.</string>
-    <string name="tour_180_lyrics_start">Prism, 노래방, 볼드 카드, 글로우, 타자기, 차분하게 중에서 시작하세요</string>
+    <string name="tour_180_lyrics_start">Everwave, 노래방, 볼드 카드, 글로우, 타자기, 차분하게 중에서 시작하세요</string>
     <string name="tour_180_lyrics_smooth">노래방과 볼드 카드가 더 부드럽게 움직여요</string>
     <string name="tour_180_desk">데스크 모드: 충전하며 재생하는 동안 차분한 화면</string>
     <string name="tour_180_crossfade">크로스페이드는 곡의 같은 구간을 되풀이하지 않아요</string>
@@ -4240,7 +4240,7 @@
     <string name="imp_like_on_account_detail">내 계정에서, 몇 곡씩</string>
     <string name="imp_like_on_account_info">각 곡이 YouTube Music 계정에서도 좋아요 표시되어, YouTube Music 앱의 좋아요 표시한 음악에도 나타나요. 끄면 Prism에서만 좋아요 표시돼요.</string>
     <string name="imp_playlists">재생목록</string>
-    <string name="imp_playlists_detail">재생목록 %1$s개, Prism 재생목록으로</string>
+    <string name="imp_playlists_detail">재생목록 %1$s개, Everwave 재생목록으로</string>
     <string name="imp_albums">저장한 앨범</string>
     <string name="imp_albums_detail">앨범 %1$s개, 보관함으로</string>
     <string name="imp_artists">팔로우한 아티스트</string>
@@ -4284,8 +4284,8 @@
     <string name="link_other_network">이 휴대전화는 %1$s와(과) 같은 네트워크에 있지 않아요. 둘 다 같은 Wi-Fi에 있나요?</string>
     <string name="link_no_answer">%1$s이(가) 이 Wi-Fi에 있지만 응답하지 않았어요. 그곳에서 Prism이 열려 있나요? 열려 있다면 Wi-Fi가 기기끼리 연결되지 못하게 막고 있을 수 있어요(클라이언트 격리, 게스트 네트워크에서 흔함).</string>
     <string name="link_tap_to_try_again">응답 없음. 다시 시도하려면 탭하세요</string>
-    <string name="tv_pair_step_where">휴대전화의 Prism 플레이어에서 컨트롤 아래 전송 표시가 있는 줄을 탭하세요(길게 누르지 말고 탭). 또는 ⋯ → 스피커나 TV에서 재생. 그런 다음 %1$s 옆의 리모컨을 탭하세요</string>
-    <string name="tv_pair_step_sign_in">그런 다음 휴대전화에서 ‘이 TV에 로그인’을 탭하세요. 이어서 보관함과 플레이리스트도 가져갈지 물어봐요(나중에: 리모컨 → 내 Prism 가져가기)</string>
+    <string name="tv_pair_step_where">휴대전화의 Everwave 플레이어에서 컨트롤 아래 전송 표시가 있는 줄을 탭하세요(길게 누르지 말고 탭). 또는 ⋯ → 스피커나 TV에서 재생. 그런 다음 %1$s 옆의 리모컨을 탭하세요</string>
+    <string name="tv_pair_step_sign_in">그런 다음 휴대전화에서 ‘이 TV에 로그인’을 탭하세요. 이어서 보관함과 플레이리스트도 가져갈지 물어봐요(나중에: 리모컨 → 내 Everwave 가져가기)</string>
     <string name="tv_backdrop">배경 어둡기</string>
     <string name="tv_backdrop_info">플레이어와 가사 뒤 배경이 얼마나 어두운지. 더 밝게로 하면 가사 아래 뮤직비디오가 더 잘 보여요.</string>
     <string name="tv_backdrop_lighter">더 밝게</string>
@@ -4377,7 +4377,7 @@
     <string name="replay_story_font">스토리 글꼴</string>
     <string name="replay_story_font_info">Replay와 Rewind 스토리의 글자를 어떻게 쓸지 정해요: Prism의 포스터 글꼴, 또는 Prism에 고른 글꼴(텍스트 및 아이콘)로요.</string>
     <string name="replay_story_font_keywords">글꼴 타이포그래피 서체 폰트 스토리 rewind wrapped</string>
-    <string name="replay_story_font_poster">Prism 포스터 글꼴</string>
+    <string name="replay_story_font_poster">Everwave 포스터 글꼴</string>
     <string name="replay_story_font_own">내 글꼴</string>
     <string name="replay_by_hour">시간대별 감상</string>
     <string name="replay_by_day">일별 감상</string>
@@ -4398,7 +4398,7 @@
     <string name="spot_set_up_info">Spotify는 개발자 앱마다 사용자를 몇 명만 허용해서, 리스너마다 자기 앱을 만들어요. 무료이고 나만 써요. 나중에 Spotify가 계정이 허용되지 않았다고 하면, 대시보드에서 앱의 User Management를 열고 Spotify 이름과 이메일을 추가하세요.</string>
     <string name="spot_step_1">1. Spotify 개발자 대시보드를 열고 Spotify 계정으로 로그인하세요. 요청하면 개발자 약관에 동의하세요.</string>
     <string name="spot_open_dashboard">대시보드 열기</string>
-    <string name="spot_step_2">2. Create app을 탭하세요. 이름과 설명은 아무거나 입력하세요(예: \"My Prism\"). Website는 비워 둬도 돼요.</string>
+    <string name="spot_step_2">2. Create app을 탭하세요. 이름과 설명은 아무거나 입력하세요(예: \"My Everwave\"). Website는 비워 둬도 돼요.</string>
     <string name="spot_step_3">3. Redirect URIs에 이 주소를 정확히 추가하고(탭하면 복사돼요) Add를 탭하세요:</string>
     <string name="spot_redirect_uri">Redirect URI</string>
     <string name="spot_step_4">4. \"Which API/SDKs are you planning to use?\"에서 Web API를 체크하세요. Spotify 약관에 동의하고 Save를 탭하세요.</string>
@@ -4447,7 +4447,7 @@
     <string name="spot_disconnect_title">Spotify 연결을 해제할까요?</string>
     <string name="spot_disconnect_text">Prism이 액세스를 잊고 Spotify에 더 이상 묻지 않아요. 이미 Spotify (live)로 기록에 있는 재생은 내 기록 가져오기에서 삭제할 때까지 남아요.</string>
     <string name="spot_forget_client_id">Client ID도 잊기</string>
-    <string name="spot_keep_playlists">재생목록을 Prism 재생목록으로 유지</string>
+    <string name="spot_keep_playlists">재생목록을 Everwave 재생목록으로 유지</string>
     <string name="spot_playlist_subtitle">Spotify · %1$s</string>
     <string name="spot_keywords">spotify 스포티파이 연결 로그인 web api 개발자 앱 client id 리디렉션 재생목록 좋아요 표시한 곡 좋아요 최근 재생 인기</string>
     <string name="imp_download_range">이 다운로드: %1$s~%2$s · %3$s개는 이미 있어서 건너뜀</string>
@@ -4552,7 +4552,7 @@
     <string name="ytlive_sub_paused">하루 동안 일시중지: YouTube Music이 응답하지 않았어요</string>
     <string name="ytlive_sub_retry">YouTube Music이 응답하지 않았어요. Prism이 나중에 다시 시도해요</string>
     <string name="ytlive_sign_in">이 기능을 쓰려면 YouTube Music에 로그인하세요</string>
-    <string name="ytlive_info">몇 시간마다 Prism이 YouTube Music 기록(기록 페이지)을 읽고, 지난번 확인 이후에 재생된 곡을 YouTube Music 앱, 웹사이트, 스피커 등 어디서 재생했든 YouTube Music (live) 재생으로 세요. Prism 자체의 재생은 제외돼요. 켠 시점부터 시작해요. 그 이전에 들은 곡을 가져오려면 위의 YouTube Music(Google Takeout)을 사용하세요.\n\n시간은 대략적이에요. 두 번의 확인 사이 어딘가라는 뜻이에요. 두 번의 확인 사이에 두 번 재생한 곡은 한 번으로 셀 수 있어요. YouTube의 기록 페이지에 따라 달라져요. Google Takeout은 전체 기록이고, Takeout으로 가져온 재생은 두 번 세지 않아요.\n\nReplay는 기록 포함 대상에서 켰을 때만 이 재생을 세고, 다른 가져오기처럼 여기서 삭제할 수 있어요.</string>
+    <string name="ytlive_info">몇 시간마다 Prism이 YouTube Music 기록(기록 페이지)을 읽고, 지난번 확인 이후에 재생된 곡을 YouTube Music 앱, 웹사이트, 스피커 등 어디서 재생했든 YouTube Music (live) 재생으로 세요. Everwave 자체의 재생은 제외돼요. 켠 시점부터 시작해요. 그 이전에 들은 곡을 가져오려면 위의 YouTube Music(Google Takeout)을 사용하세요.\n\n시간은 대략적이에요. 두 번의 확인 사이 어딘가라는 뜻이에요. 두 번의 확인 사이에 두 번 재생한 곡은 한 번으로 셀 수 있어요. YouTube의 기록 페이지에 따라 달라져요. Google Takeout은 전체 기록이고, Takeout으로 가져온 재생은 두 번 세지 않아요.\n\nReplay는 기록 포함 대상에서 켰을 때만 이 재생을 세고, 다른 가져오기처럼 여기서 삭제할 수 있어요.</string>
     <string name="ytlive_keywords">youtube music live 라이브 기록 다른 기기 앱 웹사이트 스피커 동기화 재생 최신 상태 유지</string>
     <string name="imp_bring_it_in">가져오기</string>
     <string name="imp_turn_on">켜기</string>
@@ -4618,7 +4618,7 @@
     <string name="saved_while_playing_none_body">재생하는 동안 곡 전체가 이 휴대전화에 저장되면 여기에 표시돼요.</string>
     <string name="speed_dial_only_short_page">YouTube Music이 보내는 개수를 정하기 때문에 마지막 페이지는 짧을 수 있어요.</string>
     <string name="quick_picks_from">빠른 선곡 출처</string>
-    <string name="quick_picks_from_prism">Prism</string>
+    <string name="quick_picks_from_prism">Everwave</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Prism은 내가 재생한 아티스트를 중심으로 빠른 선곡을 만들고, 그 사이에 YouTube Music의 추천을 섞어요. YouTube Music 쪽은 내 계정으로 보내 주는 추천을 그대로 보여줘요.</string>
     <string name="quick_picks_from_keywords">빠른 선곡 출처 유튜브 뮤직 youtube music 자체 추천 prism</string>
@@ -4727,7 +4727,7 @@
     <string name="longest_song_for_autoplay_keywords">긴 곡 믹스 모음 길이 시간 제한</string>
     <string name="skip_silence_choice_info">곡에서는 첫 소리 앞과 마지막 소리 뒤의 무음을 건너뛰어요. 곡 중간의 쉼은 그대로예요. 팟캐스트에서는 말 중간의 긴 쉼도 줄여요.</string>
     <string name="lock_screen_title">잠금 화면 플레이어</string>
-    <string name="lock_screen_detail">음악을 재생하는 동안 잠금 화면에 Prism 자체 플레이어를 표시해요</string>
+    <string name="lock_screen_detail">음악을 재생하는 동안 잠금 화면에 Everwave 자체 플레이어를 표시해요</string>
     <string name="lock_screen_info">잠금 상태에서 보이는 화면을 대체하며, 재생 중일 때만 표시되고 재생 중인 곡만 제어할 수 있어요. 여기서는 보관함, 검색, 설정을 열 수 없어요. 잠금을 해제하면 닫히고 원래 있던 곳으로 돌아가요. Android 기본 미디어 컨트롤은 그대로예요. 전화와 알람은 그 위에 표시돼요.</string>
     <string name="lock_screen_keywords">잠금 화면 플레이어 잠금 키가드 커버 가사 시계 스와이프 잠금 해제 다른 앱 위에 표시 미디어 컨트롤 제한됨 거부됨 앱 정보</string>
     <string name="lock_screen_needs_permission">음악을 재생하는 동안 저절로 나타나려면 \"다른 앱 위에 표시\" 권한이 필요해요. 잠금 화면은 이 권한으로 다른 앱 위에 화면을 그리지 않아요.</string>
@@ -4759,7 +4759,7 @@
     <string name="lock_screen_paused_sleep">휴대전화가 절전 모드가 될 때까지</string>
     <string name="lock_screen_hide">잠금 중에는 곡 이름과 커버 숨기기</string>
     <string name="lock_screen_hide_detail">잠긴 휴대전화는 누구나 볼 수 있어요</string>
-    <string name="lock_screen_hide_info">곡 이름 대신 \"음악 재생 중\"과 Prism 로고를 컨트롤과 함께 표시해요. 가사 레이아웃은 커버로 표시되고, 좋아요는 사라져요.</string>
+    <string name="lock_screen_hide_info">곡 이름 대신 \"음악 재생 중\"과 Everwave 로고를 컨트롤과 함께 표시해요. 가사 레이아웃은 커버로 표시되고, 좋아요는 사라져요.</string>
     <string name="lock_screen_hidden_title">음악 재생 중</string>
     <string name="lock_screen_swipe">위로 스와이프하여 잠금 해제</string>
     <string name="lock_screen_position">곡 재생 위치</string>
@@ -4815,9 +4815,9 @@
     <string name="gradient_depth_info">그라데이션이 아래로 갈수록 얼마나 어두워질지 정합니다. 낮추면 아래까지 거의 같은 색을 유지하고, 100%는 검은색으로 끝납니다. 어떤 설정에서도 흰색 글자가 보일 만큼은 어둡게 유지됩니다.</string>
     <string name="glass_kinds_what_differs">반투명 유리: 바와 컨트롤 뒤를 부드럽게 흐립니다. 리퀴드 글래스: 뒤에 있는 것을 진짜 유리처럼 휘어 보여 줍니다. 보통은 뒤의 색을 퍼뜨려 어둡게 하고, 투명은 색을 그대로 둡니다. 어느 쪽이든 바 뒤의 글자는 읽을 수 없습니다. 유리 효과는 Android 12 이상에서 사용할 수 있으며, 그보다 낮으면 바가 단색으로 표시됩니다.</string>
     <string name="glass_blur">흐림</string>
-    <string name="glass_blur_info">유리 뒤의 색이 얼마나 퍼질지 정합니다. 리퀴드 글래스에서는 아무리 높여도 글자 같은 작은 것이 희미한 윤곽으로 남고, 반투명 유리에서는 그것도 녹아 사라집니다. 100%가 Prism 기본값입니다. 그보다 높이면 처리가 무거워져 느린 휴대전화에서는 부담이 됩니다.</string>
+    <string name="glass_blur_info">유리 뒤의 색이 얼마나 퍼질지 정합니다. 리퀴드 글래스에서는 아무리 높여도 글자 같은 작은 것이 희미한 윤곽으로 남고, 반투명 유리에서는 그것도 녹아 사라집니다. 100%가 Everwave 기본값입니다. 그보다 높이면 처리가 무거워져 느린 휴대전화에서는 부담이 됩니다.</string>
     <string name="glass_frost">서리</string>
-    <string name="glass_frost_info">유리 위에 덮인 막의 두께를 정합니다. 낮추면 뒤가 더 비쳐 보이고, 높이면 라이트 모드에서는 더 뽀얗게, 다크 모드에서는 더 어둡게 되어 복잡한 이미지 위에서도 읽기 쉬워집니다. 100%가 Prism 기본값입니다. 자체 배경이 있는 탭 바(탭 및 미니 플레이어 → 내비게이션 바)는 그 배경을 그대로 유지합니다.</string>
+    <string name="glass_frost_info">유리 위에 덮인 막의 두께를 정합니다. 낮추면 뒤가 더 비쳐 보이고, 높이면 라이트 모드에서는 더 뽀얗게, 다크 모드에서는 더 어둡게 되어 복잡한 이미지 위에서도 읽기 쉬워집니다. 100%가 Everwave 기본값입니다. 자체 배경이 있는 탭 바(탭 및 미니 플레이어 → 내비게이션 바)는 그 배경을 그대로 유지합니다.</string>
     <string name="glass_needs_android_12">이 설정에는 Android 12부터 제공되는 흐림 효과가 필요합니다. 이 휴대전화에서는 바가 단색이라 흐림이나 서리 설정으로 바뀌는 것이 없습니다.</string>
     <string name="glass_on_more_of_the_screen">화면 곳곳에 유리 효과</string>
     <string name="glass_on_more_of_the_screen_detail">카드, 칩, 둥근 버튼, 실행취소 바</string>
@@ -4835,8 +4835,8 @@
     <string name="youtube_isnt_sending_256_kbps">지금은 YouTube가 이 계정에 256kbps를 보내지 않아 곡이 일반 음질로 재생됩니다</string>
     <!-- 1.8.3 -->
     <string name="lock_screen_maker_step">잠금 화면에서 허용</string>
-    <string name="lock_screen_maker_xiaomi_detail">Prism 권한을 엽니다: ‘잠금 화면에 표시’와 ‘백그라운드에서 실행 중 새 창 열기’를 켜세요</string>
-    <string name="lock_screen_maker_vivo_detail">Prism 권한을 엽니다: ‘잠금 화면에 표시’와 ‘백그라운드 팝업’을 켜세요</string>
+    <string name="lock_screen_maker_xiaomi_detail">Everwave 권한을 엽니다: ‘잠금 화면에 표시’와 ‘백그라운드에서 실행 중 새 창 열기’를 켜세요</string>
+    <string name="lock_screen_maker_vivo_detail">Everwave 권한을 엽니다: ‘잠금 화면에 표시’와 ‘백그라운드 팝업’을 켜세요</string>
     <string name="lock_screen_maker_info">휴대전화 제조사가 Android 권한에 이 권한들을 더해 두었고, Android는 이것들이 켜져 있는지 Prism에 알려 줄 수 없어요. 꺼져 있으면 잠금 화면에 플레이어가 뜨지 않을 수 있어요.</string>
     <string name="lock_screen_refused">지난번에 휴대전화가 플레이어를 띄우지 못하게 했어요. 위의 권한을 확인하세요.</string>
     <!-- 1.8.3 Select many -->
@@ -5054,7 +5054,7 @@
     <string name="hl_locate_keywords">찾기 이동 스크롤 현재 곡 재생 중 목록 재생목록 locate jump now playing</string>
     <string name="hl_artist_show_info">나와 이 아티스트: 첫 재생, 재생 횟수, 재생 시간, 인기곡을 이 휴대전화에서 집계해요. 나를 위한 필수 곡: 내가 듣는 곡에 맞춰 정렬한 아티스트의 인기곡이에요. 좋아요 표시한 곡: 그 아티스트의 곡 중 내가 좋아요를 누른 곡이에요(있을 때만). Wikipedia 소개: Prism이 그 아티스트가 맞다고 확신할 때 내 언어로 된 짧은 소개를 보여 줘요.</string>
     <string name="hl_arrange_search_keywords">검색 섹션 칩 순서 최근 내 아티스트 분위기 숨기기 search sections chips order moods hide</string>
-    <string name="hl_as_prism_comes">Prism 기본값</string>
+    <string name="hl_as_prism_comes">Everwave 기본값</string>
     <string name="hl_root_library">보관함: %1$s</string>
     <string name="ch_hide_from_home">홈에서 숨기기</string>
     <string name="ch_hide_from_home_info">YouTube Music의 특정 종류 섹션을 홈에서 빼요. 대부분 뮤직비디오로 된 섹션과 프로그램 및 에피소드 섹션이에요.</string>
@@ -5063,7 +5063,7 @@
     <string name="ch_headline_info">인사말 대신 보여 줄 나만의 문구예요. 비워 두면 홈에서 시간대에 맞춰 아침, 오후, 저녁 인사를 해요.</string>
     <string name="ch_top_keywords">인사말 헤더 사진 이미지 이름 헤드라인 높이 버튼만 greeting header headline height</string>
     <string name="ch_tiles_keywords">바로가기 타일 좋아요 다운로드 replay 고정된 재생목록 최근 재생 앨범 shortcuts tiles liked pinned</string>
-    <string name="settings_reset_lists">다음 항목이 Prism 기본값으로 돌아가요:</string>
+    <string name="settings_reset_lists">다음 항목이 Everwave 기본값으로 돌아가요:</string>
     <string name="settings_reset_line">%1$s: %2$s → %3$s</string>
     <string name="settings_show_preview">미리 보기 전체 보기</string>
     <string name="language_and_region">언어 및 지역</string>
@@ -5203,7 +5203,7 @@
     <string name="root_looks_short">낮과 밤을 위한 전체 룩</string>
     <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
     <string name="root_accounts_discord_on">Discord 켜짐 · Last.fm · Spotify</string>
-    <string name="root_backup_short">Prism %1$s · 백업, 업데이트</string>
+    <string name="root_backup_short">Everwave %1$s · 백업, 업데이트</string>
     <string name="root_connect_short">스피커와 TV에서 재생</string>
     <string name="root_handoff_on">이어 듣기 켜짐</string>
     <!-- 1.8.4 Tour -->
@@ -5257,7 +5257,7 @@
     <string name="tour_185_rewind_title">Rewind 2026</string>
     <string name="tour_185_rewind_body">음악으로 본 나의 한 해가 12월 1일에 열려요.</string>
     <string name="tour_185_rewind_point_1">새 슬라이드: 날짜별 한 해, 시간별 일주일, Prism이 찾아 준 곡, 그리고 나의 마일스톤.</string>
-    <string name="tour_185_rewind_point_2">공유하는 모든 슬라이드에 Prism Rewind와 연도가 표시돼요.</string>
+    <string name="tour_185_rewind_point_2">공유하는 모든 슬라이드에 Everwave Rewind와 연도가 표시돼요.</string>
     <string name="tour_185_rewind_point_3">지난 해의 Rewind는 그대로 남아 있어요.</string>
     <string name="tour_185_more_title">어디서나 Replay</string>
     <string name="tour_185_more_body">홈 화면에서, 그리고 새 소식이 있을 때. 여기 있는 기능은 모두 직접 켜기 전까지 꺼져 있어요.</string>
@@ -5449,7 +5449,7 @@
     <string name="spot_signin_unreachable_why">연결을 확인하세요. 회사나 학교 같은 일부 네트워크는 Spotify를 막아요.</string>
     <string name="spot_signin_http">Spotify 응답: %1$d</string>
     <string name="spot_session_choose_title">Spotify 연결</string>
-    <string name="spot_session_choose_info">Spotify에 로그인: Prism 안에서 Spotify 자체 페이지에 한 번 로그인해요. 그러면 Prism이 좋아요 표시한 곡과 재생목록을 읽고, Spotify의 어떤 것도 바꾸지 않아요. 무료 계정에서도 작동해요. Spotify는 다른 앱에 이 방식을 제공하지 않아서, Spotify가 페이지를 바꾸면 작동을 멈출 수 있어요.\n\n내 개발자 앱: Spotify 대시보드에서 직접 만드는 앱을 통한 Spotify의 공식 API예요(약 3분, 소유자에게 Spotify Premium이 필요해요). 여기서 좋아요 표시한 곡을 Spotify에서도 좋아요 표시하고, 최근 재생과 인기 곡과 아티스트도 가져와요.</string>
+    <string name="spot_session_choose_info">Spotify에 로그인: Everwave 안에서 Spotify 자체 페이지에 한 번 로그인해요. 그러면 Prism이 좋아요 표시한 곡과 재생목록을 읽고, Spotify의 어떤 것도 바꾸지 않아요. 무료 계정에서도 작동해요. Spotify는 다른 앱에 이 방식을 제공하지 않아서, Spotify가 페이지를 바꾸면 작동을 멈출 수 있어요.\n\n내 개발자 앱: Spotify 대시보드에서 직접 만드는 앱을 통한 Spotify의 공식 API예요(약 3분, 소유자에게 Spotify Premium이 필요해요). 여기서 좋아요 표시한 곡을 Spotify에서도 좋아요 표시하고, 최근 재생과 인기 곡과 아티스트도 가져와요.</string>
     <string name="spot_session_sign_in">Spotify에 로그인</string>
     <string name="spot_session_sign_in_1">로그인만, 설정 없이</string>
     <string name="spot_session_sign_in_2">무료 계정에서 작동</string>
@@ -5458,7 +5458,7 @@
     <string name="spot_session_own_app_1">Spotify에서도 좋아요</string>
     <string name="spot_session_own_app_2">최근 재생과 인기 곡</string>
     <string name="spot_session_own_app_3">Spotify Premium 필요</string>
-    <string name="spot_session_about">Prism 안에서 Spotify 자체 페이지로 로그인했어요. 로그인 정보는 이 휴대전화에만 봉인해서 보관하고 백업에는 절대 넣지 않아요. Prism은 좋아요 표시한 곡과 재생목록만 읽어요. Spotify의 어떤 것도 바뀌지 않아요. 최근 재생과 인기 곡과 아티스트는 내 개발자 앱이 필요해요. Spotify가 이 로그인에는 그것들을 주지 않아요.</string>
+    <string name="spot_session_about">Everwave 안에서 Spotify 자체 페이지로 로그인했어요. 로그인 정보는 이 휴대전화에만 봉인해서 보관하고 백업에는 절대 넣지 않아요. Prism은 좋아요 표시한 곡과 재생목록만 읽어요. Spotify의 어떤 것도 바뀌지 않아요. 최근 재생과 인기 곡과 아티스트는 내 개발자 앱이 필요해요. Spotify가 이 로그인에는 그것들을 주지 않아요.</string>
     <string name="spot_session_likes">좋아요 표시한 곡</string>
     <string name="spot_session_likes_info">Spotify에서 좋아요 표시한 곡은 Prism으로 가져와서, 매칭되면 여기서도 좋아요 표시돼요. Spotify에는 아무것도 쓰지 않아요. Prism의 좋아요는 Prism에만 남고, Prism은 좋아요를 절대 없애지 않아요. Spotify 데이터 다운로드로 가져온 좋아요는 여기에 포함되지 않아요. 매일 Wi-Fi에서 읽어요.</string>
     <string name="spot_session_sign_in_again">다시 로그인</string>
@@ -5497,12 +5497,12 @@
     <string name="hl_show_in_lists">목록에 표시</string>
     <string name="hl_show_on_artist_pages">아티스트 페이지에 표시</string>
     <string name="allow_access_to_lossless_files_value">무손실 파일을 찾으려면 필요해요</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
-    <string name="support_prism">Prism 후원하기</string>
+    <!-- 1.8.7.6 Support Everwave, settings words -->
+    <string name="support_prism">Everwave 후원하기</string>
     <string name="support_prism_info">후원금은 Prism을 만드는 데 쓰는 테스트 폰과 도구 비용에 쓰여요. 후원 여부와 상관없이 모든 기능은 계속 무료예요. 브라우저에서 Ko-fi가 열려요.</string>
     <string name="support_prism_keywords">후원 기부 커피 감사 개발자 응원 도움</string>
     <string name="i_ve_supported_prism">Prism을 후원했어요</string>
-    <string name="i_ve_supported_prism_info">Prism 후원 요청을 모두 영구적으로 꺼요. 확인하지 않아요. 말씀만 믿을게요.</string>
+    <string name="i_ve_supported_prism_info">Everwave 후원 요청을 모두 영구적으로 꺼요. 확인하지 않아요. 말씀만 믿을게요.</string>
     <string name="i_ve_supported_prism_keywords">후원함 기부함 후원자 요청 숨기기 그만 묻기</string>
     <string name="supporters">후원자</string>
     <string name="supporters_keywords">감사 크레딧 이름 후원자 기부자 멤버</string>
@@ -5519,7 +5519,7 @@
     <string name="settings_player_layout_group">레이아웃과 컨트롤</string>
     <string name="dd_use_showing_covers">움직이는 커버 표시</string>
     <string name="icon_style">아이콘 스타일</string>
-    <string name="prism_s_own">Prism 기본</string>
+    <string name="prism_s_own">Everwave 기본</string>
     <string name="player_times_both">진행 표시줄 양쪽 끝</string>
     <string name="button_shape_fully_round">완전 둥근 모양</string>
     <string name="transport_filled_play">채워진 재생 버튼</string>
@@ -5530,25 +5530,25 @@
     <string name="cn_spot_not_connected">연결 안 됨 · 재생목록과 좋아요</string>
     <string name="cn_other_services">다른 서비스</string>
     <string name="edge_to_edge_both">커버와 동영상</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Everwave, settings words -->
     <string name="eq_refused">Android가 지금 음향 효과를 거부하고 있어요. 휴대전화를 다시 시작하면 해결돼요.</string>
     <string name="tour_1876_canvas_title">Spotify의 Canvas</string>
     <string name="tour_1876_canvas_about">Prism에서 Spotify에 로그인한 분께</string>
     <string name="tour_1876_canvas_point_1">Spotify가 노래마다 가진 짧은 반복 영상을 Prism에서 보여줄 수 있어요.</string>
-    <string name="tour_1876_canvas_point_2">Spotify에 없는 노래는 전처럼 Prism Canvas가 보여줘요.</string>
+    <string name="tour_1876_canvas_point_2">Spotify에 없는 노래는 전처럼 Everwave Canvas가 보여줘요.</string>
     <string name="tour_1876_canvas_point_3">켜기 전에는 꺼져 있고, 비공식이라 작동이 멈출 수 있어요.</string>
     <string name="tour_1876_also_loop">Canvas가 멈추지 않고 이어서 반복돼요.</string>
     <string name="tour_1876_also_eq">이퀄라이저가 다시 작동해요. 그래도 반응이 없으면 휴대전화를 한 번 다시 시작하세요.</string>
     <string name="tour_1876_also_kids">어린이용으로 표시된 노래는 로그인 없이 재생돼요.</string>
     <string name="tour_1876_also_cast">전송 스피커에서는 볼륨 키를 한 번 누르면 한 단계씩 바뀌어요.</string>
     <string name="tour_1876_also_history">내 기록 가져오기가 이제 계정 &amp; 공유에 있어요.</string>
-    <string name="prism_canvas">Prism Canvas</string>
+    <string name="prism_canvas">Everwave Canvas</string>
     <string name="spotify_canvas">Spotify Canvas</string>
     <string name="spot_canvas_first">Spotify Canvas 우선</string>
-    <string name="spot_canvas_first_info">비공식 기능이에요. Spotify 로그인을 사용해 재생하는 노래마다 Spotify에 물어봐요. Spotify에 노래의 Canvas가 있으면 움직이는 커버 대신 재생돼요. 없으면 전처럼 Prism Canvas가 보여요. Spotify가 언제든 이 기능을 막을 수 있어요.</string>
+    <string name="spot_canvas_first_info">비공식 기능이에요. Spotify 로그인을 사용해 재생하는 노래마다 Spotify에 물어봐요. Spotify에 노래의 Canvas가 있으면 움직이는 커버 대신 재생돼요. 없으면 전처럼 Everwave Canvas가 보여요. Spotify가 언제든 이 기능을 막을 수 있어요.</string>
     <string name="spot_canvas_first_keywords">spotify canvas 캔버스 스포티파이 반복 영상 동영상 클립 비공식</string>
     <string name="spot_canvas_offer_title">Spotify의 Canvas를 보여줄까요?</string>
-    <string name="spot_canvas_offer_text">Spotify가 노래와 함께 보여주는 짧은 반복 영상이 있으면 Prism에서 재생할 수 있어요. 비공식이며 Spotify 로그인을 사용해요. 그 밖의 노래는 Prism Canvas가 보여줘요. 나중에 플레이어의 Canvas에서 바꿀 수 있어요.</string>
+    <string name="spot_canvas_offer_text">Spotify가 노래와 함께 보여주는 짧은 반복 영상이 있으면 Prism에서 재생할 수 있어요. 비공식이며 Spotify 로그인을 사용해요. 그 밖의 노래는 Everwave Canvas가 보여줘요. 나중에 플레이어의 Canvas에서 바꿀 수 있어요.</string>
     <!-- 1.8.8 tour and fixes -->
     <string name="radio_started">라디오를 시작했어요</string>
     <string name="ls_sing_button">따라 부르기 버튼 표시</string>
@@ -5600,7 +5600,7 @@
     <string name="guide_topic_replay">Replay</string>
     <string name="guide_topic_replay_line">이 휴대전화에서 집계한 내 감상</string>
     <string name="guide_topic_devices">내 기기</string>
-    <string name="guide_topic_devices_line">스피커, TV, 자동차, Prism Connect</string>
+    <string name="guide_topic_devices_line">스피커, TV, 자동차, Everwave Connect</string>
     <string name="guide_how_library">좋아요 표시한 노래는 여기에 저장돼요.</string>
     <string name="tour_188_also_about">더 짧아진 둘러보기와 몇 가지 작은 변화.</string>
     <string name="tour_188_also_guide">처음 쓰는 분을 위한 첫걸음, 그리고 주제별 팁이 모인 가이드: 설정</string>
@@ -5722,7 +5722,7 @@
     <string name="artist_liked_keywords">좋아요 표시한 곡 이 아티스트 즐겨찾기 좋아요 아티스트 페이지</string>
     <string name="imp_live_plays_checked">재생 %1$s회 · 마지막 확인 %2$s</string>
     <string name="imp_live_none_checked">다른 곳에서의 재생 기록이 아직 없어요 · 마지막 확인 %1$s</string>
-    <string name="imp_live_count_info">켠 시점부터 Prism 밖에서 YouTube Music으로 재생한 곡(앱, 웹사이트, 스피커)을 집계해요. Prism에서 재생한 곡은 포함되지 않아요. Prism이 이미 집계하고 있어요. 그 전에 들은 기록을 가져오려면 내 기록 가져오기에서 Google Takeout을 사용하세요.</string>
+    <string name="imp_live_count_info">켠 시점부터 Everwave 밖에서 YouTube Music으로 재생한 곡(앱, 웹사이트, 스피커)을 집계해요. Prism에서 재생한 곡은 포함되지 않아요. Prism이 이미 집계하고 있어요. 그 전에 들은 기록을 가져오려면 내 기록 가져오기에서 Google Takeout을 사용하세요.</string>
     <plurals name="imp_no_music_plays">
         <item quantity="other">기록을 읽었지만(%1$s개 항목) YouTube Music 재생 기록은 없었어요.</item>
     </plurals>
@@ -5936,7 +5936,7 @@
     <string name="floating_lyrics_ask">Prism은 음악이 재생되는 동안, 사용 중인 앱 위의 작은 말풍선에 부르고 있는 줄을 보여 줘요. 그러려면 Android에서 \"다른 앱 위에 표시\"를 허용해야 해요. Prism은 다른 앱 위에 이것 말고는 아무것도 그리지 않고, 이 설정이 켜져 있을 때만 그려요. 끄면 말풍선은 바로 사라져요.</string>
     <string name="floating_lyrics_refused">\"다른 앱 위에 표시\"가 허용되지 않아 꺼진 상태로 있어요.</string>
     <string name="floating_lyrics_needs_permission">\"다른 앱 위에 표시\" 허용 대기 중이에요. 허용하려면 껐다가 다시 켜세요.</string>
-    <string name="floating_lyrics_open">Prism 열기</string>
+    <string name="floating_lyrics_open">Everwave 열기</string>
     <string name="dd_clear_smart_what">스마트 다운로드가 미리 저장한 곡과 스트리밍하며 보관한 곡을 삭제해요.</string>
     <string name="dd_clear_saved_covers_what">플레이어에서 저장한 움직이는 커버를 모두 삭제해요.</string>
     <string name="dd_clear_recent_covers_what">최근에 재생한 곡에서 보관한 움직이는 커버를 삭제해요.</string>
@@ -5960,7 +5960,7 @@
     <string name="imp_lastfm_err_network">Last.fm에 연결하지 못했어요. 연결을 확인하고 다시 시도해 주세요.</string>
     <string name="imp_lastfm_err_unreadable">Last.fm에서 예상하지 못한 응답을 보냈어요. 잠시 후에 다시 시도해 주세요.</string>
     <string name="selftest_fix_solver_download">YouTube의 플레이어 스크립트를 다운로드하지 못했어요. 연결을 확인하거나 다른 네트워크를 사용한 다음 다시 검사하세요.</string>
-    <string name="selftest_fix_solver_sig">YouTube의 플레이어 스크립트로 테스트 링크를 풀지 못했어요. Prism 업데이트를 확인하세요.</string>
+    <string name="selftest_fix_solver_sig">YouTube의 플레이어 스크립트로 테스트 링크를 풀지 못했어요. Everwave 업데이트를 확인하세요.</string>
     <string name="lastfm_love_needs_pro">Last.fm은 Pro 구독이 있어야 이 기능을 허용해요.</string>
     <string name="lyrics_motion_speed">애니메이션 속도</string>
     <string name="lyrics_motion_speed_info">단어가 불릴 때 움직이는 속도예요. 1×는 곡의 타이밍과 같아요.</string>
@@ -6029,10 +6029,10 @@
     <string name="tour_1895_also_offline">인터넷이 없으면 재생과 셔플은 오프라인에서 재생되는 곡만 골라요</string>
     <string name="tour_1895_also_duck">%1$s: 음악 소리가 작아지는 대신 일시중지돼요</string>
     <string name="tour_1895_also_cover">플레이어의 커버를 탭하면 할 동작을 고르세요</string>
-    <string name="tour_190_everywhere_title">어디서나 Prism</string>
+    <string name="tour_190_everywhere_title">어디서나 Everwave</string>
     <string name="tour_190_everywhere_about">이제 Prism이 컴퓨터에도 와요. 재생목록도 함께 따라갈 수 있어요.</string>
-    <string name="tour_190_everywhere_point_1">Windows용 Prism(미리보기): Prism Connect로 이 휴대전화에서 로그인하세요</string>
-    <string name="tour_190_everywhere_point_2">%1$s: 계정에 로그인한 모든 기기에서 Prism 재생목록 사용</string>
+    <string name="tour_190_everywhere_point_1">Windows용 Everwave(미리보기): Everwave Connect로 이 휴대전화에서 로그인하세요</string>
+    <string name="tour_190_everywhere_point_2">%1$s: 계정에 로그인한 모든 기기에서 Everwave 재생목록 사용</string>
     <string name="tour_190_everywhere_point_3">%1$s: 집 Wi-Fi에서 플레이리스트, Look, Replay가 휴대폰과 컴퓨터에서 똑같아요</string>
     <string name="tour_190_everywhere_point_4">%1$s: Android Auto에 보여 줄 항목을 고르세요. 아티스트는 모든 곡을 보여 줘요</string>
     <string name="tour_190_everywhere_coach">%1$s 항목을 탭해 켜세요.</string>
@@ -6156,12 +6156,12 @@
     <string name="skip_ai_songs_keywords">ai 인공지능 생성 suno udio 음악 건너뛰기 차단 숨기기 가짜</string>
     <string name="allow_this_artist">이 아티스트 허용</string>
     <string name="skip_this_artist_again">이 아티스트 다시 건너뛰기</string>
-    <string name="mirror_title">Prism 재생목록을 YouTube 계정에 보관</string>
+    <string name="mirror_title">Everwave 재생목록을 YouTube 계정에 보관</string>
     <string name="mirror_info">Prism에서 만든 재생목록마다 YouTube Music 계정에 비공개 사본이 만들어져, 그 계정으로 로그인한 모든 기기에서 어떤 네트워크로든 볼 수 있어요. 어느 쪽에서 바꿔도 반영돼요. 커버와 폴더는 Prism에 남고, YouTube에서 만든 재생목록은 절대 바뀌지 않아요.</string>
     <string name="mirror_keywords">동기화 재생목록 유튜브 계정 사본 기기 컴퓨터 sync playlists youtube</string>
     <string name="mirror_signed_out">로그인하면 시작돼요</string>
-    <string name="mirror_offer_title">Prism 재생목록을 YouTube 계정에 보관할까요?</string>
-    <string name="mirror_offer_text">Prism 재생목록마다 YouTube Music 계정에 비공개 사본이 생겨, 로그인한 모든 기기에서 어떤 네트워크로든 볼 수 있어요. 설정에서 언제든 바꿀 수 있어요.</string>
+    <string name="mirror_offer_title">Everwave 재생목록을 YouTube 계정에 보관할까요?</string>
+    <string name="mirror_offer_text">Everwave 재생목록마다 YouTube Music 계정에 비공개 사본이 생겨, 로그인한 모든 기기에서 어떤 네트워크로든 볼 수 있어요. 설정에서 언제든 바꿀 수 있어요.</string>
     <string name="mirror_offer_yes">예</string>
     <string name="feed_title">스와이프 피드</string>
     <string name="feed_card_line">내게 새로운 곡을 하이라이트로 한 곡씩</string>

@@ -131,7 +131,7 @@ class LrclibPublishTest {
         assertEquals(LrclibPublisher.Result.Published, result)
         assertEquals(listOf("/api/request-challenge", "/api/publish"), paths)
         assertNotNull(capturedUa)
-        assertTrue("User-Agent identifies Prism", capturedUa!!.startsWith("Prism/"))
+        assertTrue("User-Agent identifies Everwave", capturedUa!!.startsWith("Everwave/"))
 
         // Verify X-Publish-Token satisfies SHA-256(prefix + nonce) <= target
         val token = capturedToken!!

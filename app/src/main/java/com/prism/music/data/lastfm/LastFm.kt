@@ -236,7 +236,7 @@ class LastFm(
         if (_historyUnavailable.value && (System.currentTimeMillis() - prefs.getLong(PREF_HISTORY_PRO_AT, 0L)) !in 0 until PRO_RETRY_MS) _historyUnavailable.value = false
         if (_historyUnavailable.value) throw LastFmError(ERROR_PRO_REQUIRED, PRO_REQUIRED_MESSAGE)
         val url = recentTracksUrl(name, page, perPage, from, apiKey)
-        val req = Request.Builder().url(url).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
+        val req = Request.Builder().url(url).header("User-Agent", "Everwave/${BuildConfig.VERSION_NAME}").build()
         http.newCall(req).execute().use { r ->
             val body = r.body.string()
             // Last.fm sends its own error JSON with HTTP 200 or 4xx/5xx (e.g. error 17 hidden history, error 33 Pro required).
@@ -271,7 +271,7 @@ class LastFm(
             add("api_sig", signature(all, apiSecret))
             add("format", "json")
         }.build()
-        val req = Request.Builder().url(API).post(form).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
+        val req = Request.Builder().url(API).post(form).header("User-Agent", "Everwave/${BuildConfig.VERSION_NAME}").build()
         http.newCall(req).execute().use { r ->
             val raw = r.body.string()
             parseError(raw)?.let { (code, msg) ->

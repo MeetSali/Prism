@@ -195,7 +195,7 @@ class MetaRepository(
     private fun cleanTitle(t: String) = t.replace(Regex("\\s*[(\\[].*?[)\\]]"), "").substringBefore(" - ").trim()
 
     private fun fetchJson(url: okhttp3.HttpUrl): JsonElement? =
-        http.newCall(Request.Builder().url(url).header("User-Agent", "PrismMusic/1.0").build()).execute().use { r ->
+        http.newCall(Request.Builder().url(url).header("User-Agent", "Everwave/1.0").build()).execute().use { r ->
             if (!r.isSuccessful) null else InnerTube.json.parseToJsonElement(r.body.string())
         }
 
@@ -327,7 +327,7 @@ class MetaRepository(
             val url = "https://ws.audioscrobbler.com/2.0/".toHttpUrl().newBuilder()
                 .addQueryParameter("method", "artist.gettoptags").addQueryParameter("artist", name)
                 .addQueryParameter("autocorrect", "1").addQueryParameter("api_key", lastFmKey).addQueryParameter("format", "json").build()
-            http.newCall(Request.Builder().url(url).header("User-Agent", "PrismMusic/1.0").build()).execute().use { r ->
+            http.newCall(Request.Builder().url(url).header("User-Agent", "Everwave/1.0").build()).execute().use { r ->
                 val body = r.body.string()
                 val err = com.prism.music.data.lastfm.LastFm.parseError(body)
                 if (err != null) {
@@ -421,7 +421,7 @@ class MetaRepository(
         val wait = 3_100 - (System.currentTimeMillis() - lastItunes)
         if (wait > 0) delay(wait)
         lastItunes = System.currentTimeMillis()
-        http.newCall(Request.Builder().url(url).header("User-Agent", "PrismMusic/1.0").build()).execute().use { r ->
+        http.newCall(Request.Builder().url(url).header("User-Agent", "Everwave/1.0").build()).execute().use { r ->
             if (r.code == 403 || r.code == 429) { itunesResting = System.currentTimeMillis() + 90_000; trace?.invoke("itunes rate-limited"); null }
             else if (!r.isSuccessful) null
             else InnerTube.json.parseToJsonElement(r.body.string())

@@ -401,7 +401,7 @@ class AppContainer(val app: Application) {
     val translator = com.prism.music.data.lyrics.LyricsTranslator(http, File(app.filesDir, "translations"))
     /** Artist pages' Wikipedia bios (1.8.2), kept with the artist pages. Asks nothing unless that switch is on. */
     val artistBios by lazy {
-        val wikipedia = com.prism.music.data.WikipediaBios(http, "Prism/${BuildConfig.VERSION_NAME} (https://github.com/Yigder/Prism)")
+        val wikipedia = com.prism.music.data.WikipediaBios(http, "Everwave/${BuildConfig.VERSION_NAME} (https://github.com/MeetSali/Prism)")
         com.prism.music.data.ArtistBios(File(app.filesDir, "offline/bios"), wikipedia::find)
     }
     val network = com.prism.music.data.NetworkState(app)

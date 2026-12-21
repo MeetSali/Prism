@@ -52,7 +52,7 @@ class RssException(val problem: RssProblem, private val code: Int = 0, cause: Th
 object RssGuard {
     private const val MAX_LINK = 2_048
     private const val MAX_HOPS = 8
-    private val USER_AGENT = "Prism/${BuildConfig.VERSION_NAME} (Android; podcast player)"
+    private val USER_AGENT = "Everwave/${BuildConfig.VERSION_NAME} (Android; podcast player)"
 
     /** Names that only ever mean something on a private network. */
     private val PRIVATE_SUFFIXES = listOf(".localhost", ".local", ".localdomain", ".internal", ".intranet", ".lan", ".home", ".home.arpa", ".corp")

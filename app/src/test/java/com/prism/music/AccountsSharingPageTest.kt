@@ -480,7 +480,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertTrue(allTexts().none { "both ways" in it || it == t(R.string.spot_likes_counting) })
         // The read-only switch says so (behind its ⓘ), and every switch is off until turned on.
         val info = t(R.string.spot_session_likes_info)
-        assertTrue(info, "brought into prism" in info.lowercase() && "nothing is written to spotify" in info.lowercase())
+        assertTrue(info, "brought into everwave" in info.lowercase() && "nothing is written to spotify" in info.lowercase())
         assertFalse(container.spotify.options.value.likes || container.spotify.options.value.playlists || container.spotify.options.value.recent || container.spotify.options.value.top)
         // The sign-in reads followed playlists: its ⓘ texts never say they can't be read, nor name a developer app.
         for (id in listOf(R.string.spot_session_playlists_info, R.string.spot_session_keep_in_step_info)) {

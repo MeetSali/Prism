@@ -81,6 +81,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
     }
 
     private fun saved(): AppUpdate? {
+        if (!ENABLED) return null
         val v = prefs.getString("latest_version", null) ?: return null
         val url = prefs.getString("latest_url", null) ?: return null
         return AppUpdate(v, url).takeIf { isNewer(v, BuildConfig.VERSION_NAME) && v != prefs.getString("dismissed", null) }
@@ -91,6 +92,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
      * so a new release could take most of a day to show; an unchanged answer is a cheap "nothing new" now, see [fetch]).
      */
     fun check() {
+        if (!ENABLED) return
         if (checking || !dueToCheck(System.currentTimeMillis(), prefs.getLong("checked_at", 0))) return
         checking = true
         scope.launch(Dispatchers.IO) {
@@ -104,6 +106,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
      * Home is offered again. Returns the newer version, null when Prism is current, or throws.
      */
     suspend fun checkNow(): String? = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        if (!ENABLED) return@withContext null
         prefs.edit().remove("dismissed").apply()
         fetch()
         _available.value?.version
@@ -169,6 +172,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
      * missing; [install] is simply called again once the listener comes back with it.
      */
     fun install(update: AppUpdate) {
+        if (!ENABLED) return
         // One update at a time (#278: a second tap could start a second download and a second install): while one is
         // downloading nothing new starts, and while Android's installer waits for the listener, its screen comes back.
         when (installStep(_progress.value, job?.isActive == true)) {
@@ -383,6 +387,8 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
     enum class InstallStep { START, WAIT, REOPEN }
 
     companion object {
+        /** Disabled in Everwave until our own release signing & distribution pipeline is configured. */
+        const val ENABLED = false
         const val REPO = "Yigder/Prism"
 
         /** How long between background checks (#278: was six hours). */

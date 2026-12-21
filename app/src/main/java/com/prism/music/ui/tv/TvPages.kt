@@ -147,7 +147,7 @@ fun TvHomePlace(nav: TvNav, onSearch: () -> Unit) {
     // Updates on the TV (plan §2): the same banner and installer as the phone (Android asks once to allow installs).
     val update by c.updates.available.collectAsState()
     val progress by c.updates.progress.collectAsState()
-    LaunchedEffect(Unit) { c.updates.check() }
+    LaunchedEffect(Unit) { if (com.prism.music.data.UpdateChecker.ENABLED) c.updates.check() }
     val hour = remember { Calendar.getInstance().get(Calendar.HOUR_OF_DAY) }
     val greeting = settings.greetingText.trim().ifBlank {
         when (hour) { in 5..11 -> tr(R.string.good_morning); in 12..17 -> tr(R.string.good_afternoon); else -> tr(R.string.good_evening) }
@@ -167,7 +167,7 @@ fun TvHomePlace(nav: TvNav, onSearch: () -> Unit) {
             }.let { ok -> if (!ok) Toast.makeText(context, tr(R.string.couldn_t_start, row.items[i].title), Toast.LENGTH_SHORT).show() }
         },
         accent = accent,
-        banner = update?.let { u ->
+        banner = if (com.prism.music.data.UpdateChecker.ENABLED) update?.let { u ->
             {
                 TvUpdateBanner(
                     u.version,
@@ -180,7 +180,7 @@ fun TvHomePlace(nav: TvNav, onSearch: () -> Unit) {
                     },
                 )
             }
-        },
+        } else null,
         onSearch = onSearch,
         heroAt = arranged.heroAt,
         onCustomize = { nav.go(TvRoute.HomeEditor) },

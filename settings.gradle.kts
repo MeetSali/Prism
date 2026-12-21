@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Prism"
+rootProject.name = "Everwave"
 include(":core")
 include(":app")
 include(":baselineprofile")

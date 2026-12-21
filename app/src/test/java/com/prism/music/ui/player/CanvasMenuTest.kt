@@ -132,7 +132,7 @@ class CanvasMenuTest {
         assertEquals(tr(R.string.animated_cover), menuLabel(MenuAction.ANIMATED_COVER))
         assertEquals(tr(R.string.prism_canvas), menuLabel(MenuAction.CANVAS))
         // Owner, 2026-11-16: the menu says whose loop it is.
-        assertEquals("Prism Canvas", tr(R.string.prism_canvas))
+        assertEquals("Everwave Canvas", tr(R.string.prism_canvas))
         // Later that day: three switches, each its own row with its own stored name.
         assertEquals("Spotify canvas", tr(R.string.spotify_canvas))
         assertEquals(tr(R.string.spotify_canvas), menuLabel(MenuAction.SPOTIFY_CANVAS))
