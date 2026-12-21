@@ -647,6 +647,9 @@ class AppContainer(val app: Application) {
     /** The listener's Prism Account: a name and picture kept on this phone ([com.prism.music.data.PrismAccount]). */
     val account by lazy { com.prism.music.data.PrismAccount(this) }
 
+    /** Dedicated Supabase client for Everwave's own optional backend (Phase 2.2A; independent of YouTube auth). */
+    val supabase by lazy { com.prism.music.data.everwave.EverwaveSupabase(app) }
+
     /**
      * What Prism calls the listener: their Prism Account's name, else their YouTube Music account's, else "".
      * [first]: just the first name ("Sam's Phone").

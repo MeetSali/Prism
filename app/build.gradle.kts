@@ -47,6 +47,15 @@ android {
         buildConfigField("String", "LASTFM_API_KEY", "\"${localProps.getProperty("lastfm.apiKey", "")}\"")
         // Scrobbling (1.7.8) signs its requests with the API account's shared secret; without one it isn't offered.
         buildConfigField("String", "LASTFM_SECRET", "\"${localProps.getProperty("lastfm.secret", "")}\"")
+
+        val supabaseUrl = localProps.getProperty("SUPABASE_URL", "").trim()
+        val supabasePublishableKey = localProps.getProperty("SUPABASE_PUBLISHABLE_KEY", "").trim()
+        if (supabaseUrl.isEmpty() || supabasePublishableKey.isEmpty()) {
+            throw GradleException("Missing SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY in root local.properties.")
+        }
+        fun escapeBuildConfig(v: String) = v.replace("\\", "\\\\").replace("\"", "\\\"")
+        buildConfigField("String", "SUPABASE_URL", "\"${escapeBuildConfig(supabaseUrl)}\"")
+        buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"${escapeBuildConfig(supabasePublishableKey)}\"")
     }
 
     // Releases are signed with the key in keystore.properties (gitignored, with the .jks beside it).
@@ -269,6 +278,11 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.11.0")
+
+    // Everwave Phase 2.2A: Supabase Auth + Ktor Android client (3.x stable).
+    implementation(platform("io.github.jan-tennert.supabase:bom:3.1.4"))
+    implementation("io.github.jan-tennert.supabase:auth-kt")
+    implementation("io.ktor:ktor-client-android:3.1.3")
 
     implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.26.5")
     // Runs yt-dlp's EJS solver (assets/ejs) on WebView's V8 to decipher signed-in stream URLs.
