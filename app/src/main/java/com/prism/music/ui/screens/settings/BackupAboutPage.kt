@@ -190,9 +190,6 @@ internal fun BackupAboutContent(
         }
         // "Your data stays here" was a row that did nothing: its words are the group's ⓘ (§2.7).
         group(tr(R.string.about_3), info = tr(R.string.about_data_info)) {
-            LinkRow(tr(R.string.app_name), value = tr(R.string.prism, BuildConfig.VERSION_NAME), info = tr(R.string.derived_from_prism_notice)) {}
-            // The installed version is shown above; this one is where Everwave's source code lives.
-            LinkRow(tr(R.string.source_code), value = tr(R.string.open_on_github), external = true) { runCatching { uri.openUri(SOURCE_URL) } }
             // 1.8.9.6 (S6): the Guide moved to the Settings root (App group), where people looking for help look first.
             LinkRow(tr(R.string.open_source_licenses), value = tr(R.string.gpl_3_0_or_later)) { nav.go(Routes.settings(SettingsSection.LICENSES.key)) }
             // Debug builds only, so it's left out of Settings search (named title: SettingsIndexTest skips it).
@@ -320,9 +317,7 @@ val backupAboutIndex: List<SettingEntry> by lazy {
         SettingEntry(page, backup, tr(R.string.back_up), tr(R.string.backup_export_save_move_new_phone)),
         SettingEntry(page, backup, tr(R.string.restore_from_a_backup), tr(R.string.import_move_new_phone)),
         // "Your data stays here" is the group's ⓘ now: its words still find About.
-        SettingEntry(page, about, tr(R.string.app_name), tr(R.string.derived_from_prism_notice)),
-        SettingEntry(page, about, tr(R.string.source_code), tr(R.string.app_name) + " " + tr(R.string.version_github) + " privacy " + tr(R.string.your_data_stays_here)),
-        SettingEntry(page, about, tr(R.string.open_source_licenses), tr(R.string.license_gpl)),
+        SettingEntry(page, about, tr(R.string.open_source_licenses), tr(R.string.license_gpl) + " " + tr(R.string.app_name) + " version privacy " + tr(R.string.your_data_stays_here)),
         SettingEntry(page, diagnostics, tr(R.string.selftest_title), tr(R.string.selftest_keywords)),
         SettingEntry(page, diagnostics, tr(R.string.playback_diagnostics), tr(R.string.stutter_judder_skip_glitch_lag_bluetooth) + " " + tr(R.string.a_log_for_tracking_down_stutters)),
         // The two crash rows show while a crash is kept on the phone (not a setting to turn on).

@@ -137,8 +137,8 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     private val supported = t(R.string.i_ve_supported_prism)
     private val supporters = t(R.string.supporters)
 
-    /** Debug builds (as the tests are) also have the design gallery's row; Everwave adds the version/derivation row and removes Support Prism's three. */
-    private val aboutRows = if (BuildConfig.DEBUG) 4 else 3
+    /** Debug builds (as the tests are) also have the design gallery's row; Everwave keeps Open-source licenses in About. */
+    private val aboutRows = if (BuildConfig.DEBUG) 2 else 1
 
     private fun groupTitles() = compose.onAllNodes(hasTestTag(SettingsTags.GROUP)).fetchSemanticsNodes()
         .map { g -> g.children.first().config[SemanticsProperties.Text].first().text }
@@ -185,11 +185,11 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue(groupTitles().none { it == SettingsPageId.BACKUP_ABOUT.title })
         for (g in groupTitles()) assertFalse("a group and a row are both \"$g\"", hasRow(g))
         // Actions and other screens are Link rows; the one setting is a Switch.
-        for (title in listOf(backUp, restore, t(R.string.app_name), source, licenses)) assertEquals(title, SettingsTags.ROW_LINK, typeOf(title))
+        for (title in listOf(backUp, restore, licenses)) assertEquals(title, SettingsTags.ROW_LINK, typeOf(title))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(diagnostics))
         // What each says of itself.
-        assertEquals(installed, valueOf(t(R.string.app_name)))
-        assertEquals(t(R.string.open_on_github), valueOf(source))
+        assertFalse(hasRow(t(R.string.app_name)))
+        assertFalse(hasRow(source))
         assertEquals(t(R.string.gpl_3_0_or_later), valueOf(licenses))
         // No update is known of: nothing is drawn for one.
         assertEquals(0, compose.onAllNodes(hasTestTag(BACKUP_ABOUT_UPDATE)).fetchSemanticsNodes().size)
@@ -415,11 +415,11 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
 
     // ------------------------------------------------------------------ About
 
-    /** Source code opens GitHub, the licenses their screen. The Guide is on the Settings root since 1.8.9.6 (S6). */
+    /** The licenses row opens its screen; GitHub/derivation rows are removed from About, and Guide is on the root. */
     @Test fun aboutsLinksGoWhereTheyDid() {
         showContent()
-        tap(source)
-        assertEquals(listOf(SOURCE_URL), opened)
+        assertFalse(hasRow(source))
+        assertFalse(hasRow(t(R.string.app_name)))
         assertEquals("the old name is gone", 0, shown(t(R.string.take_the_tour)))
         assertEquals("the Guide is not on this page any more", 0, shown(tour))
         tap(licenses)
@@ -432,11 +432,10 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue(SettingsIndex.search(t(R.string.take_the_tour)).any { it.page == null && it.title == tour && it.route == Routes.GUIDE })
     }
 
-    /** Promotional Support Prism / Supporters rows are removed in Everwave. */
+    /** Promotional Support Prism / Supporters rows and GitHub/derivation rows are removed in Everwave About. */
     @Test fun supportPrismsThreeRows() {
         showContent()
-        for (title in listOf(support, supported, supporters)) assertFalse(title, hasRow(title))
-        assertTrue(hasRow(source))
+        for (title in listOf(support, supported, supporters, source, t(R.string.app_name))) assertFalse(title, hasRow(title))
         assertTrue(hasRow(licenses))
     }
 
@@ -480,7 +479,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue("search lines in groups the page doesn't have: ${lost.map { it.group + " › " + it.title }}", lost.isEmpty())
         fun line(title: String) = lines.single { it.title == title }
         // Every row of the page with default settings has its line, in the group it is drawn in.
-        for ((group, titles) in listOf(backupGroup to listOf(backUp, restore), aboutGroup to listOf(source, licenses), diagnosticsGroup to listOf(diagnostics, selfTest))) {
+        for ((group, titles) in listOf(backupGroup to listOf(backUp, restore), aboutGroup to listOf(licenses), diagnosticsGroup to listOf(diagnostics, selfTest))) {
             for (title in titles) assertEquals(title, group, line(title).group)
         }
         // The rows that follow the log say what to turn on, and stop saying it once that's on.
@@ -491,11 +490,10 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         }
         for (title in listOf(lastCrash, forgetCrashes)) assertEquals(diagnosticsGroup, line(title).group)
         // Found by what people type.
-        assertTrue(SettingsIndex.search("privacy").any { it.page == SettingsPageId.BACKUP_ABOUT && it.title == source })
+        assertTrue(SettingsIndex.search("privacy").any { it.page == SettingsPageId.BACKUP_ABOUT && it.title == licenses })
         assertTrue(SettingsIndex.search("version").any { it.page == SettingsPageId.BACKUP_ABOUT })
-        assertTrue(SettingsIndex.search("github").any { it.title == source })
-        assertTrue(SettingsIndex.search("stutter").any { it.title == diagnostics })
-        assertTrue(lines.none { it.title in listOf(support, supported, supporters, check) })
+        assertTrue(SettingsIndex.search("stutter").any { it.page == SettingsPageId.BACKUP_ABOUT && it.title == diagnostics })
+        assertTrue(lines.none { it.title in listOf(support, supported, supporters, check, source, t(R.string.app_name)) })
         // Links written before the rework still land: the old page's key, and its groups by their names.
         assertTrue(SettingsPageId.BACKUP_ABOUT.oldGroups.values.all { it in drawn })
         assertEquals(SettingsTarget(SettingsPageId.BACKUP_ABOUT), SettingsMap.resolve("about"))
