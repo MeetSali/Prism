@@ -665,6 +665,52 @@ class AppContainer(val app: Application) {
         com.prism.music.data.everwave.SupabaseSharedPlaylistRepository(supabase.client, scope)
     }
 
+    @Volatile
+    private var appInForeground: Boolean = true
+
+    private val spacePresenceHolder = lazy {
+        com.prism.music.data.everwave.SpacePresenceManager(
+            authState = everwaveAuth.authState,
+            currentSpace = privateSpace.currentSpace,
+            onlinePresenceEnabled = settings.flow.map { it.everwaveOnlinePresence },
+            listeningActivityEnabled = settings.flow.map { it.everwaveListeningActivity },
+            playbackMonitor = playbackActivityMonitor,
+            realtimeSource = com.prism.music.data.everwave.SupabaseSpacePresenceRealtimeSource(supabase.client),
+            scope = scope,
+        ).also { it.setAppInForeground(appInForeground) }
+    }
+
+    /** Everwave Private Space online presence & listening activity manager (Phase 3.3B1). */
+    val spacePresence: com.prism.music.data.everwave.SpacePresenceManager by spacePresenceHolder
+
+    internal val everwaveLifecycleObserver = com.prism.music.data.everwave.EverwaveAppLifecycleObserver { inForeground ->
+        appInForeground = inForeground
+        if (spacePresenceHolder.isInitialized()) {
+            spacePresence.setAppInForeground(inForeground)
+        }
+    }
+
+    /** Application-scoped Private Space discovery & Rich Presence startup coordinator (Phase 3.3B1.2). */
+    private val everwaveSpaceDiscovery by lazy {
+        com.prism.music.data.everwave.EverwaveSpaceDiscovery(
+            authState = everwaveAuth.authState,
+            privateSpace = privateSpace,
+            onSpaceReady = { spacePresence.start() },
+            scope = scope,
+        )
+    }
+
+    init {
+        everwaveSpaceDiscovery.start()
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+            everwaveLifecycleObserver.attach(androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle)
+        } else {
+            scope.launch(kotlinx.coroutines.Dispatchers.Main) {
+                everwaveLifecycleObserver.attach(androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle)
+            }
+        }
+    }
+
     /**
      * What Prism calls the listener: their Prism Account's name, else their YouTube Music account's, else "".
      * [first]: just the first name ("Sam's Phone").
@@ -778,6 +824,7 @@ class AppContainer(val app: Application) {
     val updates by lazy { com.prism.music.data.UpdateChecker(app, http, scope) }
     val backup by lazy { com.prism.music.data.Backup(this) }
     val player = PlayerConnection(app, this)
+    val playbackActivityMonitor by lazy { com.prism.music.playback.PlaybackActivityMonitor(player, scope) }
     @Volatile private var songStartedAt = 0L
     init { scope.launch { player.currentSong.collect { songStartedAt = android.os.SystemClock.elapsedRealtime() } } }
 

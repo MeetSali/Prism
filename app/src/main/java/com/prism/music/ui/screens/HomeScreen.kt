@@ -31,6 +31,9 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -794,20 +797,26 @@ private fun HeaderPicture(header: com.prism.music.data.prefs.HomeHeader, picture
     com.prism.music.ui.theme.BackdropLayer(style, photo, 0f, s.backdropMotion && !s.reduceMotion, modifier)
 }
 
-/** The greeting (unless [showGreeting] is off: just the buttons) and Home's round buttons. */
+/** The greeting (unless [showGreeting] is off: just the buttons) and Home's round buttons + Partner Activity card. */
 @Composable
 private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
     val nav = LocalNavigator.current
     val settings = LocalAppSettings.current
     val ui = com.prism.music.ui.theme.LocalUi.current
+    val c = LocalContainer.current
+    val everwaveAuth by c.everwaveAuth.authState.collectAsState()
+    val everwaveSpace by c.privateSpace.currentSpace.collectAsState()
+    val showPartnerCard = everwaveAuth is com.prism.music.data.everwave.EverwaveAuthState.SignedIn && everwaveSpace != null
+
     Row(
         Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 14.dp, top = ui.gap(14.dp)),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (showGreeting) Column(Modifier.weight(1f)) {
             com.prism.music.ui.components.Eyebrow(today)
             Text(greeting, style = com.prism.music.ui.components.pageTitleStyle(), maxLines = 2)
-            val profile by LocalContainer.current.account.profile.collectAsState()
+            val profile by c.account.profile.collectAsState()
             val name = profile?.name ?: settings.accountName
             if (settings.greetingShowName && name.isNotBlank()) Text(
                 name, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -815,20 +824,164 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
             // Settings, Home screen, Continue line hides it.
             if (settings.home.continueLine) ContextLine()
         } else Spacer(Modifier.weight(1f))
-        // Podcasts live a tap away from Home (as on Spotify's), in the same quiet round button as Customize.
-        // With the top Customize button off, Podcasts moves over into its place, beside the account.
-        // Settings → Home screen → "Podcasts button" off (#28): Podcasts opens from Library instead.
-        if (settings.home.podcastsButton) com.prism.music.ui.components.RoundAction(PrismIcons.Podcasts, tr(R.string.podcasts)) { nav.go(Routes.PODCASTS) }
-        if (settings.home.customizeTopButton) {
-            if (settings.home.podcastsButton) Spacer(Modifier.width(8.dp))
-            com.prism.music.ui.components.RoundAction(PrismIcons.Customize, tr(R.string.customize_home_2)) { nav.go(Routes.CATALOGUE) }
+
+        Column(horizontalAlignment = Alignment.End) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // Podcasts live a tap away from Home (as on Spotify's), in the same quiet round button as Customize.
+                // With the top Customize button off, Podcasts moves over into its place, beside the account.
+                // Settings → Home screen → "Podcasts button" off (#28): Podcasts opens from Library instead.
+                if (settings.home.podcastsButton) com.prism.music.ui.components.RoundAction(PrismIcons.Podcasts, tr(R.string.podcasts)) { nav.go(Routes.PODCASTS) }
+                if (settings.home.customizeTopButton) {
+                    if (settings.home.podcastsButton) Spacer(Modifier.width(8.dp))
+                    com.prism.music.ui.components.RoundAction(PrismIcons.Customize, tr(R.string.customize_home_2)) { nav.go(Routes.CATALOGUE) }
+                }
+                Spacer(Modifier.width(8.dp))
+                // 1.8.8: with no Settings tab in the bar, this is where the coach's "Everything can look your way" points.
+                val settingsMark = if (com.prism.music.data.prefs.NavTab.SETTINGS in settings.navTabs) null else com.prism.music.ui.tour.TourAnchor.SETTINGS_TAB
+                com.prism.music.ui.screens.ProfilePicture(
+                    Modifier.size(42.dp).then(settingsMark?.mark ?: Modifier).clickable(onClickLabel = tr(R.string.settings)) { nav.go(Routes.SETTINGS) }, description = tr(R.string.settings),
+                )
+            }
+            if (showPartnerCard) {
+                val presenceState by c.spacePresence.state.collectAsState()
+                Spacer(Modifier.height(10.dp))
+                HomePartnerActivityCard(
+                    space = everwaveSpace,
+                    presenceState = presenceState,
+                    onClick = { nav.go(Routes.PRIVATE_SPACE) },
+                )
+            }
         }
-        Spacer(Modifier.width(8.dp))
-        // 1.8.8: with no Settings tab in the bar, this is where the coach's "Everything can look your way" points.
-        val settingsMark = if (com.prism.music.data.prefs.NavTab.SETTINGS in settings.navTabs) null else com.prism.music.ui.tour.TourAnchor.SETTINGS_TAB
-        com.prism.music.ui.screens.ProfilePicture(
-            Modifier.size(42.dp).then(settingsMark?.mark ?: Modifier).clickable(onClickLabel = tr(R.string.settings)) { nav.go(Routes.SETTINGS) }, description = tr(R.string.settings),
-        )
+    }
+}
+
+@Composable
+internal fun HomePartnerActivityCard(
+    space: com.prism.music.data.everwave.PrivateSpaceDetails?,
+    presenceState: com.prism.music.data.everwave.SpacePresenceUiState,
+    onClick: () -> Unit,
+) {
+    val partnerMember = space?.members?.firstOrNull { !it.isCurrentUser }
+    val partnerPresence = partnerMember?.let { m -> presenceState.partner?.takeIf { it.userId == m.userId } }
+    val isOnline = partnerPresence?.isOnline == true
+    if (!isOnline) return
+
+    val listening = partnerPresence.listening?.takeIf {
+        it.status != com.prism.music.playback.PlaybackStatus.STOPPED && !it.title.isNullOrBlank()
+    }
+    val isPlaying = listening?.status == com.prism.music.playback.PlaybackStatus.PLAYING
+    val partnerName = partnerMember.displayName
+    val label = buildString {
+        append(partnerName)
+        append(" · ")
+        if (listening != null) {
+            append(if (isPlaying) tr(R.string.everwave_partner_playing) else tr(R.string.everwave_partner_paused))
+            append(" · ")
+            append(listening.title)
+        } else {
+            append(tr(R.string.everwave_partner_online))
+        }
+    }
+
+    if (listening == null) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .testTag("home:partner_presence")
+                .semantics { contentDescription = label }
+                .clickable(onClickLabel = label, onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = PrismIcons.Person,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .size(10.dp)
+                    .testTag("home:partner_online")
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(1.5.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF22C55E)),
+            )
+        }
+        return
+    }
+
+    val thumbUrl = com.prism.music.data.everwave.SpacePresenceSanitizer.sanitizeThumbnailUrl(listening.thumbnailUrl)
+    val artistLine = listening.artists
+        .mapNotNull { it.trim().takeIf(String::isNotEmpty) }
+        .joinToString(", ")
+        .ifBlank { tr(R.string.everwave_partner_unknown_artist) }
+
+    Row(
+        modifier = Modifier
+            .widthIn(min = 148.dp, max = 204.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.88f))
+            .testTag("home:partner_presence")
+            .semantics { contentDescription = label }
+            .clickable(onClickLabel = label, onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Box(modifier = Modifier.size(34.dp), contentAlignment = Alignment.Center) {
+            com.prism.music.ui.components.Artwork(
+                url = thumbUrl,
+                modifier = Modifier.size(34.dp),
+                shape = RoundedCornerShape(9.dp),
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .size(10.dp)
+                    .testTag("home:partner_online")
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(1.5.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF22C55E)),
+            )
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(
+                text = listening.title.orEmpty(),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            )
+            Text(
+                text = artistLine,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            )
+        }
+        if (isPlaying) {
+            Box(modifier = Modifier.testTag("home:partner_playing")) {
+                com.prism.music.ui.components.PlayingBars(
+                    modifier = Modifier.size(10.dp),
+                    color = MaterialTheme.colorScheme.primary,
+                    playing = true,
+                )
+            }
+        }
     }
 }
 

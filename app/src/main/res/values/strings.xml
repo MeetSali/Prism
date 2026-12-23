@@ -6420,4 +6420,32 @@
     <string name="everwave_diagnostics" translatable="false">Everwave Diagnostics</string>
     <string name="copy_diagnostic_report" translatable="false">Copy diagnostic report</string>
     <string name="diagnostic_report_copied" translatable="false">Diagnostic report copied</string>
+    <string name="everwave_partner_activity_group" translatable="false">Partner activity</string>
+    <string name="everwave_partner_waiting" translatable="false">Waiting for a partner to join this Private Space.</string>
+    <string name="everwave_partner_online" translatable="false">Online</string>
+    <string name="everwave_partner_offline" translatable="false">Offline</string>
+    <string name="everwave_partner_playing" translatable="false">Playing</string>
+    <string name="everwave_partner_paused" translatable="false">Paused</string>
+    <string name="everwave_partner_not_sharing" translatable="false">Listening activity is not shared.</string>
+    <string name="everwave_partner_unknown_artist" translatable="false">Unknown artist</string>
+    <string name="everwave_presence_settings_group" translatable="false">Presence &amp; activity</string>
+    <string name="everwave_online_presence_title" translatable="false">Online presence</string>
+    <string name="everwave_online_presence_info" translatable="false">Show your online status to your Private Space partner. Turning this off disconnects Presence without affecting playback.</string>
+    <string name="everwave_listening_activity_title" translatable="false">Listening activity</string>
+    <string name="everwave_listening_activity_info" translatable="false">Share what you are currently listening to with your Private Space partner. Enabled by default.</string>
+    <string name="everwave_listening_paused_offline" translatable="false">Paused while online presence is off</string>
+    <string name="everwave_bg_reliability_title" translatable="false">Background reliability</string>
+    <string name="everwave_bg_reliability_status_not_started" translatable="false">Not set up</string>
+    <string name="everwave_bg_reliability_status_in_progress" translatable="false">In progress</string>
+    <string name="everwave_bg_reliability_status_completed" translatable="false">Completed</string>
+    <string name="everwave_bg_reliability_status_skipped" translatable="false">Skipped</string>
+    <string name="everwave_bg_reliability_status_review" translatable="false">Review recommended for this device</string>
+    <string name="everwave_bg_reliability_info" translatable="false">Guided device tips to help keep Presence active during background playback.</string>
+    <string name="everwave_bg_intro_title" translatable="false">Stay connected with each other</string>
+    <string name="everwave_bg_intro_body" translatable="false">Your phone may restrict Everwave when it runs in the background. A few settings can help keep your online status and listening activity available to your partner.</string>
+    <string name="everwave_bg_intro_optional" translatable="false">These settings are recommended, not mandatory. Skipping will not limit Private Space, shared playlists, or music playback.</string>
+    <string name="everwave_bg_setup_now" translatable="false">Set up now</string>
+    <string name="everwave_bg_skip" translatable="false">Skip for now</string>
+    <string name="everwave_bg_mark_complete" translatable="false">Mark setup complete</string>
+    <string name="everwave_bg_intent_unavailable" translatable="false">Could not open that settings screen automatically. Please open your device Settings manually.</string>
 </resources>

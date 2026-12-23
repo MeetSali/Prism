@@ -70,6 +70,7 @@ class PrivateSpaceViewModelTest {
     }
 
     private class FakeSpaceRepo : PrivateSpaceRepository {
+        override val currentSpace get() = kotlinx.coroutines.flow.MutableStateFlow(space)
         var profile: EverwaveProfile? = EverwaveProfile("user-1", "Alex")
         var space: PrivateSpaceDetails? = null
         var activeInvite = ActiveInvitationStatus(false, null)

@@ -36,17 +36,28 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.prism.music.R
+import com.prism.music.data.everwave.BackgroundReliabilityHelper
+import com.prism.music.data.everwave.BackgroundSetupStatus
 import com.prism.music.data.everwave.EverwaveAuthState
 import com.prism.music.data.everwave.EverwaveErrors
+import com.prism.music.data.everwave.SpacePresenceSanitizer
+import com.prism.music.data.everwave.SpacePresenceUiState
 import com.prism.music.data.everwave.SpaceRole
+import com.prism.music.data.prefs.AppSettings
+import com.prism.music.playback.PlaybackStatus
+import com.prism.music.tr
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Routes
+import com.prism.music.ui.components.Artwork
 import com.prism.music.ui.components.PrismButton
 import com.prism.music.ui.components.PrismChip
 import com.prism.music.ui.components.PrismOutlinedButton
 import com.prism.music.ui.components.PrismTextButton
 import com.prism.music.ui.components.PrismTextField
+import com.prism.music.ui.screens.settings.LinkRow
 import com.prism.music.ui.screens.settings.SettingsPageScaffold
+import com.prism.music.ui.screens.settings.SwitchRow
 import com.prism.music.ui.theme.LocalContainer
 
 @Composable
@@ -61,6 +72,8 @@ fun PrivateSpaceScreen(
     val vm: PrivateSpaceViewModel = viewModel(
         factory = PrivateSpaceViewModel.factory(c.everwaveAuth, c.privateSpace),
     )
+    val presenceState by c.spacePresence.state.collectAsState()
+    val settings by c.settings.flow.collectAsState(initial = AppSettings())
     PrivateSpaceContent(
         vm = vm,
         bottomPadding = bottomPadding,
@@ -68,6 +81,14 @@ fun PrivateSpaceScreen(
         onboarding = onboarding,
         initialCreateMode = initialCreateMode,
         onContinueOnboarding = onContinueOnboarding,
+        presenceState = presenceState,
+        onlinePresenceEnabled = settings.everwaveOnlinePresence,
+        listeningActivityEnabled = settings.everwaveListeningActivity,
+        onToggleOnlinePresence = { c.settings.setEverwaveOnlinePresence(it) },
+        onToggleListeningActivity = { c.settings.setEverwaveListeningActivity(it) },
+        bgSetupStatus = settings.everwaveBgSetupStatus,
+        bgSetupDeviceKey = settings.everwaveBgSetupDeviceKey,
+        onUpdateBgSetup = { status, deviceKey -> c.settings.setEverwaveBackgroundSetup(status, deviceKey) },
     )
 }
 
@@ -79,11 +100,43 @@ internal fun PrivateSpaceContent(
     onboarding: Boolean = false,
     initialCreateMode: Boolean = false,
     onContinueOnboarding: (() -> Unit)? = null,
+    presenceState: SpacePresenceUiState = SpacePresenceUiState(),
+    onlinePresenceEnabled: Boolean = true,
+    listeningActivityEnabled: Boolean = true,
+    onToggleOnlinePresence: ((Boolean) -> Unit)? = null,
+    onToggleListeningActivity: ((Boolean) -> Unit)? = null,
+    bgSetupStatus: BackgroundSetupStatus = BackgroundSetupStatus.NOT_STARTED,
+    bgSetupDeviceKey: String = "",
+    onUpdateBgSetup: ((BackgroundSetupStatus, String) -> Unit)? = null,
 ) {
     val state by vm.ui.collectAsState()
     val context = LocalContext.current
 
     var leaveDialogOpen by rememberSaveable { mutableStateOf(false) }
+    var showBgGuide by rememberSaveable { mutableStateOf(false) }
+    var bgGuideIntro by rememberSaveable { mutableStateOf(false) }
+
+    androidx.compose.runtime.LaunchedEffect(state.backgroundSetupPromptPending, bgSetupStatus) {
+        if (state.backgroundSetupPromptPending) {
+            vm.consumeBackgroundSetupPrompt()
+            if (!onboarding && bgSetupStatus == BackgroundSetupStatus.NOT_STARTED) {
+                bgGuideIntro = true
+                showBgGuide = true
+            }
+        }
+    }
+
+    if (showBgGuide) {
+        BackgroundReliabilityScreen(
+            bottomPadding = bottomPadding,
+            status = bgSetupStatus,
+            savedDeviceKey = bgSetupDeviceKey,
+            startInIntro = bgGuideIntro,
+            onUpdateStatus = { newStatus, key -> onUpdateBgSetup?.invoke(newStatus, key) },
+            onClose = { showBgGuide = false },
+        )
+        return
+    }
 
     if (leaveDialogOpen) {
         val isCreator = state.space?.isCreator == true
@@ -265,6 +318,60 @@ internal fun PrivateSpaceContent(
                                     enabled = !state.busy,
                                 ) {
                                     Text("Leave Private Space")
+                                }
+                            }
+                        }
+
+                        if (!onboarding) {
+                            val partnerMember = space.members.firstOrNull { !it.isCurrentUser }
+                            group(tr(R.string.everwave_partner_activity_group)) {
+                                PartnerPresenceCard(
+                                    partnerName = partnerMember?.displayName,
+                                    partnerId = partnerMember?.userId,
+                                    presenceState = presenceState,
+                                )
+                            }
+
+                            group(tr(R.string.everwave_presence_settings_group)) {
+                                SwitchRow(
+                                    title = tr(R.string.everwave_online_presence_title),
+                                    checked = onlinePresenceEnabled,
+                                    info = tr(R.string.everwave_online_presence_info),
+                                ) { enabled ->
+                                    onToggleOnlinePresence?.invoke(enabled)
+                                }
+                                SwitchRow(
+                                    title = tr(R.string.everwave_listening_activity_title),
+                                    checked = listeningActivityEnabled,
+                                    value = if (!onlinePresenceEnabled && listeningActivityEnabled) {
+                                        tr(R.string.everwave_listening_paused_offline)
+                                    } else {
+                                        null
+                                    },
+                                    info = tr(R.string.everwave_listening_activity_info),
+                                ) { enabled ->
+                                    onToggleListeningActivity?.invoke(enabled)
+                                }
+                                val currentDeviceKey = remember { BackgroundReliabilityHelper.detectDevice().deviceKey }
+                                val bgStatusSummary = when {
+                                    bgSetupDeviceKey.isNotEmpty() && bgSetupDeviceKey != currentDeviceKey &&
+                                        bgSetupStatus == BackgroundSetupStatus.COMPLETED ->
+                                        tr(R.string.everwave_bg_reliability_status_review)
+                                    bgSetupStatus == BackgroundSetupStatus.COMPLETED ->
+                                        tr(R.string.everwave_bg_reliability_status_completed)
+                                    bgSetupStatus == BackgroundSetupStatus.SKIPPED ->
+                                        tr(R.string.everwave_bg_reliability_status_skipped)
+                                    bgSetupStatus == BackgroundSetupStatus.IN_PROGRESS ->
+                                        tr(R.string.everwave_bg_reliability_status_in_progress)
+                                    else -> tr(R.string.everwave_bg_reliability_status_not_started)
+                                }
+                                LinkRow(
+                                    title = tr(R.string.everwave_bg_reliability_title),
+                                    value = bgStatusSummary,
+                                    info = tr(R.string.everwave_bg_reliability_info),
+                                ) {
+                                    bgGuideIntro = bgSetupStatus == BackgroundSetupStatus.NOT_STARTED
+                                    showBgGuide = true
                                 }
                             }
                         }
@@ -543,6 +650,92 @@ private fun CreatorInvitationCard(
                 ) {
                     Text("Share invitation token")
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PartnerPresenceCard(
+    partnerName: String?,
+    partnerId: String?,
+    presenceState: SpacePresenceUiState,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+            .testTag("everwave:partner_presence"),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (partnerName == null || partnerId == null) {
+            Text(
+                tr(R.string.everwave_partner_waiting),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            return@Column
+        }
+
+        val partnerPresence = presenceState.partner?.takeIf { it.userId == partnerId }
+        val isOnline = partnerPresence?.isOnline == true
+        val statusLabel = if (isOnline) tr(R.string.everwave_partner_online) else tr(R.string.everwave_partner_offline)
+
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(partnerName, style = MaterialTheme.typography.titleSmall)
+            Text(
+                statusLabel,
+                style = MaterialTheme.typography.labelMedium,
+                color = if (isOnline) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        if (isOnline) {
+            val listening = partnerPresence.listening
+            if (listening != null && listening.status != PlaybackStatus.STOPPED && !listening.title.isNullOrBlank()) {
+                val safeThumb = SpacePresenceSanitizer.sanitizeThumbnailUrl(listening.thumbnailUrl)
+                val artistLine = listening.artists
+                    .mapNotNull { it.trim().takeIf(String::isNotEmpty) }
+                    .joinToString(", ")
+                    .ifBlank { tr(R.string.everwave_partner_unknown_artist) }
+                val playbackLabel = when (listening.status) {
+                    PlaybackStatus.PLAYING -> tr(R.string.everwave_partner_playing)
+                    PlaybackStatus.PAUSED -> tr(R.string.everwave_partner_paused)
+                    PlaybackStatus.STOPPED -> ""
+                }
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Artwork(
+                        url = safeThumb,
+                        modifier = Modifier.size(48.dp),
+                    )
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            listening.title,
+                            style = MaterialTheme.typography.bodyMedium,
+                            maxLines = 1,
+                        )
+                        Text(
+                            "$artistLine · $playbackLabel",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            } else {
+                Text(
+                    tr(R.string.everwave_partner_not_sharing),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

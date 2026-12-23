@@ -70,6 +70,7 @@ class SharedPlaylistScreenTest {
     }
 
     private class FakeSpace(var space: PrivateSpaceDetails? = null) : PrivateSpaceRepository {
+        override val currentSpace get() = kotlinx.coroutines.flow.MutableStateFlow(space)
         override suspend fun fetchProfile() = EverwaveProfile("u1", "Alex")
         override suspend fun updateDisplayName(displayName: String) = EverwaveProfile("u1", displayName)
         override suspend fun fetchCurrentSpace() = space

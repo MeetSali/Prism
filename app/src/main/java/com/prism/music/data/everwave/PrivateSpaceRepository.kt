@@ -3,10 +3,14 @@ package com.prism.music.data.everwave
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.postgrest
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 interface PrivateSpaceRepository {
+    val currentSpace: StateFlow<PrivateSpaceDetails?>
     suspend fun fetchProfile(): EverwaveProfile?
     suspend fun updateDisplayName(displayName: String): EverwaveProfile
     suspend fun fetchCurrentSpace(): PrivateSpaceDetails?
@@ -16,11 +20,15 @@ interface PrivateSpaceRepository {
     suspend fun getActiveInvitation(): ActiveInvitationStatus
     suspend fun revokeInvitation(): Boolean
     suspend fun leaveSpace()
+    fun clearSpace() {}
 }
 
 class SupabasePrivateSpaceRepository(
     private val client: SupabaseClient,
 ) : PrivateSpaceRepository {
+
+    private val _currentSpace = MutableStateFlow<PrivateSpaceDetails?>(null)
+    override val currentSpace: StateFlow<PrivateSpaceDetails?> = _currentSpace.asStateFlow()
 
     private fun requireUserId(): String =
         client.auth.currentUserOrNull()?.id ?: throw IllegalStateException("not_authenticated")
@@ -51,12 +59,18 @@ class SupabasePrivateSpaceRepository(
         val myMembership = client.postgrest.from("space_members")
             .select { filter { eq("user_id", userId) } }
             .decodeSingleOrNull<SpaceMemberRow>()
-            ?: return null
+        if (myMembership == null) {
+            _currentSpace.value = null
+            return null
+        }
 
         val space = client.postgrest.from("private_spaces")
             .select { filter { eq("id", myMembership.spaceId) } }
             .decodeSingleOrNull<PrivateSpaceRow>()
-            ?: return null
+        if (space == null) {
+            _currentSpace.value = null
+            return null
+        }
 
         val memberRows = client.postgrest.from("space_members")
             .select { filter { eq("space_id", space.id) } }
@@ -84,12 +98,14 @@ class SupabasePrivateSpaceRepository(
                 )
             }
 
-        return PrivateSpaceDetails(
+        val details = PrivateSpaceDetails(
             id = space.id,
             name = space.name,
             members = members,
             currentUserRole = SpaceRole.parse(myMembership.role),
         )
+        _currentSpace.value = details
+        return details
     }
 
     override suspend fun createSpace(name: String?): PrivateSpaceDetails? {
@@ -132,5 +148,10 @@ class SupabasePrivateSpaceRepository(
 
     override suspend fun leaveSpace() {
         client.postgrest.rpc("leave_private_space")
+        _currentSpace.value = null
+    }
+
+    override fun clearSpace() {
+        _currentSpace.value = null
     }
 }

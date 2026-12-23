@@ -15,11 +15,15 @@ import com.prism.music.data.everwave.CreatedInvitation
 import com.prism.music.data.everwave.EverwaveAuthRepository
 import com.prism.music.data.everwave.EverwaveAuthState
 import com.prism.music.data.everwave.EverwaveProfile
+import com.prism.music.data.everwave.PartnerListeningActivity
+import com.prism.music.data.everwave.PartnerPresenceState
 import com.prism.music.data.everwave.PrivateSpaceDetails
 import com.prism.music.data.everwave.PrivateSpaceRepository
 import com.prism.music.data.everwave.SpaceMemberDetails
+import com.prism.music.data.everwave.SpacePresenceUiState
 import com.prism.music.data.everwave.SpaceRole
 import com.prism.music.data.prefs.AppSettings
+import com.prism.music.playback.PlaybackStatus
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Navigator
 import com.prism.music.ui.screens.everwave.EverwaveOnboardingScreen
@@ -56,6 +60,7 @@ class PrivateSpaceScreenTest {
     private class FakeSpaceRepo(
         var space: PrivateSpaceDetails? = null,
     ) : PrivateSpaceRepository {
+        override val currentSpace get() = kotlinx.coroutines.flow.MutableStateFlow(space)
         override suspend fun fetchProfile() = EverwaveProfile("u1", "Alex")
         override suspend fun updateDisplayName(displayName: String) = EverwaveProfile("u1", displayName)
         override suspend fun fetchCurrentSpace() = space
@@ -177,5 +182,194 @@ class PrivateSpaceScreenTest {
         assertEquals("signin", clicked)
         compose.onNode(hasText("Skip for now")).performClick()
         assertEquals("skip", clicked)
+    }
+
+    private fun renderSpaceWithPresence(
+        vm: PrivateSpaceViewModel,
+        presenceState: SpacePresenceUiState,
+        onlineEnabled: Boolean = true,
+        listeningEnabled: Boolean = false,
+        onToggleOnline: (Boolean) -> Unit = {},
+        onToggleListening: (Boolean) -> Unit = {},
+    ) {
+        compose.setContent {
+            val navController = rememberNavController()
+            val nav = Navigator(navController, {})
+            CompositionLocalProvider(
+                LocalAppSettings provides AppSettings(),
+                LocalNavigator provides nav,
+            ) {
+                PrismTheme(AppSettings(), artworkColor = null) {
+                    PrivateSpaceContent(
+                        vm = vm,
+                        bottomPadding = 0.dp,
+                        presenceState = presenceState,
+                        onlinePresenceEnabled = onlineEnabled,
+                        listeningActivityEnabled = listeningEnabled,
+                        onToggleOnlinePresence = onToggleOnline,
+                        onToggleListeningActivity = onToggleListening,
+                    )
+                }
+            }
+        }
+    }
+
+    @Test
+    fun partnerPresenceShowsPlayingPausedNeutralOfflineAndHandlesMissingMetadata() {
+        val space = PrivateSpaceDetails(
+            id = "s1",
+            name = "Our Space",
+            members = listOf(
+                SpaceMemberDetails("u1", "Alex", null, SpaceRole.CREATOR, isCurrentUser = true),
+                SpaceMemberDetails("u2", "Sam", null, SpaceRole.MEMBER, isCurrentUser = false),
+            ),
+            currentUserRole = SpaceRole.CREATOR,
+        )
+        val vm = PrivateSpaceViewModel(
+            FakeAuth(EverwaveAuthState.SignedIn("u1", "alex@example.com")),
+            FakeSpaceRepo(space),
+        )
+
+        val presenceState = androidx.compose.runtime.mutableStateOf(
+            SpacePresenceUiState(
+                activeSpaceId = "s1",
+                isConnected = true,
+                partner = PartnerPresenceState(
+                    userId = "u2",
+                    isOnline = true,
+                    sharingListening = true,
+                    listening = PartnerListeningActivity(
+                        status = PlaybackStatus.PLAYING,
+                        videoId = "dQw4w9WgXcQ",
+                        title = "Midnight City",
+                        artists = listOf("M83"),
+                        thumbnailUrl = null,
+                        durationMs = 240_000L,
+                        positionMs = 30_000L,
+                        sentAtMs = 1_700_000_000_000L,
+                        sequence = 1L,
+                    ),
+                ),
+            ),
+        )
+        compose.setContent {
+            val navController = rememberNavController()
+            val nav = Navigator(navController, {})
+            CompositionLocalProvider(
+                LocalAppSettings provides AppSettings(),
+                LocalNavigator provides nav,
+            ) {
+                PrismTheme(AppSettings(), artworkColor = null) {
+                    PrivateSpaceContent(
+                        vm = vm,
+                        bottomPadding = 0.dp,
+                        presenceState = presenceState.value,
+                    )
+                }
+            }
+        }
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("everwave:partner_presence")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(hasText("Online")).assertIsDisplayed()
+        compose.onNode(hasText("Midnight City")).assertIsDisplayed()
+        compose.onNode(hasText("M83 · Playing")).assertIsDisplayed()
+
+        // 2. Online + Paused with missing artist metadata
+        presenceState.value = SpacePresenceUiState(
+            activeSpaceId = "s1",
+            isConnected = true,
+            partner = PartnerPresenceState(
+                userId = "u2",
+                isOnline = true,
+                sharingListening = true,
+                listening = PartnerListeningActivity(
+                    status = PlaybackStatus.PAUSED,
+                    videoId = "dQw4w9WgXcQ",
+                    title = "Paused Track",
+                    artists = emptyList(),
+                    thumbnailUrl = null,
+                    durationMs = 200_000L,
+                    positionMs = 10_000L,
+                    sentAtMs = 1_700_000_000_000L,
+                    sequence = 2L,
+                ),
+            ),
+        )
+        compose.waitForIdle()
+        compose.onNode(hasText("Paused Track")).assertIsDisplayed()
+        compose.onNode(hasText("Unknown artist · Paused")).assertIsDisplayed()
+
+        // 3. Online + listening disabled neutral state
+        presenceState.value = SpacePresenceUiState(
+            activeSpaceId = "s1",
+            isConnected = true,
+            partner = PartnerPresenceState(
+                userId = "u2",
+                isOnline = true,
+                sharingListening = false,
+                listening = null,
+            ),
+        )
+        compose.waitForIdle()
+        compose.onNode(hasText("Online")).assertIsDisplayed()
+        compose.onNode(hasText("Listening activity is not shared.")).assertIsDisplayed()
+
+        // 4. Offline does not show stale listening activity
+        presenceState.value = SpacePresenceUiState(
+            activeSpaceId = "s1",
+            isConnected = true,
+            partner = PartnerPresenceState(
+                userId = "u2",
+                isOnline = false,
+                sharingListening = false,
+                listening = PartnerListeningActivity(
+                    status = PlaybackStatus.PLAYING,
+                    videoId = "dQw4w9WgXcQ",
+                    title = "Stale Track",
+                    artists = listOf("Old Artist"),
+                    thumbnailUrl = null,
+                    durationMs = 100_000L,
+                    positionMs = 5_000L,
+                    sentAtMs = 1_700_000_000_000L,
+                    sequence = 3L,
+                ),
+            ),
+        )
+        compose.waitForIdle()
+        compose.onNode(hasText("Offline")).assertIsDisplayed()
+        assertEquals(0, compose.onAllNodes(hasText("Stale Track")).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun presenceSettingsTogglesInvokeIndependentCallbacks() {
+        val space = PrivateSpaceDetails(
+            id = "s1",
+            name = "Our Space",
+            members = listOf(SpaceMemberDetails("u1", "Alex", null, SpaceRole.CREATOR, isCurrentUser = true)),
+            currentUserRole = SpaceRole.CREATOR,
+        )
+        val vm = PrivateSpaceViewModel(
+            FakeAuth(EverwaveAuthState.SignedIn("u1", "alex@example.com")),
+            FakeSpaceRepo(space),
+        )
+        var onlineToggled: Boolean? = null
+        var listeningToggled: Boolean? = null
+
+        renderSpaceWithPresence(
+            vm = vm,
+            presenceState = SpacePresenceUiState(activeSpaceId = "s1"),
+            onlineEnabled = true,
+            listeningEnabled = false,
+            onToggleOnline = { onlineToggled = it },
+            onToggleListening = { listeningToggled = it },
+        )
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Online presence")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(hasText("Online presence")).performClick()
+        assertEquals(false, onlineToggled)
+        compose.onNode(hasText("Listening activity")).performClick()
+        assertEquals(true, listeningToggled)
+        compose.onNode(hasText("Background reliability")).assertIsDisplayed()
+        compose.onNode(hasText("Background reliability")).performClick()
+        compose.waitForIdle()
+        compose.onNode(hasText("Stay connected with each other")).assertIsDisplayed()
     }
 }

@@ -71,12 +71,13 @@ class SharedPlaylistsViewModelTest {
         override suspend fun refreshSession() = Unit
     }
 
-    private class FakeSpaceRepo(var currentSpace: PrivateSpaceDetails? = null) : PrivateSpaceRepository {
+    private class FakeSpaceRepo(var currentSpaceValue: PrivateSpaceDetails? = null) : PrivateSpaceRepository {
+        override val currentSpace get() = kotlinx.coroutines.flow.MutableStateFlow(currentSpaceValue)
         override suspend fun fetchProfile() = EverwaveProfile("u1", "Alex")
         override suspend fun updateDisplayName(displayName: String) = EverwaveProfile("u1", displayName)
-        override suspend fun fetchCurrentSpace() = currentSpace
-        override suspend fun createSpace(name: String?) = currentSpace
-        override suspend fun redeemInvitation(token: String) = currentSpace
+        override suspend fun fetchCurrentSpace() = currentSpaceValue
+        override suspend fun createSpace(name: String?) = currentSpaceValue
+        override suspend fun redeemInvitation(token: String) = currentSpaceValue
         override suspend fun createInvitation(ttlMinutes: Int) = CreatedInvitation("tok", "2026-12-31T00:00:00Z")
         override suspend fun getActiveInvitation() = ActiveInvitationStatus(false, null)
         override suspend fun revokeInvitation() = true
@@ -304,7 +305,7 @@ class SharedPlaylistsViewModelTest {
         assertNotNull(vm.ui.value.error)
 
         // Switching space clears old space's cached state
-        spaceRepo.currentSpace = space("space-2", "Space 2")
+        spaceRepo.currentSpaceValue = space("space-2", "Space 2")
         playlistRepo.playlistsToReturn = listOf(SharedPlaylist("pl-2", "space-2", "Second"))
         vm.refreshSpaceAndPlaylists()
         advanceUntilIdle()
@@ -486,6 +487,7 @@ class SharedPlaylistsViewModelTest {
         val auth = FakeAuthRepo(EverwaveAuthState.SignedIn("u1", "alex@example.com"))
         val spaceDeferred = kotlinx.coroutines.CompletableDeferred<PrivateSpaceDetails?>()
         val delayedSpaceRepo = object : PrivateSpaceRepository {
+            override val currentSpace = kotlinx.coroutines.flow.MutableStateFlow<PrivateSpaceDetails?>(null)
             override suspend fun fetchProfile() = EverwaveProfile("u1", "Alex")
             override suspend fun updateDisplayName(displayName: String) = EverwaveProfile("u1", displayName)
             override suspend fun fetchCurrentSpace(): PrivateSpaceDetails? = spaceDeferred.await()

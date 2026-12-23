@@ -1859,6 +1859,14 @@ data class AppSettings(
     override val authUser: Int = 0,
     /** Discord shows what's playing (Settings → Discord). Off until the listener signs in to Discord there. */
     val discordPresence: Boolean = false,
+    /** Everwave Private Space online presence (enabled by default when signed into a space). */
+    val everwaveOnlinePresence: Boolean = true,
+    /** Everwave Private Space listening activity sharing (enabled by default when signed into a space). */
+    val everwaveListeningActivity: Boolean = true,
+    /** Background reliability onboarding state for Everwave Private Space. */
+    val everwaveBgSetupStatus: com.prism.music.data.everwave.BackgroundSetupStatus = com.prism.music.data.everwave.BackgroundSetupStatus.NOT_STARTED,
+    /** Lightweight non-identifying device/SDK key for background setup validity. */
+    val everwaveBgSetupDeviceKey: String = "",
     val accountName: String = "",
     val accountEmail: String = "",
     val accountAvatar: String = "",
@@ -2333,6 +2341,10 @@ class SettingsRepository(
         val dataSyncId = stringPreferencesKey("data_sync_id")
         val authUser = intPreferencesKey("auth_user")
         val discordPresence = booleanPreferencesKey("discord_presence")
+        val everwaveOnlinePresence = booleanPreferencesKey("everwave_online_presence")
+        val everwaveListeningActivity = booleanPreferencesKey("everwave_listening_activity")
+        val everwaveBgSetupStatus = stringPreferencesKey("everwave_bg_setup_status")
+        val everwaveBgSetupDeviceKey = stringPreferencesKey("everwave_bg_setup_device_key")
         val accountName = stringPreferencesKey("account_name")
         val accountEmail = stringPreferencesKey("account_email")
         val accountAvatar = stringPreferencesKey("account_avatar")
@@ -3101,6 +3113,10 @@ class SettingsRepository(
             dataSyncId = p[K.dataSyncId] ?: "",
             authUser = p[K.authUser] ?: 0,
             discordPresence = p[K.discordPresence] ?: d.discordPresence,
+            everwaveOnlinePresence = p[K.everwaveOnlinePresence] ?: d.everwaveOnlinePresence,
+            everwaveListeningActivity = p[K.everwaveListeningActivity] ?: d.everwaveListeningActivity,
+            everwaveBgSetupStatus = p.enum(K.everwaveBgSetupStatus, d.everwaveBgSetupStatus),
+            everwaveBgSetupDeviceKey = p[K.everwaveBgSetupDeviceKey] ?: d.everwaveBgSetupDeviceKey,
             accountName = p[K.accountName] ?: "",
             accountEmail = p[K.accountEmail] ?: "",
             accountAvatar = p[K.accountAvatar] ?: "",
@@ -3915,6 +3931,15 @@ class SettingsRepository(
 
     fun setVisitorData(v: String) = edit { it[K.visitorData] = v }
     fun setDiscordPresence(v: Boolean) = edit { it[K.discordPresence] = v }
+    fun setEverwaveOnlinePresence(v: Boolean) = edit { it[K.everwaveOnlinePresence] = v }
+    fun setEverwaveListeningActivity(v: Boolean) = edit { it[K.everwaveListeningActivity] = v }
+    fun setEverwaveBackgroundSetup(
+        status: com.prism.music.data.everwave.BackgroundSetupStatus,
+        deviceKey: String,
+    ) = edit {
+        it[K.everwaveBgSetupStatus] = status.name
+        it[K.everwaveBgSetupDeviceKey] = deviceKey
+    }
 
     fun logout() = edit {
         it.remove(K.cookie); it.remove(K.dataSyncId); it.remove(K.authUser)

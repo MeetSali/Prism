@@ -26,6 +26,7 @@ data class PrivateSpaceUiState(
     val generatedInvitation: CreatedInvitation? = null,
     val busy: Boolean = false,
     val loadingSpace: Boolean = false,
+    val backgroundSetupPromptPending: Boolean = false,
     val error: String? = null,
     val statusMessage: String? = null,
 )
@@ -173,6 +174,7 @@ class PrivateSpaceViewModel(
                     space = space,
                     activeInvitation = ActiveInvitationStatus(hasActive = false),
                     generatedInvitation = null,
+                    backgroundSetupPromptPending = space != null,
                     statusMessage = "Private Space created.",
                 )
             }
@@ -191,10 +193,15 @@ class PrivateSpaceViewModel(
                     space = space,
                     activeInvitation = ActiveInvitationStatus(hasActive = false),
                     generatedInvitation = null,
+                    backgroundSetupPromptPending = space != null,
                     statusMessage = "Joined Private Space.",
                 )
             }
         }
+    }
+
+    fun consumeBackgroundSetupPrompt() {
+        _ui.update { it.copy(backgroundSetupPromptPending = false) }
     }
 
     fun createInvitation(ttlMinutes: Int) {
