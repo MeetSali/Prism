@@ -458,6 +458,36 @@ fun LibraryScreen(bottomPadding: Dp) {
     val shownArtists = remember(sortedArtists, artistQuery, pinned) {
         pinnedFirst(if (artistQuery.isBlank()) sortedArtists else sortedArtists.filter { libraryMatches(artistQuery, it.title) })
     }
+    // Shared Playlists (Phase 2.3C.2): visible only when signed into Everwave with an active Private Space.
+    val everwaveAuth by c.everwaveAuth.authState.collectAsState()
+    val sharedPlaylists by c.sharedPlaylists.playlists.collectAsState()
+    val sharedTracks by c.sharedPlaylists.tracksByPlaylist.collectAsState()
+    val activeSpace by androidx.compose.runtime.produceState<com.prism.music.data.everwave.PrivateSpaceDetails?>(null, everwaveAuth) {
+        if (everwaveAuth is com.prism.music.data.everwave.EverwaveAuthState.SignedIn) {
+            val space = runCatching { c.privateSpace.fetchCurrentSpace() }.getOrNull()
+            value = space
+            if (space != null) {
+                c.sharedPlaylists.startRealtime(space.id)
+                runCatching { c.sharedPlaylists.fetchPlaylists(space.id) }
+            } else {
+                c.sharedPlaylists.clear()
+            }
+        } else if (everwaveAuth is com.prism.music.data.everwave.EverwaveAuthState.SignedOut ||
+            everwaveAuth is com.prism.music.data.everwave.EverwaveAuthState.AwaitingEmailConfirmation
+        ) {
+            c.sharedPlaylists.clear()
+            value = null
+        }
+    }
+    LaunchedEffect(activeSpace?.id, sharedPlaylists) {
+        if (activeSpace == null) return@LaunchedEffect
+        for (sp in sharedPlaylists) {
+            if (sp.importStatus == com.prism.music.data.everwave.SharedPlaylistImportStatus.READY && sharedTracks[sp.id] == null) {
+                runCatching { c.sharedPlaylists.fetchTracks(sp.id) }
+            }
+        }
+    }
+
     // Playlists: YouTube Music's order, by title, or the listener's own (arranged in Rearrange mode).
     val playlistOrder by c.library.playlistOrder.collectAsState()
     val playlistSortName by c.library.playlistSort.collectAsState()
@@ -837,6 +867,18 @@ fun LibraryScreen(bottomPadding: Dp) {
                                 LibraryTile.SAVED -> item(key = "tile-saved") { ShortcutTile(tr(R.string.saved_while_playing), tr(R.string.saved_while_playing_tile), PrismIcons.DownloadDone, asList) { nav.go(Routes.SAVED) } }
                             }
                         }
+                        activeSpace?.let { space ->
+                            item(key = "tile-shared-playlists") {
+                                Box(Modifier.testTag("tile-shared-playlists")) {
+                                    ShortcutTile(
+                                        tr(R.string.shared_playlists),
+                                        if (sharedPlaylists.isEmpty()) space.name else "${space.name} · ${sharedPlaylists.size}",
+                                        PrismIcons.Groups,
+                                        asList,
+                                    ) { nav.go(Routes.SHARED_PLAYLISTS) }
+                                }
+                            }
+                        }
                       }
                       val folderTile: @Composable (com.prism.music.data.PlaylistFolder) -> Unit = { f ->
                             val first = f.playlists.firstNotNullOfOrNull { id -> myPlaylists.firstOrNull { com.prism.music.data.PrismLibrary.samePlaylist(it.id, id) } }
@@ -847,9 +889,20 @@ fun LibraryScreen(bottomPadding: Dp) {
                                 ) { nav.go(Routes.folder(f.id)) }
                             }
                       }
+                      val foundSharedPlaylists =
+                            if (activeSpace == null || onlyHidden || onlyFolders || onlyDownloadedLists) emptyList()
+                            else {
+                                val distinct = sharedPlaylists.distinctBy { it.id }
+                                if (playlistQuery.isBlank()) distinct
+                                else distinct.filter { libraryMatches(playlistQuery, it.name, it.description) }
+                            }
                       val playlistRows: androidx.compose.foundation.lazy.grid.LazyGridScope.() -> Unit = {
                             // Folders first (1.7.6) or last (I168); pinned folders stay on top via topFolders.
                             if (!settings.library.foldersLast) items(foundFolders, key = { "f" + it.id }) { f -> folderTile(f) }
+                            items(foundSharedPlaylists, key = { "sp:" + it.id }) { sp ->
+                                val thumb = sharedPlaylistThumbnail(sharedTracks[sp.id])
+                                SharedPlaylistLibraryItem(sp, activeSpace!!.name, thumb, asList) { nav.go(Routes.sharedPlaylist(sp.id)) }
+                            }
                             items(foundPlaylists, key = { "p" + it.id }) { p ->
                                 LibraryItem(shown(p), asList, onLongClick = { menuFor = p }) { nav.open(p, onSong) }
                             }
@@ -1306,6 +1359,92 @@ private fun RearrangePlaylists(playlists: List<com.prism.music.data.model.Browse
 }
 
 /** An album, artist or playlist as a card (grid view) or a row (list view). */
+internal fun sharedPlaylistThumbnail(tracks: List<com.prism.music.data.everwave.SharedPlaylistTrack>?): String? =
+    tracks?.firstOrNull { !it.thumbnailUrl.isNullOrBlank() }?.thumbnailUrl
+
+@Composable
+internal fun SharedPlaylistLibraryItem(
+    playlist: com.prism.music.data.everwave.SharedPlaylist,
+    spaceName: String,
+    thumbnailUrl: String?,
+    asList: Boolean,
+    onClick: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val ui = com.prism.music.ui.theme.LocalUi.current
+    val subtitle = when (playlist.importStatus) {
+        com.prism.music.data.everwave.SharedPlaylistImportStatus.IMPORTING -> tr(R.string.shared_importing_tracks)
+        com.prism.music.data.everwave.SharedPlaylistImportStatus.FAILED -> tr(R.string.shared_import_incomplete)
+        com.prism.music.data.everwave.SharedPlaylistImportStatus.READY -> tr(R.string.shared_library_subtitle, spaceName)
+    }
+
+    @Composable
+    fun SharedCover(modifier: Modifier, shape: androidx.compose.ui.graphics.Shape, iconSize: Dp) {
+        if (thumbnailUrl != null) {
+            com.prism.music.ui.components.Artwork(thumbnailUrl, modifier, shape, size = 544)
+        } else {
+            Box(
+                modifier.clip(shape).background(scheme.surfaceVariant),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(PrismIcons.QueueMusic, null, Modifier.size(iconSize), tint = scheme.primary)
+            }
+        }
+    }
+
+    @Composable
+    fun TitleWithSyncIcon(style: androidx.compose.ui.text.TextStyle, fontWeight: androidx.compose.ui.text.font.FontWeight? = null) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text(
+                playlist.name,
+                style = style,
+                fontWeight = fontWeight,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            Icon(
+                PrismIcons.Refresh,
+                contentDescription = tr(R.string.shared_playlist),
+                modifier = Modifier.size(14.dp),
+                tint = scheme.primary,
+            )
+        }
+    }
+
+    if (asList) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = ui.gap(7.dp))
+                .testTag("libraryShared:${playlist.id}"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SharedCover(Modifier.size(56.dp), ui.smallArt, 26.dp)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                TitleWithSyncIcon(MaterialTheme.typography.bodyLarge, androidx.compose.ui.text.font.FontWeight.Medium)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            }
+        }
+        return
+    }
+    Column(
+        Modifier
+            .padding(4.dp)
+            .clip(ui.tile)
+            .clickable(onClick = onClick)
+            .padding(4.dp)
+            .testTag("libraryShared:${playlist.id}"),
+    ) {
+        SharedCover(Modifier.fillMaxWidth().aspectRatio(1f), ui.art, 56.dp)
+        Spacer(Modifier.height(8.dp))
+        TitleWithSyncIcon(MaterialTheme.typography.titleSmall)
+        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+    }
+}
+
 @Composable
 private fun LibraryItem(item: com.prism.music.data.model.BrowseItem, asList: Boolean, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     if (asList) ResultRow(item, onLongClick, onClick = onClick) else ItemCard(item, width = 400.dp, onLongClick = onLongClick, onClick = onClick)

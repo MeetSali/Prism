@@ -539,8 +539,9 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val route = backStack?.destination?.route
         // The artist picker right after the welcome screen is part of setting up too: no tab bar or rail over it (its
         // Done button sat under the tab bar on phones, which it measures itself against when it's opened from Settings).
-        val onboardingPicker = (route?.startsWith(Routes.PICK_ARTISTS) == true || route?.startsWith(Routes.ACCOUNT) == true) &&
-            backStack?.arguments?.getBoolean("onboarding") == true
+        val onboardingPicker = route == Routes.EVERWAVE_ONBOARDING ||
+            ((route?.startsWith(Routes.PICK_ARTISTS) == true || route?.startsWith(Routes.ACCOUNT) == true || route?.startsWith(Routes.PRIVATE_SPACE) == true) &&
+                backStack?.arguments?.getBoolean("onboarding") == true)
         val showChrome = route != Routes.LOGIN && route != Routes.LOGIN_ADD && route != Routes.DISCORD_LOGIN &&
             route != Routes.SPOTIFY_BEFORE && route != Routes.SPOTIFY_LOGIN && route != Routes.WELCOME && !onboardingPicker &&
             // 1.9.0: the swipe feed fills the screen (its cards play; the mini player would be the paused main one).
@@ -696,13 +697,27 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         predictivePopExitTransition = { slides.popExit ?: if (fadeMs == 0) ExitTransition.None else fadeOut(tween(fadeMs)) },
                     ) {
                         composable(Routes.WELCOME) {
+                            val nextOnboarding = {
+                                if (c.everwaveAuth.authState.value is com.prism.music.data.everwave.EverwaveAuthState.SignedIn) {
+                                    navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true")
+                                } else {
+                                    navController.navigate(Routes.EVERWAVE_ONBOARDING)
+                                }
+                            }
                             WelcomeScreen(
                                 onSignIn = { navController.navigate(Routes.LOGIN) },
-                                // A Prism Account (on this phone), then a few artists, so the mixes and Release Radar have
-                                // something to start from.
-                                onAccount = { navController.navigate(Routes.ACCOUNT + "?onboarding=true") },
-                                onSkip = { navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true") },
+                                onAccount = nextOnboarding,
+                                onSkip = nextOnboarding,
                             )
+                        }
+                        composable(Routes.EVERWAVE_ONBOARDING) {
+                            ScreenBackdrop(BackdropScreen.SETTINGS) {
+                                com.prism.music.ui.screens.everwave.EverwaveOnboardingScreen(
+                                    onCreateAccount = { navController.navigate(Routes.PRIVATE_SPACE + "?onboarding=true&mode=signup") },
+                                    onSignIn = { navController.navigate(Routes.PRIVATE_SPACE + "?onboarding=true&mode=signin") },
+                                    onSkip = { navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true") },
+                                )
+                            }
                         }
                         composable(
                             Routes.ACCOUNT + "?onboarding={onboarding}",
@@ -797,6 +812,41 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         composable(Routes.GUIDE) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.prism.music.ui.tour.GuideScreen(bottomPadding, onFirstSteps = { com.prism.music.ui.tour.FirstSteps.start(context) { com.prism.music.ui.tour.FirstSteps.quickPick?.let { c.player.cue(it) } } }) } }
                         composable(Routes.guideTopic("{topic}")) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.prism.music.ui.tour.GuideTopicScreen(bottomPadding, it.arguments?.getString("topic")) } }
                         composable(Routes.TOGETHER) { ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.TogetherScreen(bottomPadding) } }
+                        composable(Routes.SHARED_PLAYLISTS) {
+                            ScreenBackdrop(BackdropScreen.LIBRARY) {
+                                com.prism.music.ui.screens.everwave.SharedPlaylistsScreen(bottomPadding)
+                            }
+                        }
+                        composable(
+                            "shared_playlist/{id}",
+                            listOf(navArgument("id") { type = NavType.StringType }),
+                        ) {
+                            val playlistId = it.arguments?.getString("id")!!
+                            ScreenBackdrop(BackdropScreen.LIBRARY) {
+                                com.prism.music.ui.screens.everwave.SharedPlaylistDetailScreen(playlistId, bottomPadding)
+                            }
+                        }
+                        composable(
+                            Routes.PRIVATE_SPACE + "?onboarding={onboarding}&mode={mode}",
+                            listOf(
+                                navArgument("onboarding") { type = NavType.BoolType; defaultValue = false },
+                                navArgument("mode") { type = NavType.StringType; defaultValue = "signin" },
+                            ),
+                        ) {
+                            val onboarding = it.arguments?.getBoolean("onboarding") == true
+                            val createMode = it.arguments?.getString("mode") == "signup"
+                            ScreenBackdrop(BackdropScreen.SETTINGS) {
+                                com.prism.music.ui.screens.everwave.PrivateSpaceScreen(
+                                    bottomPadding = if (onboarding) 0.dp else bottomPadding,
+                                    showBack = true,
+                                    onboarding = onboarding,
+                                    initialCreateMode = createMode,
+                                    onContinueOnboarding = if (onboarding) {
+                                        { navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true") }
+                                    } else null,
+                                )
+                            }
+                        }
                         composable(Routes.PODCASTS) { ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.PodcastsScreen(bottomPadding) } }
                         composable(Routes.UPLOADS) { ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.UploadsScreen(bottomPadding) } }
                         composable(Routes.SAVED) { ScreenBackdrop(BackdropScreen.LIBRARY) { com.prism.music.ui.screens.SavedWhilePlayingScreen(bottomPadding) } }

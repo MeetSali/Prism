@@ -893,6 +893,13 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     var deleting by remember { mutableStateOf(false) }
     // Add songs to this owned playlist, from a search sheet (no leaving the page).
     var addSongsSheet by remember { mutableStateOf(false) }
+    var shareWithEverwaveSheet by remember { mutableStateOf(false) }
+    val everwaveAuth by c.everwaveAuth.authState.collectAsState()
+    val hasPrivateSpace by androidx.compose.runtime.produceState(false, everwaveAuth) {
+        value = if (everwaveAuth is com.prism.music.data.everwave.EverwaveAuthState.SignedIn) {
+            runCatching { c.privateSpace.fetchCurrentSpace() != null }.getOrDefault(false)
+        } else false
+    }
     // Duplicates found (1.8.3), shown in a sheet to take the extra copies out.
     var dupes by remember { mutableStateOf<List<com.prism.music.data.Duplicates.Group>?>(null) }
     var title by remember(page.id) { mutableStateOf(page.title) }
@@ -1291,6 +1298,9 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 } else if ((type == CollectionType.PLAYLIST && live.page.owned) || type == CollectionType.PRISM) add(SheetItem(PrismIcons.Edit, tr(R.string.edit_details)) { editing = true })
                 if (canRearrange) add(SheetItem(PrismIcons.SwapVertical, tr(R.string.rearrange_songs)) { startRearranging() })
                 if (type == CollectionType.PLAYLIST && live.page.owned || type == CollectionType.PRISM && smartRules == null) add(SheetItem(PrismIcons.PlaylistAdd, tr(R.string.add_songs)) { addSongsSheet = true })
+                if ((type == CollectionType.PLAYLIST || type == CollectionType.PRISM) && hasPrivateSpace) {
+                    add(SheetItem(PrismIcons.Groups, tr(R.string.share_with_everwave)) { shareWithEverwaveSheet = true })
+                }
                 // A sleep or kids' playlist: plays as usual, but doesn't shape recommendations.
                 if (type == CollectionType.PLAYLIST) {
                     val listId = page.playlistId ?: page.id.removePrefix("VL")
@@ -1331,6 +1341,19 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
         }
 
         if (addSongsSheet) AddSongsSheet(page.id, title) { addSongsSheet = false }
+        if (shareWithEverwaveSheet) {
+            val sharedVm: com.prism.music.ui.screens.everwave.SharedPlaylistsViewModel = androidx.lifecycle.viewmodel.compose.viewModel(
+                factory = com.prism.music.ui.screens.everwave.SharedPlaylistsViewModel.factory(c.everwaveAuth, c.privateSpace, c.sharedPlaylists),
+            )
+            com.prism.music.ui.screens.everwave.ShareWithEverwaveSheet(
+                sourceTitle = title,
+                sourceSongs = songs,
+                loadingMore = loadingMore,
+                vm = sharedVm,
+                onOpenSharedPlaylist = { sharedId -> nav.go(Routes.sharedPlaylist(sharedId)) },
+                onDismiss = { shareWithEverwaveSheet = false },
+            )
+        }
 
         dupes?.let { groups ->
             DuplicatesSheet(groups, youTube = type == CollectionType.PLAYLIST, onDismiss = { dupes = null }) { extras ->
@@ -1479,7 +1502,7 @@ private fun rememberTellApart(items: List<com.prism.music.data.model.BrowseItem>
 
 /** Play and Shuffle side by side, as wide pills. */
 @Composable
-private fun PlayShufflePills(enabled: Boolean, onPlay: () -> Unit, onShuffle: () -> Unit) {
+internal fun PlayShufflePills(enabled: Boolean, onPlay: () -> Unit, onShuffle: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Pill(PrismIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.weight(1f).testTag("collectionPlay"), onClick = onPlay)
         Pill(PrismIcons.Shuffle, tr(R.string.shuffle), primary = false, enabled = enabled, modifier = Modifier.weight(1f), onClick = onShuffle)

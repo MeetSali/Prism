@@ -57,6 +57,13 @@ object Routes {
     const val PICK_ARTISTS = "pick_artists"
     /** The Prism Account: make one (after the welcome screen, or from Settings) or change it. */
     const val ACCOUNT = "prism_account"
+    /** Optional Everwave account & Private Space (Phase 2.2E). */
+    const val PRIVATE_SPACE = "private_space"
+    /** First-launch Everwave introduction screen (Phase 2.2E). */
+    const val EVERWAVE_ONBOARDING = "everwave_onboarding"
+    /** Shared Playlists for the active Private Space (Phase 2.3C.2). */
+    const val SHARED_PLAYLISTS = "shared_playlists"
+    fun sharedPlaylist(id: String) = "shared_playlist/${Uri.encode(id)}"
     const val EXCLUSIONS = "exclusions"
     /** Bring your history (1.8.1): Spotify's data download, Google Takeout, Last.fm. */
     const val BRING_HISTORY = "bring_history"

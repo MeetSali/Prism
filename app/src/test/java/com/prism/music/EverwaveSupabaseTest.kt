@@ -3,6 +3,8 @@ package com.prism.music
 import androidx.test.core.app.ApplicationProvider
 import com.prism.music.data.everwave.EverwaveSupabase
 import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.realtime.realtime
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -40,7 +42,9 @@ class EverwaveSupabaseTest {
         val first = wrapper.client
         val second = wrapper.client
         assertSame(first, second)
-        // Verifies Auth plugin is installed on the SupabaseClient without performing network I/O.
+        // Verifies Auth, Postgrest, and Realtime plugins are installed on the SupabaseClient without performing network I/O.
         first.auth
+        first.postgrest
+        first.realtime
     }
 }

@@ -61,7 +61,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
 
     private val accounts = t(R.string.accounts)
     private val sharing = t(R.string.sharing_and_links)
-    private val prismAccount = t(R.string.prism_account)
+    private val everwaveAccount = t(R.string.everwave_private_space)
     private val youtubeMusic = t(R.string.youtube_music_2)
     private val history = t(R.string.cn_youtube_history)
     private val spotify = t(R.string.spotify)
@@ -264,8 +264,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertEquals(listOf(accounts, otherServices, sharing), headings())
         assertTrue(headings().none { it == me.title })
 
-        assertEquals(SettingsTags.ROW_LINK, type(prismAccount))
-        assertEquals(t(R.string.cn_not_set_up), value(prismAccount))
+        assertEquals(SettingsTags.ROW_LINK, type(everwaveAccount))
         assertEquals(SettingsTags.ROW_LINK, type(youtubeMusic))
         assertEquals(t(R.string.tv_not_signed_in), value(youtubeMusic))
         assertEquals(SettingsTags.ROW_LINK, type(history))
@@ -344,7 +343,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
     @Test fun theLinksLeadToTheirOwnScreens() {
         val source = File("src/main/java/com/prism/music/ui/screens/settings/AccountsSharingPage.kt").readText()
         assertTrue("if (on && !signedIn) nav.go(Routes.DISCORD_LOGIN) else c.settings.setDiscordPresence(on)" in source)
-        assertTrue("{ nav.go(Routes.ACCOUNT) }" in source)
+        assertTrue("nav.go(Routes.PRIVATE_SPACE)" in source)
         assertTrue("{ nav.go(if (s.isLoggedIn) Routes.LOGIN_ADD else Routes.LOGIN) }" in source)
         assertTrue("{ nav.go(Routes.BRING_HISTORY) }" in source)
         assertTrue("{ LinkHandling.openSettings(context) }" in source)
@@ -560,8 +559,8 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         val bring = t(R.string.imp_title)
         val titles = rows().mapNotNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
         assertEquals(titles.indexOf(history) + 1, titles.indexOf(bring))
-        // Prism Account, YouTube Music, sync 1b's playlists switch, YouTube history, then Bring your history.
-        assertEquals(titles.indexOf(prismAccount) + 4, titles.indexOf(bring))
+        // Everwave Account & Private Space, YouTube Music, sync 1b's playlists switch, YouTube history, then Bring your history.
+        assertEquals(titles.indexOf(everwaveAccount) + 4, titles.indexOf(bring))
         assertEquals(SettingsTags.ROW_LINK, type(bring))
         assertEquals(t(R.string.imp_row_detail), value(bring))
         val nc = navController!!

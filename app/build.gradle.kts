@@ -279,10 +279,12 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.11.0")
 
-    // Everwave Phase 2.2A: Supabase Auth + Ktor Android client (3.x stable).
+    // Everwave Phase 2.2A/2.2E/2.3C: Supabase Auth + Postgrest + Realtime + Ktor OkHttp client (WebSockets).
     implementation(platform("io.github.jan-tennert.supabase:bom:3.1.4"))
     implementation("io.github.jan-tennert.supabase:auth-kt")
-    implementation("io.ktor:ktor-client-android:3.1.3")
+    implementation("io.github.jan-tennert.supabase:postgrest-kt")
+    implementation("io.github.jan-tennert.supabase:realtime-kt")
+    implementation("io.ktor:ktor-client-okhttp:3.1.3")
 
     implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.26.5")
     // Runs yt-dlp's EJS solver (assets/ejs) on WebView's V8 to decipher signed-in stream URLs.

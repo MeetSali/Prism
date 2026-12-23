@@ -1031,6 +1031,9 @@
     <string name="abbie_gonzalez">Abbie Gonzalez</string>
     <string name="prism_is_free_software_under_the">Everwave is free software under the GNU General Public License, version 3 or later, derived from Prism by Yigder. You can use, study, share and change it; copies and changed versions have to stay under the same license, with their source.</string>
     <string name="derived_from_prism_notice" translatable="false">Derived from Prism by Yigder (github.com/Yigder/Prism) under GPL-3.0-or-later.</string>
+    <string name="everwave_private_space" translatable="false">Everwave Account &amp; Private Space</string>
+    <string name="everwave_private_space_info" translatable="false">Optional Everwave account for Private Spaces. Independent of YouTube Music and local playback.</string>
+    <string name="everwave_private_space_keywords" translatable="false">everwave account supabase private space invite join create</string>
     <string name="source_code">Source code</string>
     <string name="gnu_gpl_3_0">GNU GPL 3.0</string>
     <string name="prism_s_license">Everwave\'s license</string>
@@ -2961,7 +2964,7 @@
     <string name="shuffle">Shuffle</string>
     <string name="remove_from_library">Remove from library</string>
     <string name="play_as_a_dj_set">Play as a DJ set</string>
-    <string name="save_a_copy_as_a_prism">Save a copy as a Everwave playlist</string>
+    <string name="save_a_copy_as_a_prism">Save a copy as Everwave playlist</string>
     <string name="unpin_from_home">Unpin from Home</string>
     <string name="pin_to_home">Pin to Home</string>
     <string name="copy_link">Copy link</string>
@@ -6368,4 +6371,53 @@
     <string name="canvas_edge_cover_keywords">canvas edge to edge banner top loop cover reach screen edges</string>
     <string name="soul_over_ai" translatable="false">Soul Over AI</string>
     <string name="cc_by_4_0" translatable="false">CC BY 4.0</string>
+    <string name="shared_playlists" translatable="false">Shared Playlists</string>
+    <string name="shared_playlist" translatable="false">Shared playlist</string>
+    <string name="new_shared_playlist" translatable="false">New shared playlist</string>
+    <string name="shared_playlist_name_hint" translatable="false">Playlist name</string>
+    <string name="shared_playlist_desc_hint" translatable="false">Description (optional)</string>
+    <string name="shared_playlist_desc_label" translatable="false">Description</string>
+    <string name="shared_playlist_create" translatable="false">Create</string>
+    <string name="shared_playlist_rename_title" translatable="false">Rename playlist</string>
+    <string name="shared_playlist_delete_title" translatable="false">Delete shared playlist?</string>
+    <string name="shared_playlist_delete_body" translatable="false">\"%1$s\" will be permanently deleted for both members of your Private Space.</string>
+    <string name="shared_playlist_options" translatable="false">Playlist options</string>
+    <string name="shared_no_space_title" translatable="false">No Private Space yet</string>
+    <string name="shared_no_space_body" translatable="false">Create or join an Everwave Private Space to share playlists with a partner. Your standalone music player continues working without an account.</string>
+    <string name="shared_open_private_space" translatable="false">Open Private Space</string>
+    <string name="shared_empty_title" translatable="false">No shared playlists yet</string>
+    <string name="shared_empty_body" translatable="false">Create a shared playlist in %1$s to collaborate with your partner.</string>
+    <string name="shared_importing_tracks" translatable="false">Importing tracks…</string>
+    <string name="shared_import_incomplete" translatable="false">Import incomplete</string>
+    <string name="shared_keep_imported_tracks" translatable="false">Keep imported tracks</string>
+    <string name="shared_unavailable_title" translatable="false">Playlist unavailable</string>
+    <string name="shared_unavailable_body" translatable="false">This shared playlist could not be found in your current Private Space.</string>
+    <string name="shared_importing_banner" translatable="false">This playlist is currently importing. Editing will unlock once the import finishes.</string>
+    <string name="shared_failed_banner" translatable="false">This import did not finish. You can keep the tracks imported so far or delete the playlist.</string>
+    <string name="shared_add_track" translatable="false">Add track</string>
+    <string name="shared_reorder" translatable="false">Reorder</string>
+    <string name="shared_no_tracks_title" translatable="false">No tracks yet</string>
+    <string name="shared_no_tracks_ready" translatable="false">Add YouTube Music tracks to start building this shared playlist.</string>
+    <string name="shared_no_tracks_importing" translatable="false">No tracks are in this playlist yet.</string>
+    <string name="shared_remove_from_playlist" translatable="false">Remove from shared playlist</string>
+    <string name="shared_added_by" translatable="false">Added by %1$s</string>
+    <string name="shared_former_member" translatable="false">Former member</string>
+    <string name="shared_added_mark" translatable="false">Added</string>
+    <string name="shared_reorder_track_cd" translatable="false">Reorder %1$s</string>
+    <string name="shared_refresh" translatable="false">Refresh</string>
+    <string name="shared_retry" translatable="false">Retry</string>
+    <string name="share_with_everwave" translatable="false">Add as a shared playlist</string>
+    <string name="share_with_everwave_snapshot_info" translatable="false">Creates an independent copy in your Private Space (%1$s). Changes made here never modify the original playlist.</string>
+    <string name="share_with_everwave_counts" translatable="false">%1$d total · %2$d supported · %3$d unsupported</string>
+    <string name="share_with_everwave_cap_warning" translatable="false">Only the first 1,000 supported tracks will be imported.</string>
+    <string name="share_with_everwave_no_supported" translatable="false">No supported YouTube Music tracks were found in this playlist.</string>
+    <string name="share_with_everwave_importing_title" translatable="false">Importing %1$s</string>
+    <string name="share_with_everwave_progress_counts" translatable="false">%1$d / %2$d tracks</string>
+    <string name="share_with_everwave_skipped_info" translatable="false">%1$d unsupported or duplicate tracks skipped</string>
+    <string name="share_with_everwave_open_playlist" translatable="false">Open shared playlist</string>
+    <string name="share_with_everwave_loading_more" translatable="false">Loading remaining playlist tracks…</string>
+    <string name="shared_library_subtitle" translatable="false">Shared · %1$s</string>
+    <string name="everwave_diagnostics" translatable="false">Everwave Diagnostics</string>
+    <string name="copy_diagnostic_report" translatable="false">Copy diagnostic report</string>
+    <string name="diagnostic_report_copied" translatable="false">Diagnostic report copied</string>
 </resources>

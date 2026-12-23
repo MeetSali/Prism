@@ -1,0 +1,549 @@
+package com.prism.music.ui.screens.everwave
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Intent
+import android.widget.Toast
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.prism.music.data.everwave.EverwaveAuthState
+import com.prism.music.data.everwave.EverwaveErrors
+import com.prism.music.data.everwave.SpaceRole
+import com.prism.music.ui.LocalNavigator
+import com.prism.music.ui.Routes
+import com.prism.music.ui.components.PrismButton
+import com.prism.music.ui.components.PrismChip
+import com.prism.music.ui.components.PrismOutlinedButton
+import com.prism.music.ui.components.PrismTextButton
+import com.prism.music.ui.components.PrismTextField
+import com.prism.music.ui.screens.settings.SettingsPageScaffold
+import com.prism.music.ui.theme.LocalContainer
+
+@Composable
+fun PrivateSpaceScreen(
+    bottomPadding: Dp,
+    showBack: Boolean = true,
+    onboarding: Boolean = false,
+    initialCreateMode: Boolean = false,
+    onContinueOnboarding: (() -> Unit)? = null,
+) {
+    val c = LocalContainer.current
+    val vm: PrivateSpaceViewModel = viewModel(
+        factory = PrivateSpaceViewModel.factory(c.everwaveAuth, c.privateSpace),
+    )
+    PrivateSpaceContent(
+        vm = vm,
+        bottomPadding = bottomPadding,
+        showBack = showBack,
+        onboarding = onboarding,
+        initialCreateMode = initialCreateMode,
+        onContinueOnboarding = onContinueOnboarding,
+    )
+}
+
+@Composable
+internal fun PrivateSpaceContent(
+    vm: PrivateSpaceViewModel,
+    bottomPadding: Dp,
+    showBack: Boolean = true,
+    onboarding: Boolean = false,
+    initialCreateMode: Boolean = false,
+    onContinueOnboarding: (() -> Unit)? = null,
+) {
+    val state by vm.ui.collectAsState()
+    val context = LocalContext.current
+
+    var leaveDialogOpen by rememberSaveable { mutableStateOf(false) }
+
+    if (leaveDialogOpen) {
+        val isCreator = state.space?.isCreator == true
+        val hasPartner = (state.space?.members?.size ?: 0) > 1
+        AlertDialog(
+            onDismissRequest = { leaveDialogOpen = false },
+            title = { Text("Leave Private Space?") },
+            text = {
+                Text(
+                    when {
+                        isCreator && hasPartner ->
+                            "Leaving removes you from this Private Space. Your partner will automatically become the creator, and any active invitation will be revoked."
+                        !hasPartner ->
+                            "You are the only member. Leaving will delete this Private Space."
+                        else ->
+                            "Leaving removes you from this Private Space. You will need a new invitation to rejoin."
+                    },
+                )
+            },
+            confirmButton = {
+                PrismButton(
+                    onClick = {
+                        leaveDialogOpen = false
+                        vm.leaveSpace()
+                    },
+                    enabled = !state.busy,
+                ) { Text("Leave") }
+            },
+            dismissButton = {
+                PrismTextButton(onClick = { leaveDialogOpen = false }) { Text("Cancel") }
+            },
+        )
+    }
+
+    SettingsPageScaffold(
+        title = "Everwave Account & Space",
+        bottomPadding = bottomPadding,
+        showBack = showBack,
+    ) {
+        if (state.error != null) {
+            item("error") {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    Text(
+                        state.error.orEmpty(),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+        if (state.statusMessage != null) {
+            item("status") {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    Text(
+                        state.statusMessage.orEmpty(),
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+
+        when (val auth = state.authState) {
+            is EverwaveAuthState.Loading -> {
+                item("loading") {
+                    Row(
+                        Modifier.fillMaxWidth().padding(24.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                        Spacer(Modifier.width(12.dp))
+                        Text("Checking Everwave session…", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+
+            is EverwaveAuthState.SignedOut,
+            is EverwaveAuthState.AwaitingEmailConfirmation,
+            -> {
+                group("Everwave account") {
+                    AuthCard(
+                        awaitingEmail = (auth as? EverwaveAuthState.AwaitingEmailConfirmation)?.email,
+                        initialCreateMode = initialCreateMode,
+                        busy = state.busy,
+                        onSignIn = vm::signIn,
+                        onSignUp = vm::signUp,
+                        onSkipOnboarding = if (onboarding) onContinueOnboarding else null,
+                    )
+                }
+            }
+
+            is EverwaveAuthState.SignedIn -> {
+                group("Everwave account") {
+                    Column(Modifier.fillMaxWidth().padding(16.dp).testTag("everwave:account"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            auth.email ?: "Signed in",
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        Text(
+                            "Independent of YouTube Music. Your local music and playback work with or without an Everwave account.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        ProfileEditor(
+                            currentName = state.profile?.displayName.orEmpty(),
+                            busy = state.busy,
+                            onSave = vm::updateDisplayName,
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PrismOutlinedButton(onClick = vm::refreshSignedInData, enabled = !state.busy) {
+                                Text("Refresh")
+                            }
+                            PrismTextButton(onClick = vm::signOut, enabled = !state.busy) {
+                                Text("Sign out")
+                            }
+                        }
+                        if (onboarding && onContinueOnboarding != null) {
+                            PrismButton(
+                                onClick = onContinueOnboarding,
+                                enabled = !state.busy,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text("Continue")
+                            }
+                        }
+                    }
+                }
+
+                if (state.loadingSpace) {
+                    item("loading_space") {
+                        Row(
+                            Modifier.fillMaxWidth().padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                            Spacer(Modifier.width(12.dp))
+                            Text("Loading Private Space…", style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                } else {
+                    val space = state.space
+                    if (space == null) {
+                        group("Create or join a Private Space") {
+                            NoSpaceCard(
+                                busy = state.busy,
+                                onCreate = vm::createSpace,
+                                onJoin = vm::redeemInvitation,
+                            )
+                        }
+                    } else {
+                        group("Private Space") {
+                            Column(Modifier.fillMaxWidth().padding(16.dp).testTag("everwave:space"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text(space.name, style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    "Your role: ${if (space.isCreator) "Creator" else "Member"} · ${space.members.size}/2 members",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                space.members.forEach { member ->
+                                    val you = if (member.isCurrentUser) " (You)" else ""
+                                    val roleLabel = if (member.role == SpaceRole.CREATOR) "Creator" else "Member"
+                                    Text(
+                                        "• ${member.displayName}$you — $roleLabel",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                                if (!onboarding) {
+                                    val nav = LocalNavigator.current
+                                    PrismButton(
+                                        onClick = { nav.go(Routes.SHARED_PLAYLISTS) },
+                                        enabled = !state.busy,
+                                    ) {
+                                        Text("Shared Playlists")
+                                    }
+                                }
+                                PrismOutlinedButton(
+                                    onClick = { leaveDialogOpen = true },
+                                    enabled = !state.busy,
+                                ) {
+                                    Text("Leave Private Space")
+                                }
+                            }
+                        }
+
+                        if (space.isCreator) {
+                            group("Invitations") {
+                                CreatorInvitationCard(
+                                    memberCount = space.members.size,
+                                    active = state.activeInvitation,
+                                    generated = state.generatedInvitation,
+                                    busy = state.busy,
+                                    onCreate = vm::createInvitation,
+                                    onRevoke = vm::revokeInvitation,
+                                    onCopyToken = { token ->
+                                        val cleanToken = token.trim()
+                                        val clipboard = context.getSystemService(ClipboardManager::class.java)
+                                        clipboard?.setPrimaryClip(ClipData.newPlainText("Invitation code", cleanToken))
+                                        Toast.makeText(context, "Invitation code copied", Toast.LENGTH_SHORT).show()
+                                    },
+                                    onShareToken = { token ->
+                                        val send = Intent(Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(
+                                                Intent.EXTRA_TEXT,
+                                                "Join my Everwave Private Space with this single-use token:\n${token.trim()}",
+                                            )
+                                        }
+                                        context.startActivity(Intent.createChooser(send, "Share Private Space invitation"))
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AuthCard(
+    awaitingEmail: String?,
+    initialCreateMode: Boolean,
+    busy: Boolean,
+    onSignIn: (String, String) -> Unit,
+    onSignUp: (String, String, String) -> Unit,
+    onSkipOnboarding: (() -> Unit)? = null,
+) {
+    var createMode by rememberSaveable(initialCreateMode) { mutableStateOf(initialCreateMode) }
+    var email by rememberSaveable { mutableStateOf(awaitingEmail.orEmpty()) }
+    var password by rememberSaveable { mutableStateOf("") }
+    var displayName by rememberSaveable { mutableStateOf("") }
+
+    Column(Modifier.fillMaxWidth().padding(16.dp).testTag("everwave:auth"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            if (createMode) "Create an Everwave Account" else "Sign in to Everwave",
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Text(
+            "Optional. Needed only for Private Spaces; YouTube Music sign-in and local playback remain independent.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (awaitingEmail != null) {
+            Text(
+                "A confirmation email was sent to $awaitingEmail. Confirm it, then sign in below.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        PrismTextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text("Email") },
+            singleLine = true,
+            enabled = !busy,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        PrismTextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text("Password") },
+            singleLine = true,
+            enabled = !busy,
+            visualTransformation = PasswordVisualTransformation(),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        if (createMode) {
+            PrismTextField(
+                value = displayName,
+                onValueChange = { if (it.length <= EverwaveErrors.MAX_DISPLAY_NAME) displayName = it },
+                label = { Text("Display name (optional, max ${EverwaveErrors.MAX_DISPLAY_NAME})") },
+                singleLine = true,
+                enabled = !busy,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PrismButton(
+                onClick = { if (createMode) onSignUp(email, password, displayName) else onSignIn(email, password) },
+                enabled = !busy,
+            ) {
+                Text(if (createMode) "Create account" else "Sign in")
+            }
+            PrismTextButton(
+                onClick = { createMode = !createMode },
+                enabled = !busy,
+            ) {
+                Text(if (createMode) "Already have an account?" else "Create account")
+            }
+        }
+        if (onSkipOnboarding != null) {
+            PrismTextButton(
+                onClick = onSkipOnboarding,
+                enabled = !busy,
+            ) {
+                Text("Skip for now")
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProfileEditor(
+    currentName: String,
+    busy: Boolean,
+    onSave: (String) -> Unit,
+) {
+    var draft by remember(currentName) { mutableStateOf(currentName) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        PrismTextField(
+            value = draft,
+            onValueChange = { if (it.length <= EverwaveErrors.MAX_DISPLAY_NAME) draft = it },
+            label = { Text("Display name (max ${EverwaveErrors.MAX_DISPLAY_NAME} chars)") },
+            singleLine = true,
+            enabled = !busy,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        PrismOutlinedButton(
+            onClick = { onSave(draft) },
+            enabled = !busy && draft.trim().isNotEmpty() && draft.trim() != currentName,
+        ) {
+            Text("Save display name")
+        }
+    }
+}
+
+@Composable
+private fun NoSpaceCard(
+    busy: Boolean,
+    onCreate: (String) -> Unit,
+    onJoin: (String) -> Unit,
+) {
+    var spaceName by rememberSaveable { mutableStateOf("") }
+    var inviteToken by rememberSaveable { mutableStateOf("") }
+
+    Column(Modifier.fillMaxWidth().padding(16.dp).testTag("everwave:no_space"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            "You do not belong to a Private Space yet. Create one for two members, or join with an invitation token.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        PrismTextField(
+            value = spaceName,
+            onValueChange = { if (it.length <= EverwaveErrors.MAX_SPACE_NAME) spaceName = it },
+            label = { Text("Space name (optional)") },
+            singleLine = true,
+            enabled = !busy,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        PrismButton(
+            onClick = { onCreate(spaceName) },
+            enabled = !busy,
+        ) {
+            Text("Create Private Space")
+        }
+        Spacer(Modifier.height(4.dp))
+        PrismTextField(
+            value = inviteToken,
+            onValueChange = { inviteToken = it },
+            label = { Text("Invitation token") },
+            singleLine = true,
+            enabled = !busy,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        PrismOutlinedButton(
+            onClick = { onJoin(inviteToken) },
+            enabled = !busy && inviteToken.isNotBlank(),
+        ) {
+            Text("Join Private Space")
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CreatorInvitationCard(
+    memberCount: Int,
+    active: com.prism.music.data.everwave.ActiveInvitationStatus,
+    generated: com.prism.music.data.everwave.CreatedInvitation?,
+    busy: Boolean,
+    onCreate: (Int) -> Unit,
+    onRevoke: () -> Unit,
+    onCopyToken: (String) -> Unit,
+    onShareToken: (String) -> Unit,
+) {
+    var ttl by rememberSaveable { mutableIntStateOf(15) }
+    val ttlOptions = listOf(5, 15, 30, 60)
+
+    Column(Modifier.fillMaxWidth().padding(16.dp).testTag("everwave:invitations"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (memberCount >= 2) {
+            Text(
+                "This Private Space is full (2/2 members). No new invitations can be created.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            return@Column
+        }
+
+        Text("Invitation expiry", style = MaterialTheme.typography.labelLarge)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ttlOptions.forEach { mins ->
+                PrismChip(
+                    selected = ttl == mins,
+                    onClick = { ttl = mins },
+                    label = "$mins min",
+                )
+            }
+        }
+
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PrismButton(
+                onClick = { onCreate(ttl) },
+                enabled = !busy,
+            ) {
+                Text(if (active.hasActive) "Replace invitation" else "Generate invitation")
+            }
+            if (active.hasActive) {
+                PrismOutlinedButton(
+                    onClick = onRevoke,
+                    enabled = !busy,
+                ) {
+                    Text("Revoke")
+                }
+            }
+        }
+
+        if (active.hasActive && active.expiresAt != null) {
+            Text(
+                "Active invitation expires at: ${active.expiresAt}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        if (generated != null) {
+            Text(
+                "Token (shown once — copy or share now):",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                generated.token,
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                PrismButton(
+                    onClick = { onCopyToken(generated.token) },
+                    enabled = !busy,
+                ) {
+                    Text("Copy invitation code")
+                }
+                PrismOutlinedButton(
+                    onClick = { onShareToken(generated.token) },
+                    enabled = !busy,
+                ) {
+                    Text("Share invitation token")
+                }
+            }
+        }
+    }
+}

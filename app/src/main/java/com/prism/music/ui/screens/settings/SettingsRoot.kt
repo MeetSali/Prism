@@ -73,7 +73,7 @@ import kotlinx.coroutines.withContext
 val rootIndex: List<SettingEntry> by lazy {
     listOf(
         SettingEntry(null, tr(R.string.account), tr(R.string.account), tr(R.string.google_youtube_sign_in_sign_out)),
-        SettingEntry(null, tr(R.string.account), tr(R.string.prism_account), tr(R.string.profile_name_picture_photo_local_on)),
+        SettingEntry(null, tr(R.string.account), tr(R.string.everwave_private_space), tr(R.string.everwave_private_space_keywords)),
         SettingEntry(null, tr(R.string.performance), tr(R.string.performance_mode), tr(R.string.slow_lag_laggy_stutter_battery_old)),
         SettingEntry(null, tr(R.string.performance), tr(R.string.performance_mode_is_on), tr(R.string.paused_effects_turn_off)),
         SettingEntry(null, tr(R.string.performance), tr(R.string.performance_mode_pauses), tr(R.string.performance_mode_pauses_keywords)),

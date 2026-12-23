@@ -650,6 +650,21 @@ class AppContainer(val app: Application) {
     /** Dedicated Supabase client for Everwave's own optional backend (Phase 2.2A; independent of YouTube auth). */
     val supabase by lazy { com.prism.music.data.everwave.EverwaveSupabase(app) }
 
+    /** Optional Everwave account authentication (Phase 2.2E; independent of YouTube auth & PrismAccount). */
+    val everwaveAuth: com.prism.music.data.everwave.EverwaveAuthRepository by lazy {
+        com.prism.music.data.everwave.SupabaseEverwaveAuthRepository(supabase.client, scope)
+    }
+
+    /** Everwave Private Space & profile repository (Phase 2.2E). */
+    val privateSpace: com.prism.music.data.everwave.PrivateSpaceRepository by lazy {
+        com.prism.music.data.everwave.SupabasePrivateSpaceRepository(supabase.client)
+    }
+
+    /** Everwave Shared Playlists repository & Realtime sync (Phase 2.3C.1). */
+    val sharedPlaylists: com.prism.music.data.everwave.SharedPlaylistRepository by lazy {
+        com.prism.music.data.everwave.SupabaseSharedPlaylistRepository(supabase.client, scope)
+    }
+
     /**
      * What Prism calls the listener: their Prism Account's name, else their YouTube Music account's, else "".
      * [first]: just the first name ("Sam's Phone").
