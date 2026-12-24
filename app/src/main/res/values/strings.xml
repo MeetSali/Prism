@@ -6448,4 +6448,7 @@
     <string name="everwave_bg_skip" translatable="false">Skip for now</string>
     <string name="everwave_bg_mark_complete" translatable="false">Mark setup complete</string>
     <string name="everwave_bg_intent_unavailable" translatable="false">Could not open that settings screen automatically. Please open your device Settings manually.</string>
+    <string name="everwave_app_version" translatable="false">App version</string>
+    <string name="check_for_updates_subtitle" translatable="false">Check whether a newer version is available</string>
+    <string name="you_re_using_the_latest_version" translatable="false">You\'re using the latest version</string>
 </resources>

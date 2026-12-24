@@ -95,8 +95,13 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     /** Before the container is made (it reads the update it knows of once): GitHub was asked just now, no crash is kept. */
     @get:Rule val offline = object : TestWatcher() {
         override fun starting(description: Description) {
-            val prefs = app.getSharedPreferences("updates", 0).edit().clear().putLong("checked_at", System.currentTimeMillis())
-            if (description.methodName in withUpdate) prefs.putString("latest_version", newer).putString("latest_url", "https://example.invalid/Prism.apk")
+            val prefs = app.getSharedPreferences("updates", 0).edit().clear()
+                .putString("repo", com.prism.music.data.UpdateChecker.REPO)
+                .putLong("checked_at", System.currentTimeMillis())
+            if (description.methodName in withUpdate) {
+                prefs.putString("latest_version", newer)
+                    .putString("latest_url", "https://github.com/MeetSali/Prism/releases/download/v$newer/Everwave.apk")
+            }
             prefs.commit()
             crashes.deleteRecursively()
         }
@@ -118,6 +123,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
 
     private val backUp = t(R.string.back_up)
     private val restore = t(R.string.restore_from_a_backup)
+    private val appVersion = t(R.string.everwave_app_version)
     private val check = t(R.string.check_for_updates)
     private val source = t(R.string.source_code)
     // 1.8.8 (plan-tour.md D6): "Take the tour" is the Guide.
@@ -137,8 +143,8 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     private val supported = t(R.string.i_ve_supported_prism)
     private val supporters = t(R.string.supporters)
 
-    /** Debug builds (as the tests are) also have the design gallery's row; Everwave keeps Open-source licenses in About. */
-    private val aboutRows = if (BuildConfig.DEBUG) 2 else 1
+    /** Debug builds (as the tests are) also have the design gallery's row; Everwave keeps App version, Check for updates, and Open-source licenses in About. */
+    private val aboutRows = if (BuildConfig.DEBUG) 4 else 3
 
     private fun groupTitles() = compose.onAllNodes(hasTestTag(SettingsTags.GROUP)).fetchSemanticsNodes()
         .map { g -> g.children.first().config[SemanticsProperties.Text].first().text }
@@ -185,11 +191,13 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue(groupTitles().none { it == SettingsPageId.BACKUP_ABOUT.title })
         for (g in groupTitles()) assertFalse("a group and a row are both \"$g\"", hasRow(g))
         // Actions and other screens are Link rows; the one setting is a Switch.
-        for (title in listOf(backUp, restore, licenses)) assertEquals(title, SettingsTags.ROW_LINK, typeOf(title))
+        for (title in listOf(backUp, restore, appVersion, check, licenses)) assertEquals(title, SettingsTags.ROW_LINK, typeOf(title))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(diagnostics))
         // What each says of itself.
         assertFalse(hasRow(t(R.string.app_name)))
         assertFalse(hasRow(source))
+        assertEquals(BuildConfig.VERSION_NAME, valueOf(appVersion))
+        assertEquals(t(R.string.check_for_updates_subtitle), valueOf(check))
         assertEquals(t(R.string.gpl_3_0_or_later), valueOf(licenses))
         // No update is known of: nothing is drawn for one.
         assertEquals(0, compose.onAllNodes(hasTestTag(BACKUP_ABOUT_UPDATE)).fetchSemanticsNodes().size)
@@ -395,21 +403,61 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertEquals(t(R.string.couldn_t_reach_github_try_again), updateCheckValue(UpdateCheck.Unreachable, null))
     }
 
-    /** With upstream updates disabled in Everwave, the Check for updates row is hidden and nothing is asked. */
+    /** Check for updates prevents concurrent checks, shows loading, up-to-date, error/retry, and update-available states. */
     @Test fun checkForUpdatesSaysWhatItFound() {
         var asked = 0
-        showContent(check = { asked++; null })
+        var pending: CompletableDeferred<String?>? = null
+        var nextError: Throwable? = null
+        showContent(check = {
+            asked++
+            nextError?.let { throw it }
+            pending?.await()
+        })
         assertEquals("drawing the page asks nothing", 0, asked)
-        assertFalse(hasRow(check))
+        assertTrue(hasRow(check))
+        assertEquals(t(R.string.check_for_updates_subtitle), valueOf(check))
+
+        // Loading state + repeated tap prevention
+        val gate = CompletableDeferred<String?>()
+        pending = gate
+        tap(check)
+        compose.waitForIdle()
+        assertEquals(1, asked)
+        assertEquals(t(R.string.asking_github), valueOf(check))
+        tap(check)
+        compose.waitForIdle()
+        assertEquals("repeated tap while loading does not start another check", 1, asked)
+
+        // Up to date
+        gate.complete(null)
+        compose.waitForIdle()
+        assertEquals(t(R.string.you_re_using_the_latest_version), valueOf(check))
+
+        // Failure state + retry
+        pending = null
+        nextError = IllegalStateException("Network error")
+        tap(check)
+        compose.waitForIdle()
+        assertEquals(2, asked)
+        assertEquals("Network error", valueOf(check))
+
+        // Retry succeeds with newer version
+        nextError = null
+        pending = CompletableDeferred("2.0.0")
+        tap(check)
+        compose.waitForIdle()
+        assertEquals(3, asked)
+        assertEquals(tr(R.string.prism_is_available, "2.0.0"), valueOf(check))
     }
 
-    /** With Everwave updates enabled, the updater is active and no banner is shown when no update is available. */
+    /** With Everwave updates enabled and an update cached, the banner is offered under About. */
     @Test fun anUpdateIsOfferedUnderItsRow() {
         show()
         assertTrue(com.prism.music.data.UpdateChecker.ENABLED)
-        assertNull(container.updates.available.value)
-        assertFalse(hasRow(check))
-        assertEquals(0, compose.onAllNodes(hasTestTag(BACKUP_ABOUT_UPDATE)).fetchSemanticsNodes().size)
+        assertEquals(newer, container.updates.available.value?.version)
+        assertTrue(hasRow(check))
+        assertEquals(tr(R.string.prism_is_available, newer), valueOf(check))
+        assertEquals(1, compose.onAllNodes(hasTestTag(BACKUP_ABOUT_UPDATE)).fetchSemanticsNodes().size)
         assertEquals(listOf(2, aboutRows, 2), groupSizes())
     }
 
@@ -479,7 +527,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue("search lines in groups the page doesn't have: ${lost.map { it.group + " › " + it.title }}", lost.isEmpty())
         fun line(title: String) = lines.single { it.title == title }
         // Every row of the page with default settings has its line, in the group it is drawn in.
-        for ((group, titles) in listOf(backupGroup to listOf(backUp, restore), aboutGroup to listOf(licenses), diagnosticsGroup to listOf(diagnostics, selfTest))) {
+        for ((group, titles) in listOf(backupGroup to listOf(backUp, restore), aboutGroup to listOf(tr(R.string.everwave_app_version), check, licenses), diagnosticsGroup to listOf(diagnostics, selfTest))) {
             for (title in titles) assertEquals(title, group, line(title).group)
         }
         // The rows that follow the log say what to turn on, and stop saying it once that's on.
@@ -493,7 +541,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue(SettingsIndex.search("privacy").any { it.page == SettingsPageId.BACKUP_ABOUT && it.title == licenses })
         assertTrue(SettingsIndex.search("version").any { it.page == SettingsPageId.BACKUP_ABOUT })
         assertTrue(SettingsIndex.search("stutter").any { it.page == SettingsPageId.BACKUP_ABOUT && it.title == diagnostics })
-        assertTrue(lines.none { it.title in listOf(support, supported, supporters, check, source, t(R.string.app_name)) })
+        assertTrue(lines.none { it.title in listOf(support, supported, supporters, source, t(R.string.app_name)) })
         // Links written before the rework still land: the old page's key, and its groups by their names.
         assertTrue(SettingsPageId.BACKUP_ABOUT.oldGroups.values.all { it in drawn })
         assertEquals(SettingsTarget(SettingsPageId.BACKUP_ABOUT), SettingsMap.resolve("about"))

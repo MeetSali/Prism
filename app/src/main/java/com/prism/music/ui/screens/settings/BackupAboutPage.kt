@@ -51,6 +51,7 @@ import com.prism.music.ui.support.SupportAsks
 import com.prism.music.ui.support.Supporters
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
+import com.prism.music.ui.theme.PrismIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -168,6 +169,7 @@ internal fun BackupAboutContent(
     val offered by c.updates.available.collectAsState()
     LaunchedEffect(Unit) { if (com.prism.music.data.UpdateChecker.ENABLED) c.updates.check() }
     var check by remember { mutableStateOf<UpdateCheck?>(null) }
+    var checkError by remember { mutableStateOf<String?>(null) }
     // A crash kept on the phone (CrashLog): there to share whether or not diagnostics are on.
     var crashAt by remember { mutableStateOf(CrashLog.lastAt(context)) }
     // "Is playback working?": its sheet lives here, not in its row, as the backup's dialogs do.
@@ -190,10 +192,55 @@ internal fun BackupAboutContent(
         }
         // "Your data stays here" was a row that did nothing: its words are the group's ⓘ (§2.7).
         group(tr(R.string.about_3), info = tr(R.string.about_data_info)) {
+            LinkRow(
+                title = tr(R.string.everwave_app_version),
+                value = BuildConfig.VERSION_NAME,
+                icon = PrismIcons.Info,
+                action = true,
+            ) {}
+            if (com.prism.music.data.UpdateChecker.ENABLED) {
+                val checkValue = when (val cState = check) {
+                    UpdateCheck.Asking -> tr(R.string.asking_github)
+                    UpdateCheck.Current -> tr(R.string.you_re_using_the_latest_version)
+                    is UpdateCheck.Newer -> tr(R.string.prism_is_available, cState.version)
+                    UpdateCheck.Unreachable -> checkError ?: tr(R.string.couldn_t_reach_github_try_again)
+                    null -> offered?.let { tr(R.string.prism_is_available, it.version) }
+                        ?: tr(R.string.check_for_updates_subtitle)
+                }
+                LinkRow(
+                    title = tr(R.string.check_for_updates),
+                    value = checkValue,
+                    icon = PrismIcons.Update,
+                    action = true,
+                    enabled = check != UpdateCheck.Asking,
+                ) {
+                    if (check == UpdateCheck.Asking) return@LinkRow
+                    check = UpdateCheck.Asking
+                    checkError = null
+                    scope.launch {
+                        val res = runCatching { checkNow() }
+                        check = res.fold(
+                            onSuccess = { v -> if (v == null) UpdateCheck.Current else UpdateCheck.Newer(v) },
+                            onFailure = { err ->
+                                checkError = err.message?.takeIf { it.isNotBlank() }
+                                    ?: tr(R.string.couldn_t_reach_github_try_again)
+                                UpdateCheck.Unreachable
+                            },
+                        )
+                    }
+                }
+            }
             // 1.8.9.6 (S6): the Guide moved to the Settings root (App group), where people looking for help look first.
             LinkRow(tr(R.string.open_source_licenses), value = tr(R.string.gpl_3_0_or_later)) { nav.go(Routes.settings(SettingsSection.LICENSES.key)) }
             // Debug builds only, so it's left out of Settings search (named title: SettingsIndexTest skips it).
             if (BuildConfig.DEBUG) LinkRow(title = tr(R.string.design_gallery), info = tr(R.string.every_component_of_the_redesign_in)) { nav.go(Routes.DESIGN_GALLERY) }
+        }
+        if (com.prism.music.data.UpdateChecker.ENABLED && offered != null) {
+            item(BACKUP_ABOUT_UPDATE) {
+                Box(Modifier.testTag(BACKUP_ABOUT_UPDATE)) {
+                    UpdateBanner(inSettings = true)
+                }
+            }
         }
         // Playback diagnostics: a log of what the audio did, kept on the phone, for chasing stutters. A group of its
         // own since 1.8.4 (the "More options" fold is gone); Share and Clear only show while the log is kept.
@@ -317,6 +364,8 @@ val backupAboutIndex: List<SettingEntry> by lazy {
         SettingEntry(page, backup, tr(R.string.back_up), tr(R.string.backup_export_save_move_new_phone)),
         SettingEntry(page, backup, tr(R.string.restore_from_a_backup), tr(R.string.import_move_new_phone)),
         // "Your data stays here" is the group's ⓘ now: its words still find About.
+        SettingEntry(page, about, tr(R.string.everwave_app_version), "version ${com.prism.music.BuildConfig.VERSION_NAME}"),
+        SettingEntry(page, about, tr(R.string.check_for_updates), "update release github version"),
         SettingEntry(page, about, tr(R.string.open_source_licenses), tr(R.string.license_gpl) + " " + tr(R.string.app_name) + " version privacy " + tr(R.string.your_data_stays_here)),
         SettingEntry(page, diagnostics, tr(R.string.selftest_title), tr(R.string.selftest_keywords)),
         SettingEntry(page, diagnostics, tr(R.string.playback_diagnostics), tr(R.string.stutter_judder_skip_glitch_lag_bluetooth) + " " + tr(R.string.a_log_for_tracking_down_stutters)),
