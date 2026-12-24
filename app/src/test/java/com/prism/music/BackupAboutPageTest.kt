@@ -403,10 +403,10 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertFalse(hasRow(check))
     }
 
-    /** With upstream updates disabled in Everwave, no update banner or check row is shown in Backup & about. */
+    /** With Everwave updates enabled, the updater is active and no banner is shown when no update is available. */
     @Test fun anUpdateIsOfferedUnderItsRow() {
         show()
-        assertFalse(com.prism.music.data.UpdateChecker.ENABLED)
+        assertTrue(com.prism.music.data.UpdateChecker.ENABLED)
         assertNull(container.updates.available.value)
         assertFalse(hasRow(check))
         assertEquals(0, compose.onAllNodes(hasTestTag(BACKUP_ABOUT_UPDATE)).fetchSemanticsNodes().size)

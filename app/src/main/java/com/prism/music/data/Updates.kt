@@ -25,6 +25,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
@@ -66,24 +69,42 @@ private class SignatureChanged : Exception()
  */
 class UpdateChecker(private val context: Context, private val http: OkHttpClient, private val scope: CoroutineScope) {
     private val prefs = context.getSharedPreferences("updates", Context.MODE_PRIVATE)
+    private val dir get() = File(context.cacheDir, "updates")
+
+    init {
+        migrateRepoCacheIfNeeded()
+        // A finished update leaves its APK behind; it's no use once that version is running.
+        if (saved() == null) scope.launch(Dispatchers.IO) { dir.deleteRecursively() }
+    }
+
     private val _available = MutableStateFlow(saved())
-    /** The update to offer, or null when Prism is current (or this version was dismissed). */
+    /** The update to offer, or null when Everwave is current (or this version was dismissed). */
     val available: StateFlow<AppUpdate?> = _available
     private val _progress = MutableStateFlow<UpdateProgress>(UpdateProgress.Idle)
     val progress: StateFlow<UpdateProgress> = _progress
     @Volatile private var checking = false
     private var job: Job? = null
-    private val dir get() = File(context.cacheDir, "updates")
 
-    init {
-        // A finished update leaves its APK behind; it's no use once that version is running.
-        if (_available.value == null) scope.launch(Dispatchers.IO) { dir.deleteRecursively() }
+    private fun migrateRepoCacheIfNeeded() {
+        val storedRepo = prefs.getString("repo", null)
+        if (storedRepo != REPO) {
+            prefs.edit()
+                .remove("latest_version")
+                .remove("latest_url")
+                .remove("etag")
+                .remove("dismissed")
+                .remove("checked_at")
+                .putString("repo", REPO)
+                .apply()
+            runCatching { dir.deleteRecursively() }
+        }
     }
 
     private fun saved(): AppUpdate? {
         if (!ENABLED) return null
         val v = prefs.getString("latest_version", null) ?: return null
         val url = prefs.getString("latest_url", null) ?: return null
+        if (!isTrustedDownloadUrl(url, REPO)) return null
         return AppUpdate(v, url).takeIf { isNewer(v, BuildConfig.VERSION_NAME) && v != prefs.getString("dismissed", null) }
     }
 
@@ -113,45 +134,33 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
     }
 
     private fun fetch() {
-        val req = Request.Builder().url("https://api.github.com/repos/$REPO/releases/latest")
-            .header("Accept", "application/vnd.github+json").header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}")
+        val req = Request.Builder().url(latestReleaseApiUrl(REPO))
+            .header("Accept", "application/vnd.github+json").header("User-Agent", userAgent())
             // GitHub answers "not modified" when the latest release is the one seen last time (and doesn't count it
             // against its hourly limit), so asking every hour costs next to nothing.
             .apply { prefs.getString("etag", null)?.takeIf { _available.value != null || prefs.contains("latest_version") }?.let { header("If-None-Match", it) } }
             .build()
         val answer = runCatching { http.newCall(req).execute() }
-        // GitHub's API allows 60 requests an hour per address, and carriers and VPNs share addresses: refused or
-        // unreachable, the release page's own redirect says the same thing with no such limit (1.8.1.1).
         if (answer.getOrNull()?.let { it.code == 304 || it.isSuccessful } != true) {
+            val code = answer.getOrNull()?.code
             answer.getOrNull()?.close()
-            if (fetchFromReleasePage()) return
             answer.exceptionOrNull()?.let { throw it }
-            error(tr(R.string.github_answered, answer.getOrNull()?.code ?: 0))
+            error(tr(R.string.github_answered, code ?: 0))
         }
         answer.getOrThrow().use { r ->
             if (r.code == 304) { prefs.edit().putLong("checked_at", System.currentTimeMillis()).apply(); _available.value = saved(); return }
             r.header("ETag")?.let { prefs.edit().putString("etag", it).apply() }
-            val json = InnerTube.json.parseToJsonElement(r.body.string())
-            val version = json.str("tag_name")?.removePrefix("v")?.trim() ?: error("GitHub's answer had no version")
-            val apk = json.arr("assets")?.firstOrNull { it.str("name")?.endsWith(".apk", true) == true }?.str("browser_download_url")
-            val url = apk ?: json.str("html_url") ?: "https://github.com/$REPO/releases/latest"
-            prefs.edit().putString("latest_version", version).putString("latest_url", url).putLong("checked_at", System.currentTimeMillis()).apply()
+            val parsed = parseLatestRelease(r.body.string(), REPO)
+            if (parsed == null) {
+                prefs.edit().remove("latest_version").remove("latest_url").putLong("checked_at", System.currentTimeMillis()).apply()
+                _available.value = null
+                return
+            }
+            val apkUrl = parsed.apkUrl ?: error("No valid Everwave APK asset found in release ${parsed.version}.")
+            prefs.edit().putString("latest_version", parsed.version).putString("latest_url", apkUrl).putLong("checked_at", System.currentTimeMillis()).apply()
             _available.value = saved()
         }
     }
-
-    /** The latest version from where github.com/…/releases/latest redirects to. False when it can't tell. */
-    private fun fetchFromReleasePage(): Boolean = runCatching {
-        val req = Request.Builder().url("https://github.com/$REPO/releases/latest").header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
-        http.newBuilder().followRedirects(false).followSslRedirects(false).build().newCall(req).execute().use { r ->
-            val version = versionFromLatestRedirect(r.header("Location")) ?: return@use false
-            prefs.edit().putString("latest_version", version)
-                .putString("latest_url", "https://github.com/$REPO/releases/download/v$version/Prism.apk")
-                .putLong("checked_at", System.currentTimeMillis()).apply()
-            _available.value = saved()
-            true
-        }
-    }.getOrDefault(false)
 
     /** Hides the banner until a version newer than this one comes out. */
     fun dismiss() {
@@ -191,19 +200,40 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
             }
             result.exceptionOrNull()?.let { e ->
                 if (!isActive) return@let
-                _progress.value = if (e is SignatureChanged) UpdateProgress.NewSignature(update.version, File(dir, "Prism-${update.version}.apk"))
+                _progress.value = if (e is SignatureChanged) UpdateProgress.NewSignature(update.version, File(dir, "Everwave-${update.version}.apk"))
                 else UpdateProgress.Failed(e.friendlyMessage(tr(R.string.the_update_didn_t_download)))
             }
         }
     }
 
     private fun download(update: AppUpdate): File {
+        require(isTrustedDownloadUrl(update.url, REPO)) { "Untrusted update download URL." }
         dir.mkdirs()
-        val file = File(dir, "Prism-${update.version}.apk")
+        val file = File(dir, "Everwave-${update.version}.apk")
         if (file.exists()) return file
         val part = File(dir, file.name + ".part")
-        val req = Request.Builder().url(update.url).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
-        http.newCall(req).execute().use { r ->
+        val noRedirectClient = http.newBuilder().followRedirects(false).followSslRedirects(false).build()
+        var currentUrl = update.url
+        var response: okhttp3.Response? = null
+        for (hop in 0..MAX_REDIRECTS) {
+            require(isTrustedDownloadUrl(currentUrl, REPO)) { "Untrusted update redirect URL." }
+            val req = Request.Builder().url(currentUrl).header("User-Agent", userAgent()).build()
+            val r = noRedirectClient.newCall(req).execute()
+            if (r.code in setOf(301, 302, 303, 307, 308)) {
+                val location = r.header("Location")
+                r.close()
+                if (location.isNullOrBlank()) error("Missing redirect location.")
+                val nextUrl = resolveRedirectUrl(currentUrl, location)
+                    ?: error("Invalid redirect location.")
+                require(isTrustedDownloadUrl(nextUrl, REPO)) { "Untrusted update redirect destination." }
+                currentUrl = nextUrl
+                continue
+            }
+            response = r
+            break
+        }
+        val finalResponse = response ?: error("Too many redirects downloading update.")
+        finalResponse.use { r ->
             if (!r.isSuccessful) error(tr(R.string.github_answered, r.code))
             val body = r.body
             val total = body.contentLength().takeIf { it > 0 }
@@ -228,16 +258,23 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         return file
     }
 
-    /** Only Prism, and only something newer than what's running, is passed on. */
+    /** Only Everwave, and only something newer than what's running, is passed on. */
     @Suppress("DEPRECATION")
-    private fun verify(apk: File) {
-        val info = context.packageManager.getPackageArchiveInfo(apk.path, 0) ?: error(tr(R.string.the_downloaded_file_isn_t_an))
-        if (info.packageName != context.packageName) error(tr(R.string.the_download_isn_t_prism))
-        val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
-        if (code <= BuildConfig.VERSION_CODE) error(tr(R.string.that_s_not_newer_than_this))
-        val theirs = signers(context.packageManager.getPackageArchiveInfo(apk.path, signingFlag()))
-        val ours = signers(context.packageManager.getPackageInfo(context.packageName, signingFlag()))
-        if (theirs.isNotEmpty() && ours.isNotEmpty() && theirs != ours) throw SignatureChanged()
+    internal fun verify(apk: File) {
+        try {
+            val info = context.packageManager.getPackageArchiveInfo(apk.path, 0) ?: error(tr(R.string.the_downloaded_file_isn_t_an))
+            if (info.packageName != context.packageName) error(tr(R.string.the_download_isn_t_prism))
+            val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
+            if (code <= BuildConfig.VERSION_CODE) error(tr(R.string.that_s_not_newer_than_this))
+            val theirs = signers(context.packageManager.getPackageArchiveInfo(apk.path, signingFlag()))
+            val ours = signers(context.packageManager.getPackageInfo(context.packageName, signingFlag()))
+            if (theirs.isNotEmpty() && ours.isNotEmpty() && theirs != ours) throw SignatureChanged()
+        } catch (e: SignatureChanged) {
+            throw e
+        } catch (t: Throwable) {
+            runCatching { apk.delete() }
+            throw t
+        }
     }
 
     @Suppress("DEPRECATION")
@@ -283,12 +320,12 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         }
         val id = installer.createSession(params)
         installer.openSession(id).use { session ->
-            session.openWrite("Prism.apk", 0, apk.length()).use { out ->
+            session.openWrite("Everwave.apk", 0, apk.length()).use { out ->
                 apk.inputStream().use { it.copyTo(out) }
                 session.fsync(out)
             }
             // Named after the APK: that's how Android pairs the two.
-            if (profile != null) session.openWrite("Prism.dm", 0, profile.length()).use { out ->
+            if (profile != null) session.openWrite("Everwave.dm", 0, profile.length()).use { out ->
                 profile.inputStream().use { it.copyTo(out) }
                 session.fsync(out)
             }
@@ -324,7 +361,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
             if (!writer.deviceAllowsProfileInstallerAotWrites() || !writer.read().transcodeIfNeeded().write()) return null
             val bytes = prof.readBytes().also { prof.delete() }
             if (bytes.isEmpty()) return null
-            File(dir, "Prism.dm").apply {
+            File(dir, "Everwave.dm").apply {
                 ZipOutputStream(outputStream()).use { zip ->
                     zip.putNextEntry(ZipEntry("primary.prof").apply {
                         method = ZipEntry.STORED
@@ -386,20 +423,87 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
     /** What a tap on the update does now ([installStep]). */
     enum class InstallStep { START, WAIT, REOPEN }
 
+    internal data class ParsedRelease(val version: String, val apkUrl: String?)
+
     companion object {
-        /** Disabled in Everwave until our own release signing & distribution pipeline is configured. */
-        const val ENABLED = false
-        const val REPO = "Yigder/Prism"
+        const val ENABLED = true
+        const val REPO = "MeetSali/Prism"
+        private const val MAX_REDIRECTS = 5
 
         /** How long between background checks (#278: was six hours). */
         const val CHECK_EVERY_MS = 3_600_000L
 
+        fun latestReleaseApiUrl(repo: String = REPO): String = "https://api.github.com/repos/$repo/releases/latest"
+
+        fun userAgent(versionName: String = BuildConfig.VERSION_NAME): String =
+            "Everwave/$versionName (https://github.com/$REPO)"
+
         fun dueToCheck(now: Long, checkedAt: Long): Boolean = now - checkedAt !in 0 until CHECK_EVERY_MS
+
+        internal fun parseLatestRelease(body: String, repo: String = REPO): ParsedRelease? {
+            val root = InnerTube.json.parseToJsonElement(body)
+            val obj = root.jsonObject
+            if (obj["draft"]?.jsonPrimitive?.booleanOrNull == true) return null
+            if (obj["prerelease"]?.jsonPrimitive?.booleanOrNull == true) return null
+            val version = root.str("tag_name")?.trim()?.let { tag ->
+                if (tag.startsWith("v", ignoreCase = true)) tag.substring(1).trim() else tag
+            }?.takeIf { it.isNotEmpty() && it.first().isDigit() }
+                ?: error("GitHub's answer had no version")
+            val apkAssets = root.arr("assets").orEmpty().mapNotNull { asset ->
+                val name = asset.str("name")?.trim()?.takeIf { it.endsWith(".apk", ignoreCase = true) } ?: return@mapNotNull null
+                val url = asset.str("browser_download_url")?.trim() ?: return@mapNotNull null
+                if (!isTrustedDownloadUrl(url, repo)) return@mapNotNull null
+                name to url
+            }
+            val selectedUrl = selectBestApkAsset(apkAssets)
+            return ParsedRelease(version = version, apkUrl = selectedUrl)
+        }
+
+        internal fun selectBestApkAsset(assets: List<Pair<String, String>>): String? {
+            if (assets.isEmpty()) return null
+            return assets.maxByOrNull { (name, _) ->
+                val lower = name.lowercase()
+                var score = 0
+                if ("everwave" in lower) score += 4
+                if ("release" in lower) score += 2
+                if ("debug" !in lower) score += 2
+                if ("test" !in lower && "androidtest" !in lower) score += 1
+                score
+            }?.second
+        }
+
+        fun isTrustedDownloadUrl(rawUrl: String, repo: String = REPO): Boolean {
+            val trimmed = rawUrl.trim()
+            if (trimmed.isEmpty()) return false
+            val uri = runCatching { java.net.URI(trimmed) }.getOrNull() ?: return false
+            if (!uri.scheme.equals("https", ignoreCase = true)) return false
+            if (uri.rawUserInfo != null || uri.userInfo != null) return false
+            if (uri.port != -1 && uri.port != 443) return false
+            val rawPath = uri.rawPath ?: return false
+            if (rawPath.contains("..")) return false
+            val normalized = uri.normalize()
+            val normRawPath = normalized.rawPath ?: return false
+            val normDecodedPath = normalized.path ?: return false
+            if (normRawPath.contains("..") || normDecodedPath.contains("..")) return false
+            val host = uri.host?.lowercase() ?: return false
+            return when (host) {
+                "github.com" -> normRawPath.lowercase().startsWith("/${repo.lowercase()}/releases/download/")
+                "objects.githubusercontent.com",
+                "release-assets.githubusercontent.com",
+                "github-releases.githubusercontent.com" -> normRawPath.length > 1
+                else -> false
+            }
+        }
+
+        internal fun resolveRedirectUrl(baseUrl: String, location: String): String? {
+            return runCatching { java.net.URI(baseUrl).resolve(location.trim()).toString() }.getOrNull()
+        }
 
         /** "1.8.1" from a redirect to ".../releases/tag/v1.8.1"; null for anywhere else (no release yet, a sign-in page). */
         fun versionFromLatestRedirect(location: String?): String? =
-            location?.substringAfter("/releases/tag/", "")?.substringBefore('?')?.removePrefix("v")?.trim()
-                ?.takeIf { it.isNotEmpty() && it.first().isDigit() }
+            location?.substringAfter("/releases/tag/", "")?.substringBefore('?')?.trim()?.let { tag ->
+                if (tag.startsWith("v", ignoreCase = true)) tag.substring(1).trim() else tag
+            }?.takeIf { it.isNotEmpty() && it.first().isDigit() }
 
         /**
          * A tap on the update while one is under way (#278): downloading, nothing new starts; handed to Android's
