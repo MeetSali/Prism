@@ -156,7 +156,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
                 _available.value = null
                 return
             }
-            val apkUrl = parsed.apkUrl ?: error("No valid Everwave APK asset found in release ${parsed.version}.")
+            val apkUrl = parsed.apkUrl ?: error(tr(R.string.everwave_update_no_valid_apk, parsed.version))
             prefs.edit().putString("latest_version", parsed.version).putString("latest_url", apkUrl).putLong("checked_at", System.currentTimeMillis()).apply()
             _available.value = saved()
         }
@@ -194,7 +194,8 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         job = scope.launch(Dispatchers.IO) {
             val result = runCatching {
                 val apk = download(update)
-                verify(apk)
+                // A file that doesn't check out would be taken as downloaded on every later try; another key's is kept for [UpdateProgress.NewSignature].
+                runCatching { verify(apk) }.onFailure { if (it !is SignatureChanged) apk.delete() }.getOrThrow()
                 _progress.value = UpdateProgress.Installing
                 startSession(apk)
             }
@@ -207,7 +208,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
     }
 
     private fun download(update: AppUpdate): File {
-        require(isTrustedDownloadUrl(update.url, REPO)) { "Untrusted update download URL." }
+        require(isTrustedDownloadUrl(update.url, REPO)) { tr(R.string.everwave_update_untrusted_download_url) }
         dir.mkdirs()
         val file = File(dir, "Everwave-${update.version}.apk")
         if (file.exists()) return file
@@ -216,23 +217,23 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         var currentUrl = update.url
         var response: okhttp3.Response? = null
         for (hop in 0..MAX_REDIRECTS) {
-            require(isTrustedDownloadUrl(currentUrl, REPO)) { "Untrusted update redirect URL." }
+            require(isTrustedDownloadUrl(currentUrl, REPO)) { tr(R.string.everwave_update_untrusted_redirect_url) }
             val req = Request.Builder().url(currentUrl).header("User-Agent", userAgent()).build()
             val r = noRedirectClient.newCall(req).execute()
             if (r.code in setOf(301, 302, 303, 307, 308)) {
                 val location = r.header("Location")
                 r.close()
-                if (location.isNullOrBlank()) error("Missing redirect location.")
+                if (location.isNullOrBlank()) error(tr(R.string.everwave_update_missing_redirect_location))
                 val nextUrl = resolveRedirectUrl(currentUrl, location)
-                    ?: error("Invalid redirect location.")
-                require(isTrustedDownloadUrl(nextUrl, REPO)) { "Untrusted update redirect destination." }
+                    ?: error(tr(R.string.everwave_update_invalid_redirect_location))
+                require(isTrustedDownloadUrl(nextUrl, REPO)) { tr(R.string.everwave_update_untrusted_redirect_destination) }
                 currentUrl = nextUrl
                 continue
             }
             response = r
             break
         }
-        val finalResponse = response ?: error("Too many redirects downloading update.")
+        val finalResponse = response ?: error(tr(R.string.everwave_update_too_many_redirects))
         finalResponse.use { r ->
             if (!r.isSuccessful) error(tr(R.string.github_answered, r.code))
             val body = r.body
@@ -448,7 +449,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
             val version = root.str("tag_name")?.trim()?.let { tag ->
                 if (tag.startsWith("v", ignoreCase = true)) tag.substring(1).trim() else tag
             }?.takeIf { it.isNotEmpty() && it.first().isDigit() }
-                ?: error("GitHub's answer had no version")
+                ?: error(tr(R.string.everwave_update_no_version))
             val apkAssets = root.arr("assets").orEmpty().mapNotNull { asset ->
                 val name = asset.str("name")?.trim()?.takeIf { it.endsWith(".apk", ignoreCase = true) } ?: return@mapNotNull null
                 val url = asset.str("browser_download_url")?.trim() ?: return@mapNotNull null

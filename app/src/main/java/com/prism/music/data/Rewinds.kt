@@ -41,6 +41,16 @@ class Rewinds(private val c: AppContainer) {
 
     fun isOpen(year: Int, now: Long = System.currentTimeMillis()) = RewindCalendar.isOpen(year, now, early = early)
 
+    private val prefs get() = c.app.getSharedPreferences("rewind", Context.MODE_PRIVATE)
+
+    /** The newest year whose story has been watched. */
+    val openedYear: Int get() = prefs.getInt(OPENED, 0)
+
+    fun opened(year: Int) {
+        if (year <= openedYear) return
+        prefs.edit().putInt(OPENED, year).apply()
+    }
+
     /** Years with listening, newest first. */
     suspend fun years(): List<Int> = RewindCalendar.years(c.imports.replay().firstEvent(), System.currentTimeMillis())
 
@@ -55,6 +65,9 @@ class Rewinds(private val c: AppContainer) {
         if (store.load(last) != null) return
         val (from, to) = RewindCalendar.bounds(last)
         if (c.db.plays().count(from, to) == 0) return
+        // A year that won't be kept (imported history counts too) would be worked out again at every start for nothing;
+        // offline, it would be kept without its photos and lyric line for good.
+        if (!keeper.keeps(last, c.imports.replay()) || !c.network.isOnline()) return
         runCatching { snapshot(last) }.onFailure { Log.w(TAG, "couldn't freeze Rewind $last", it) }
     }
 
@@ -141,6 +154,8 @@ class Rewinds(private val c: AppContainer) {
     }
 
     companion object {
+        private const val OPENED = "opened_year"
+
         private const val TAG = "PrismRewind"
 
         /** How long the year under way's story waits at the open for its top artist's page (photo, typeface; I83). */

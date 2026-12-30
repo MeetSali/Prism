@@ -47,7 +47,7 @@ class EverwaveSupabase(
     }
 
     companion object {
-        private const val PREFS_NAME = "everwave_supabase_auth"
+        internal const val PREFS_NAME = "everwave_supabase_auth"
 
         internal fun normalizeBaseUrl(raw: String): String {
             val trimmed = raw.trim()

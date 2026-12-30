@@ -92,7 +92,7 @@ class SharedPlaylistScreenTest {
         override val lastError = MutableStateFlow<String?>(null)
 
         override suspend fun fetchPlaylists(spaceId: String) = playlists.value
-        override suspend fun fetchTracks(playlistId: String) = tracksByPlaylist.value[playlistId].orEmpty()
+        override suspend fun fetchTracks(playlistId: String, setAsActive: Boolean) = tracksByPlaylist.value[playlistId].orEmpty()
         override suspend fun createPlaylist(spaceId: String, name: String, description: String, importStatus: SharedPlaylistImportStatus) = "new"
         override suspend fun importTracksBatch(playlistId: String, tracks: List<SharedPlaylistImportBatchItem>, finalize: Boolean) = SharedPlaylistImportResult()
         override suspend fun importTracksInBatches(

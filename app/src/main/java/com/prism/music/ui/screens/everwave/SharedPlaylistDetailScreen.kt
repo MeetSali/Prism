@@ -698,7 +698,7 @@ private fun SharedPlaylistDiagnosticsPanel(
                     PrismOutlinedButton(
                         onClick = {
                             val clipboard = context.getSystemService(ClipboardManager::class.java)
-                            clipboard?.setPrimaryClip(ClipData.newPlainText("Everwave diagnostics", report))
+                            clipboard?.setPrimaryClip(ClipData.newPlainText(tr(R.string.everwave_diagnostics), report))
                             Toast.makeText(context, tr(R.string.diagnostic_report_copied), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.testTag("copyDiagnosticReport"),

@@ -21,7 +21,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -161,11 +163,12 @@ class PhoneSyncTest {
     }
 
     @Test
-    fun perDeviceSettingsAndLibraryLayoutNeverLeaveAndTheSwitchGatesLooks() = runBlocking {
+    fun perDeviceSettingsAndLibraryLayoutNeverLeaveAndTheSwitchGatesLooks(): Unit = runBlocking {
         val (phone, _) = devices()
         settings.editNow { }
         settings.setSyncLookSettings(true)
         settings.editNow { }
+        withTimeout(5_000) { settings.flow.first { it.behavior.syncLookSettings } }
         val engine = phone.runner.engine()!!
         engine.scan()
         val sent = engine.store.live(SyncKinds.SETTING).keys
@@ -177,10 +180,12 @@ class PhoneSyncTest {
         // Switched off, the Looks and settings kinds read nothing at all (never "all deleted").
         settings.setSyncLookSettings(false)
         settings.editNow { }
+        withTimeout(5_000) { settings.flow.first { !it.behavior.syncLookSettings } }
         val gated = phone.sync.kinds.first { it.name == SyncKinds.SETTING } as com.prism.music.sync.RegisterKind
         assertNull(gated.rows())
         settings.setSyncLookSettings(true)
         settings.editNow { }
+        withTimeout(5_000) { settings.flow.first { it.behavior.syncLookSettings } }
     }
 
     @Test

@@ -183,15 +183,15 @@ internal fun BackgroundReliabilityContent(
                     tr(R.string.everwave_bg_reliability_status_review)
                 setupStatus == BackgroundSetupStatus.COMPLETED &&
                     (batteryState == StepVerificationState.NEEDS_ACTION || dataState == StepVerificationState.NEEDS_ACTION) ->
-                    "Action needed · A verified setting is disabled ($verifiedCount/2 verified)"
+                    tr(R.string.everwave_bg_status_action_needed, verifiedCount)
                 setupStatus == BackgroundSetupStatus.COMPLETED ->
-                    "${tr(R.string.everwave_bg_reliability_status_completed)} ($verifiedCount/2 verified + manual check confirmed)"
+                    tr(R.string.everwave_bg_status_completed_detail, tr(R.string.everwave_bg_reliability_status_completed), verifiedCount)
                 setupStatus == BackgroundSetupStatus.SKIPPED ->
-                    "${tr(R.string.everwave_bg_reliability_status_skipped)} ($verifiedCount/2 verified)"
+                    tr(R.string.everwave_bg_status_skipped_detail, tr(R.string.everwave_bg_reliability_status_skipped), verifiedCount)
                 verifiedCount == 2 ->
-                    "2/2 verified · Confirm manufacturer step below"
+                    tr(R.string.everwave_bg_status_confirm_oem)
                 setupStatus == BackgroundSetupStatus.IN_PROGRESS || verifiedCount > 0 ->
-                    "${tr(R.string.everwave_bg_reliability_status_in_progress)} ($verifiedCount/2 verified)"
+                    tr(R.string.everwave_bg_status_in_progress_detail, tr(R.string.everwave_bg_reliability_status_in_progress), verifiedCount)
                 else -> tr(R.string.everwave_bg_reliability_status_not_started)
             }
             Column(
@@ -199,14 +199,18 @@ internal fun BackgroundReliabilityContent(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
-                    "Status: $statusLabel",
+                    tr(R.string.everwave_bg_status_line, statusLabel),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.testTag("everwave:bg_status_summary"),
                 )
                 if (device.manufacturer.isNotEmpty() || device.model.isNotEmpty()) {
                     Text(
-                        "Device: ${listOf(device.manufacturer, device.model).filter { it.isNotBlank() }.joinToString(" ")} (Android ${device.sdkInt})",
+                        tr(
+                            R.string.everwave_bg_device_line,
+                            listOf(device.manufacturer, device.model).filter { it.isNotBlank() }.joinToString(" "),
+                            device.sdkInt,
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -217,16 +221,16 @@ internal fun BackgroundReliabilityContent(
         item("step_a_battery") {
             val batteryStatusText = when {
                 batteryState == StepVerificationState.VERIFIED_COMPLETE ->
-                    "Completed (Verified) · Battery optimization is already unrestricted."
+                    tr(R.string.everwave_bg_battery_verified)
                 systemStatus.isIgnoringBatteryOptimizations == false ->
-                    "Needs attention · Battery optimization active (may restrict background socket)"
-                else -> "Needs attention · Check in Android settings"
+                    tr(R.string.everwave_bg_battery_restricted)
+                else -> tr(R.string.everwave_bg_battery_check)
             }
             StepCard(
-                title = "Step 1 · Battery restrictions",
+                title = tr(R.string.everwave_bg_battery_title),
                 statusText = batteryStatusText,
-                body = "Allowing unrestricted battery usage helps Everwave keep its connection active while playing in the background.",
-                actionLabel = if (batteryState == StepVerificationState.VERIFIED_COMPLETE) null else "Open battery settings",
+                body = tr(R.string.everwave_bg_battery_body),
+                actionLabel = if (batteryState == StepVerificationState.VERIFIED_COMPLETE) null else tr(R.string.everwave_bg_battery_action),
                 modifier = Modifier.testTag("everwave:bg_step_battery"),
                 onAction = {
                     onUpdateStatus(BackgroundSetupStatus.IN_PROGRESS)
@@ -238,31 +242,31 @@ internal fun BackgroundReliabilityContent(
         item("step_b_oem") {
             val (oemTitle, oemBody, oemTag) = when (device.family) {
                 DeviceFamily.XIAOMI_FAMILY -> Triple(
-                    "Step 2 · Xiaomi / Redmi / POCO background settings",
-                    "1. Enable Background autostart for Everwave where available.\n2. Set Battery saver to No restrictions (or equivalent).\nExact menu names vary by HyperOS / MIUI version.",
+                    tr(R.string.everwave_bg_oem_xiaomi_title),
+                    tr(R.string.everwave_bg_oem_xiaomi_body),
                     "everwave:bg_oem_xiaomi",
                 )
                 DeviceFamily.SAMSUNG -> Triple(
-                    "Step 2 · Samsung background settings",
-                    "1. Remove Everwave from Sleeping apps and Deep sleeping apps.\n2. Add Everwave to Never sleeping apps if available.\n3. Set Battery usage to Unrestricted.",
+                    tr(R.string.everwave_bg_oem_samsung_title),
+                    tr(R.string.everwave_bg_oem_samsung_body),
                     "everwave:bg_oem_samsung",
                 )
                 DeviceFamily.GENERIC_ANDROID -> Triple(
-                    "Step 2 · Background app activity",
-                    "In App info → Battery (or App battery usage), allow background activity so Android does not suspend Everwave during playback.",
+                    tr(R.string.everwave_bg_oem_generic_title),
+                    tr(R.string.everwave_bg_oem_generic_body),
                     "everwave:bg_oem_generic",
                 )
             }
             val oemStatusText = if (oemState == StepVerificationState.MANUAL_CONFIRMED) {
-                "Confirmed by you · Reopen settings anytime if your device behavior changes."
+                tr(R.string.everwave_bg_oem_confirmed)
             } else {
-                "Manual check needed · Manufacturer settings cannot be verified automatically."
+                tr(R.string.everwave_bg_oem_manual)
             }
             StepCard(
                 title = oemTitle,
                 statusText = oemStatusText,
                 body = oemBody,
-                actionLabel = "Open background settings",
+                actionLabel = tr(R.string.everwave_bg_oem_action),
                 modifier = Modifier.testTag(oemTag),
                 onAction = {
                     onUpdateStatus(BackgroundSetupStatus.IN_PROGRESS)
@@ -274,16 +278,16 @@ internal fun BackgroundReliabilityContent(
         item("step_c_data") {
             val dataStatusText = when {
                 dataState == StepVerificationState.VERIFIED_COMPLETE ->
-                    "Completed (Verified) · Background data is already allowed."
+                    tr(R.string.everwave_bg_data_verified)
                 systemStatus.isBackgroundDataRestricted == true ->
-                    "Needs attention · Background data restricted"
-                else -> "Needs attention · Check in App info → Mobile data & Wi-Fi"
+                    tr(R.string.everwave_bg_data_restricted)
+                else -> tr(R.string.everwave_bg_data_check)
             }
             StepCard(
-                title = "Step 3 · Background data",
+                title = tr(R.string.everwave_bg_data_title),
                 statusText = dataStatusText,
-                body = "Background data must be allowed so Everwave can communicate with Supabase while the app is not visible.",
-                actionLabel = if (dataState == StepVerificationState.VERIFIED_COMPLETE) null else "Open data usage settings",
+                body = tr(R.string.everwave_bg_data_body),
+                actionLabel = if (dataState == StepVerificationState.VERIFIED_COMPLETE) null else tr(R.string.everwave_bg_data_action),
                 modifier = Modifier.testTag("everwave:bg_step_data"),
                 onAction = {
                     onUpdateStatus(BackgroundSetupStatus.IN_PROGRESS)
@@ -298,7 +302,7 @@ internal fun BackgroundReliabilityContent(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(
-                    "Note: These settings reduce background interruptions, but network drops, Android Doze, process termination, or OEM policies can still interrupt a connection.",
+                    tr(R.string.everwave_bg_safeguard_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -319,7 +323,7 @@ internal fun BackgroundReliabilityContent(
                             onClose()
                         },
                     ) {
-                        Text(if (setupStatus == BackgroundSetupStatus.COMPLETED) "Done" else tr(R.string.everwave_bg_skip))
+                        Text(if (setupStatus == BackgroundSetupStatus.COMPLETED) tr(R.string.everwave_bg_done) else tr(R.string.everwave_bg_skip))
                     }
                 }
             }

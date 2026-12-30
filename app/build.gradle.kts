@@ -29,7 +29,7 @@ android {
         versionCode = 75
         versionName = "1.9.2"
         vectorDrawables { useSupportLibrary = true }
-        // The name under the launcher icon; a side-by-side build (below) is called "Prism Dev" so it can't be mistaken for Prism.
+        // The name under the launcher icon; a side-by-side build (below) is called "Everwave Dev" so it can't be mistaken for Everwave.
         manifestPlaceholders["appLabel"] = "@string/app_name"
         // Only the side-by-side test copy can be profiled from adb (simpleperf / Perfetto), for chasing jank (1.7.4).
         manifestPlaceholders["profileable"] = "false"
@@ -78,8 +78,8 @@ android {
             // en-XA (stretched, accented English) and ar-XB (mirrored, right to left) in the phone's language list: text
             // that gets cut off, or a layout that doesn't turn around, shows up before any translation does.
             isPseudoLocalesEnabled = true
-            // `-PsideBySide`: a debug Prism that installs next to the real one (for trying changes on your own phone), as
-            // "Prism Dev". `-PsideBySide=name` installs as com.prism.music.name instead of .dev, beside an older dev copy.
+            // `-PsideBySide`: a debug build that installs next to the real one (for trying changes on your own phone), as
+            // "Everwave Dev". `-PsideBySide=name` installs as com.meetsali.everwave.name instead of .dev, beside an older dev copy.
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = "." + (project.property("sideBySide") as String).ifBlank { "dev" }
                 manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Everwave Dev"
@@ -98,7 +98,7 @@ android {
                 proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "r8-trial.pro")
             }
             signingConfig = signingConfigs.getByName(if (useReleaseKey) "release" else "debug")
-            // `-PsideBySide` on a release build: the same "Prism Dev" test copy, but optimised like a release (debug
+            // `-PsideBySide` on a release build: the same "Everwave Dev" test copy, but optimised like a release (debug
             // builds run Prism's own audio code slower, which matters when chasing stutters). Always the debug key, so
             // it can't be mistaken for (or installed over) the real Prism.
             if (project.hasProperty("sideBySide")) {
@@ -326,6 +326,8 @@ dependencies {
     androidTestImplementation(composeBom)
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4-accessibility")
+    // The accessibility framework's classes are annotated with it; Kotlin needs to see it to read their types (MIT, tests only).
+    androidTestCompileOnly("org.checkerframework:checker-qual:3.43.0")
     // 1.8.9 (I76): 3.7.0 drops reflection on InputManager.getInstance (removed in Android 17); ui-test still pulls 3.5.0.
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
     androidTestImplementation("androidx.test:runner:1.7.0")

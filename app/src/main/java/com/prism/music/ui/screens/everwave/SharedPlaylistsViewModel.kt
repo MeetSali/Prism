@@ -3,6 +3,7 @@ package com.prism.music.ui.screens.everwave
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.prism.music.R
 import com.prism.music.data.everwave.EverwaveAuthRepository
 import com.prism.music.data.everwave.EverwaveAuthState
 import com.prism.music.data.everwave.EverwaveErrors
@@ -21,6 +22,7 @@ import com.prism.music.data.everwave.SharedTrackAlbumInput
 import com.prism.music.data.model.AlbumRef
 import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
+import com.prism.music.tr
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -180,7 +182,7 @@ class SharedPlaylistsViewModel(
                         it.copy(
                             loadingSpace = false,
                             loadingTracks = false,
-                            error = EverwaveErrors.friendlyMessage(t, "Couldn't load your Private Space."),
+                            error = EverwaveErrors.friendlyMessage(t, tr(R.string.everwave_shared_playlist_error_load_space)),
                         )
                     }
                 }
@@ -199,7 +201,7 @@ class SharedPlaylistsViewModel(
                     _ui.update {
                         it.copy(
                             loadingPlaylists = false,
-                            error = EverwaveErrors.friendlyMessage(t, "Couldn't load shared playlists."),
+                            error = EverwaveErrors.friendlyMessage(t, tr(R.string.everwave_shared_playlist_error_load_list)),
                         )
                     }
                 }
@@ -235,7 +237,7 @@ class SharedPlaylistsViewModel(
                 _ui.update {
                     it.copy(
                         loadingTracks = false,
-                        error = "Sign in to your Everwave account to view this playlist.",
+                        error = tr(R.string.everwave_shared_playlist_error_sign_in),
                     )
                 }
                 return
@@ -249,7 +251,7 @@ class SharedPlaylistsViewModel(
                 _ui.update {
                     it.copy(
                         loadingTracks = false,
-                        error = it.error ?: "Join or create a Private Space to view shared playlists.",
+                        error = it.error ?: tr(R.string.everwave_shared_playlist_error_no_space),
                     )
                 }
             }
@@ -269,24 +271,14 @@ class SharedPlaylistsViewModel(
                         else state.copy(tracksByPlaylist = state.tracksByPlaylist + (playlistId to loaded))
                     }
                 }
-                runCatching {
-                    android.util.Log.i(
-                        "EverwaveTracks",
-                        "vm.loadTracks ok: userId=$userId spaceId=$spaceId playlistId=$playlistId count=${loaded.size} stateCount=${_ui.value.tracksByPlaylist[playlistId]?.size}",
-                    )
-                }
+                runCatching { android.util.Log.i("EverwaveTracks", "vm.loadTracks ok: userId=$userId spaceId=$spaceId playlistId=$playlistId count=${loaded.size} stateCount=${_ui.value.tracksByPlaylist[playlistId]?.size}") }
             } catch (e: CancellationException) {
                 throw e
             } catch (t: Throwable) {
-                runCatching {
-                    android.util.Log.w(
-                        "EverwaveTracks",
-                        "vm.loadTracks err: userId=$userId spaceId=$spaceId playlistId=$playlistId error=${t.javaClass.simpleName}: ${t.message}",
-                    )
-                }
+                runCatching { android.util.Log.w("EverwaveTracks", "vm.loadTracks err: userId=$userId spaceId=$spaceId playlistId=$playlistId error=${t.javaClass.simpleName}: ${t.message}") }
                 if (requestGen == trackLoadGeneration && activeDetailPlaylistId == playlistId) {
                     _ui.update {
-                        it.copy(error = EverwaveErrors.friendlyMessage(t, "Couldn't load playlist tracks."))
+                        it.copy(error = EverwaveErrors.friendlyMessage(t, tr(R.string.everwave_shared_playlist_error_load_tracks)))
                     }
                 }
             } finally {
@@ -330,7 +322,7 @@ class SharedPlaylistsViewModel(
                     it.copy(
                         busy = false,
                         importingPlaylistName = null,
-                        error = EverwaveErrors.friendlyMessage(t, "Couldn't create shared playlist."),
+                        error = EverwaveErrors.friendlyMessage(t, tr(R.string.everwave_shared_playlist_error_create)),
                     )
                 }
                 return@launch
@@ -349,7 +341,7 @@ class SharedPlaylistsViewModel(
                 _ui.update {
                     it.copy(
                         busy = false,
-                        error = EverwaveErrors.friendlyMessage(t, "Couldn't import playlist tracks."),
+                        error = EverwaveErrors.friendlyMessage(t, tr(R.string.everwave_shared_playlist_error_import)),
                     )
                 }
                 return@launch
@@ -382,7 +374,7 @@ class SharedPlaylistsViewModel(
                 _ui.update {
                     it.copy(
                         busy = false,
-                        error = EverwaveErrors.friendlyMessage(t, "Couldn't retry import."),
+                        error = EverwaveErrors.friendlyMessage(t, tr(R.string.everwave_shared_playlist_error_retry_import)),
                     )
                 }
                 return@launch
@@ -401,39 +393,39 @@ class SharedPlaylistsViewModel(
 
     fun createPlaylist(name: String, description: String = "", onCreated: ((String) -> Unit)? = null) {
         val spaceId = _ui.value.space?.id ?: return
-        runMutation("Couldn't create shared playlist.") {
+        runMutation(tr(R.string.everwave_shared_playlist_error_create)) {
             val id = playlistRepo.createPlaylist(spaceId, name, description, SharedPlaylistImportStatus.READY)
-            _ui.update { it.copy(statusMessage = "Shared playlist created.") }
+            _ui.update { it.copy(statusMessage = tr(R.string.everwave_shared_playlist_status_created)) }
             onCreated?.invoke(id)
         }
     }
 
     fun renamePlaylist(playlistId: String, name: String, description: String? = null) {
-        runMutation("Couldn't rename shared playlist.") {
+        runMutation(tr(R.string.everwave_shared_playlist_error_rename)) {
             playlistRepo.renamePlaylist(playlistId, name, description)
-            _ui.update { it.copy(statusMessage = "Playlist updated.") }
+            _ui.update { it.copy(statusMessage = tr(R.string.everwave_shared_playlist_status_updated)) }
         }
     }
 
     fun deletePlaylist(playlistId: String, onDeleted: (() -> Unit)? = null) {
-        runMutation("Couldn't delete shared playlist.") {
+        runMutation(tr(R.string.everwave_shared_playlist_error_delete)) {
             playlistRepo.deletePlaylist(playlistId)
-            _ui.update { it.copy(statusMessage = "Shared playlist deleted.") }
+            _ui.update { it.copy(statusMessage = tr(R.string.everwave_shared_playlist_status_deleted)) }
             onDeleted?.invoke()
         }
     }
 
     fun finalizePartialImport(playlistId: String) {
-        runMutation("Couldn't finalize playlist.") {
+        runMutation(tr(R.string.everwave_shared_playlist_error_finalize)) {
             playlistRepo.finalizeImport(playlistId, SharedPlaylistImportStatus.READY)
-            _ui.update { it.copy(statusMessage = "Playlist is now ready.") }
+            _ui.update { it.copy(statusMessage = tr(R.string.everwave_shared_playlist_status_ready)) }
         }
     }
 
     fun addSong(playlistId: String, song: Song, onResult: ((Boolean) -> Unit)? = null) {
         val input = song.toSharedTrackInputOrNull()
         if (input == null) {
-            _ui.update { it.copy(error = "Only YouTube Music tracks can be added to shared playlists.") }
+            _ui.update { it.copy(error = tr(R.string.everwave_shared_playlist_error_youtube_only)) }
             onResult?.invoke(false)
             return
         }
@@ -445,10 +437,10 @@ class SharedPlaylistsViewModel(
             _ui.update { it.copy(busy = true, error = null, statusMessage = null) }
             val result = runCatching {
                 playlistRepo.addTrack(playlistId, input)
-                _ui.update { it.copy(statusMessage = "Added ${song.title}.") }
+                _ui.update { it.copy(statusMessage = tr(R.string.everwave_shared_playlist_status_added_track, song.title)) }
             }
             result.onFailure { t ->
-                _ui.update { it.copy(error = EverwaveErrors.friendlyMessage(t, "Couldn't add track.")) }
+                _ui.update { it.copy(error = EverwaveErrors.friendlyMessage(t, tr(R.string.everwave_shared_playlist_error_add_track))) }
             }
             _ui.update { it.copy(busy = false) }
             onResult?.invoke(result.isSuccess)
@@ -456,9 +448,9 @@ class SharedPlaylistsViewModel(
     }
 
     fun removeTrack(playlistId: String, trackRowId: String) {
-        runMutation("Couldn't remove track.") {
+        runMutation(tr(R.string.everwave_shared_playlist_error_remove_track)) {
             playlistRepo.removeTrack(playlistId, trackRowId)
-            _ui.update { it.copy(statusMessage = "Track removed.") }
+            _ui.update { it.copy(statusMessage = tr(R.string.everwave_shared_playlist_status_removed_track)) }
         }
     }
 
@@ -488,7 +480,7 @@ class SharedPlaylistsViewModel(
                     _ui.update {
                         it.copy(
                             tracksByPlaylist = it.tracksByPlaylist + (playlistId to current),
-                            error = EverwaveErrors.friendlyMessage(t, "Couldn't reorder track."),
+                            error = EverwaveErrors.friendlyMessage(t, tr(R.string.everwave_shared_playlist_error_reorder)),
                         )
                     }
                 }
@@ -607,13 +599,13 @@ fun Song.toSharedTrackInputOrNull(): SharedPlaylistTrackInput? {
     if (isLocal || isRss || isUpload || isLive || unavailable) return null
     if (!YOUTUBE_VIDEO_ID_REGEX.matches(id)) return null
     val artistNames = artists.map { it.name.trim() }.filter { it.isNotEmpty() }.take(10)
-        .ifEmpty { listOf("Unknown artist") }
+        .ifEmpty { listOf(tr(R.string.everwave_partner_unknown_artist)) }
     val albumInput = album?.title?.trim()?.takeIf { it.isNotEmpty() }?.let { albumName ->
         SharedTrackAlbumInput(name = albumName.take(300), artists = artistNames)
     }
     return SharedPlaylistTrackInput(
         trackId = id,
-        title = title.trim().ifEmpty { "Untitled" }.take(300),
+        title = title.trim().ifEmpty { tr(R.string.everwave_shared_playlist_untitled_track) }.take(300),
         artists = artistNames,
         album = albumInput,
         durationSec = durationSec.coerceAtLeast(0),

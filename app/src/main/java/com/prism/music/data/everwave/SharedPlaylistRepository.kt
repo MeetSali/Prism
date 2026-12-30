@@ -40,7 +40,7 @@ interface SharedPlaylistRepository {
         get() = MutableStateFlow(null)
 
     suspend fun fetchPlaylists(spaceId: String): List<SharedPlaylist>
-    suspend fun fetchTracks(playlistId: String): List<SharedPlaylistTrack>
+    suspend fun fetchTracks(playlistId: String, setAsActive: Boolean = true): List<SharedPlaylistTrack>
     suspend fun createPlaylist(
         spaceId: String,
         name: String,
@@ -486,6 +486,7 @@ class SupabaseSharedPlaylistRepository(
     private var realtimeJob: Job? = null
     private var reconnectJob: Job? = null
     private var debounceJob: Job? = null
+    private var disconnectJob: Job? = null
 
     override suspend fun fetchPlaylists(spaceId: String): List<SharedPlaylist> {
         _isSyncing.value = true
@@ -509,8 +510,10 @@ class SupabaseSharedPlaylistRepository(
         }
     }
 
-    override suspend fun fetchTracks(playlistId: String): List<SharedPlaylistTrack> {
-        openPlaylistId = playlistId
+    override suspend fun fetchTracks(playlistId: String, setAsActive: Boolean): List<SharedPlaylistTrack> {
+        if (setAsActive) {
+            openPlaylistId = playlistId
+        }
         _isSyncing.value = true
         val startMs = System.currentTimeMillis()
         _lastTrackLoadDiagnostic.value = SharedPlaylistLoadDiagnostic(
@@ -741,7 +744,10 @@ class SupabaseSharedPlaylistRepository(
             _lastError.value = null
         }
         activeSpaceId = spaceId
+        val pendingDisconnect = disconnectJob
         realtimeJob = scope.launch {
+            pendingDisconnect?.join()
+            if (activeSpaceId != spaceId) return@launch
             runCatching {
                 realtimeSource.invalidations(spaceId).collect {
                     scheduleDebouncedRefresh(spaceId)
@@ -749,6 +755,8 @@ class SupabaseSharedPlaylistRepository(
             }
         }
         reconnectJob = scope.launch {
+            pendingDisconnect?.join()
+            if (activeSpaceId != spaceId) return@launch
             runCatching {
                 realtimeSource.reconnects().collect {
                     scheduleDebouncedRefresh(spaceId, immediate = true)
@@ -758,13 +766,21 @@ class SupabaseSharedPlaylistRepository(
     }
 
     override fun stopRealtime() {
-        realtimeJob?.cancel()
+        val oldRealtime = realtimeJob
+        val oldReconnect = reconnectJob
         realtimeJob = null
-        reconnectJob?.cancel()
         reconnectJob = null
         debounceJob?.cancel()
         debounceJob = null
-        scope.launch { realtimeSource.disconnect() }
+        oldRealtime?.cancel()
+        oldReconnect?.cancel()
+        val prevDisconnect = disconnectJob
+        disconnectJob = scope.launch {
+            prevDisconnect?.join()
+            oldRealtime?.join()
+            oldReconnect?.join()
+            realtimeSource.disconnect()
+        }
     }
 
     override fun onAppForeground() {

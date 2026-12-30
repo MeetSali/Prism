@@ -417,6 +417,73 @@ class SharedPlaylistRepositoryTest {
     }
 
     @Test
+    fun startRealtimeSerializesDisconnectBeforeConnectingReplacement() = runTest(StandardTestDispatcher()) {
+        val events = mutableListOf<String>()
+        val disconnectGate = kotlinx.coroutines.CompletableDeferred<Unit>()
+        var disconnectCount = 0
+        val orderedRealtime = object : SharedPlaylistRealtimeSource {
+            override fun invalidations(spaceId: String): Flow<Unit> {
+                events += "connect:$spaceId"
+                return emptyFlow()
+            }
+            override fun reconnects(): Flow<Unit> = emptyFlow()
+            override suspend fun disconnect() {
+                disconnectCount++
+                events += "disconnect:start:$disconnectCount"
+                if (disconnectCount == 2) {
+                    disconnectGate.await()
+                }
+                events += "disconnect:end:$disconnectCount"
+            }
+        }
+        val scope = TestScope(testScheduler)
+        val repo = SupabaseSharedPlaylistRepository(FakeRemote(), orderedRealtime, scope, debounceMs = 0L)
+
+        repo.startRealtime("space-1")
+        advanceUntilIdle()
+        assertEquals(listOf("disconnect:start:1", "disconnect:end:1", "connect:space-1"), events)
+
+        // Switching spaces starts a slow disconnect; space-2 must not connect until disconnect completes.
+        repo.startRealtime("space-2")
+        testScheduler.runCurrent()
+        assertFalse("connect:space-2" in events)
+        disconnectGate.complete(Unit)
+        advanceUntilIdle()
+        val endIdx = events.indexOf("disconnect:end:2")
+        val connectIdx = events.indexOf("connect:space-2")
+        assertTrue("expected disconnect:end:2 before connect:space-2 in $events", endIdx in 0 until connectIdx)
+    }
+
+    @Test
+    fun prefetchTracksDoesNotOverwriteActivePlaylistForForegroundRefresh() = runTest(StandardTestDispatcher()) {
+        val requestedTrackIds = mutableListOf<String>()
+        val baseRemote = FakeRemote().apply {
+            playlistsResponse = listOf(
+                SharedPlaylist(id = "pl-1", spaceId = "space-1", name = "Active"),
+                SharedPlaylist(id = "pl-2", spaceId = "space-1", name = "Prefetched"),
+            )
+        }
+        val remote = object : SharedPlaylistRemote by baseRemote {
+            override suspend fun fetchTracks(playlistId: String): List<SharedPlaylistTrack> {
+                requestedTrackIds += playlistId
+                return emptyList()
+            }
+        }
+        val scope = TestScope(testScheduler)
+        val repo = SupabaseSharedPlaylistRepository(remote, FakeRealtimeSource(), scope, debounceMs = 0L)
+
+        repo.startRealtime("space-1")
+        repo.fetchPlaylists("space-1")
+        repo.fetchTracks("pl-1", setAsActive = true)
+        repo.fetchTracks("pl-2", setAsActive = false)
+        requestedTrackIds.clear()
+
+        repo.onAppForeground()
+        advanceUntilIdle()
+        assertEquals(listOf("pl-1"), requestedTrackIds)
+    }
+
+    @Test
     fun malformedTrackJsonThrowsInsteadOfReturningEmptyList() {
         val malformed = """[{"id":"r1","playlist_id":"pl-1","space_id":"sp-1","track_id":"dQw4w9WgXcQ","title":"Song","position":"not-a-number"}]"""
         val error = runCatching { json.decodeFromString<List<SharedPlaylistTrack>>(malformed) }.exceptionOrNull()

@@ -70,6 +70,8 @@ internal fun discordValue(
     !on -> user?.let { tr(R.string.cn_signed_in_as, it) } ?: tr(R.string.signed_in_2)
     state == DiscordPresence.State.CONNECTED -> user?.let { tr(R.string.on_as, it) } ?: tr(R.string.on_2)
     state == DiscordPresence.State.CONNECTING -> tr(R.string.connecting_to_discord)
+    // The sign-in kept on this phone can't be read any more.
+    state == DiscordPresence.State.SIGNED_OUT -> tr(R.string.spot_session_sign_in_again)
     // #597: it gave up, and says why.
     state == DiscordPresence.State.FAILED -> when {
         failure?.closeCode != null -> tr(R.string.discord_failed_code, failure.closeCode)
@@ -169,9 +171,9 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
         group(tr(R.string.accounts)) {
             val everwaveAuth by c.everwaveAuth.authState.collectAsState()
             val everwaveSummary = when (val auth = everwaveAuth) {
-                is com.prism.music.data.everwave.EverwaveAuthState.SignedIn -> auth.email ?: "Signed in"
-                is com.prism.music.data.everwave.EverwaveAuthState.AwaitingEmailConfirmation -> "Confirm email"
-                is com.prism.music.data.everwave.EverwaveAuthState.Loading -> "Checking…"
+                is com.prism.music.data.everwave.EverwaveAuthState.SignedIn -> auth.email ?: tr(R.string.everwave_ps_signed_in)
+                is com.prism.music.data.everwave.EverwaveAuthState.AwaitingEmailConfirmation -> tr(R.string.everwave_accounts_confirm_email)
+                is com.prism.music.data.everwave.EverwaveAuthState.Loading -> tr(R.string.everwave_accounts_checking)
                 is com.prism.music.data.everwave.EverwaveAuthState.SignedOut -> tr(R.string.tv_not_signed_in)
             }
             LinkRow(tr(R.string.everwave_private_space), value = everwaveSummary, info = tr(R.string.everwave_private_space_info)) {
@@ -219,18 +221,20 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
         // "Sign in again", and none of them says "Spotify". Connected by the sign-in on Spotify's page (1.8.7.5), only
         // what that sign-in can read shows.
         val session = c.spotify.bySession
-        val spotifyTitled = spotifyConnection is Spotify.Connection.Connected || (session && spotifyConnection == Spotify.Connection.Revoked)
+        // A try at the listener's own app from a signed-in page: the sign-in's rows stay (the sheet lives among them).
+        val trying = session && spotifyConnection == Spotify.Connection.Waiting
+        val spotifyTitled = spotifyConnection is Spotify.Connection.Connected || trying || (session && spotifyConnection == Spotify.Connection.Revoked)
         val spotifyInfo = when {
             !spotifyTitled -> null
             session -> tr(R.string.spot_session_about)
             else -> tr(R.string.spot_about)
         }
         group(if (spotifyTitled) tr(R.string.spotify) else null, key = tr(R.string.spotify), info = spotifyInfo) {
-            when (val conn = spotifyConnection) {
-                is Spotify.Connection.Connected -> {
-                    SpotifyFeatureRows(session)
-                    SpotifyDisconnectRow(conn.name, session)
-                }
+            val conn = spotifyConnection
+            if (conn is Spotify.Connection.Connected || trying) {
+                SpotifyFeatureRows(session)
+                SpotifyDisconnectRow((conn as? Spotify.Connection.Connected)?.name ?: c.spotify.store.userName, session)
+            } else when (conn) {
                 Spotify.Connection.Revoked -> if (session) {
                     LinkRow(tr(R.string.spot_session_sign_in_again), value = tr(R.string.spot_session_signed_out), info = tr(R.string.spot_session_signed_out_info)) { nav.go(SPOTIFY_BEFORE) }
                     SpotifyDisconnectRow(null, session = true)
@@ -257,6 +261,9 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
             // #597: after three failed tries it stops; this starts three more.
             if (signedIn && s.discordPresence && discordState == DiscordPresence.State.FAILED) {
                 LinkRow(tr(R.string.try_again), action = true) { c.discord.tryAgain() }
+            }
+            if (signedIn && s.discordPresence && discordState == DiscordPresence.State.SIGNED_OUT) {
+                LinkRow(tr(R.string.spot_session_sign_in_again), action = true) { nav.go(Routes.DISCORD_LOGIN) }
             }
             if (signedIn) LinkRow(tr(R.string.sign_out_of_discord), info = tr(R.string.forgets_the_sign_in_on_this), action = true) {
                 c.settings.setDiscordPresence(false)
@@ -301,16 +308,7 @@ internal fun SpotifyCanvasOfferSheet(onAnswer: (turnOn: Boolean) -> Unit) {
 /** What [SpotifyCanvasOfferSheet] holds under its title (apart, so it's tested without a sheet's window). */
 @Composable
 internal fun SpotifyCanvasOfferContent(onAnswer: (turnOn: Boolean) -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).testTag("spot_canvas_offer")) {
-        Text(
-            tr(R.string.spot_canvas_offer_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = 16.dp),
-        )
-        PrismButton(onClick = { onAnswer(true) }, modifier = Modifier.fillMaxWidth().testTag("spot_canvas_offer_on")) { Text(tr(R.string.turn_on)) }
-        PrismTextButton(onClick = { onAnswer(false) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("spot_canvas_offer_not_now")) {
-            Text(tr(R.string.not_now))
-        }
-    }
+    OfferContent("spot_canvas_offer", tr(R.string.spot_canvas_offer_text), tr(R.string.turn_on), "spot_canvas_offer_on", onAnswer)
 }
 
 /**
@@ -326,13 +324,19 @@ internal fun PlaylistMirrorOfferSheet(onAnswer: (turnOn: Boolean) -> Unit) {
 /** What [PlaylistMirrorOfferSheet] holds under its title (apart, so it's tested without a sheet's window). */
 @Composable
 internal fun PlaylistMirrorOfferContent(onAnswer: (turnOn: Boolean) -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).testTag("mirror_offer")) {
+    OfferContent("mirror_offer", tr(R.string.mirror_offer_text), tr(R.string.mirror_offer_yes), "mirror_offer_yes", onAnswer)
+}
+
+/** A one-time question in a sheet: [text], then [yes] and Not now. */
+@Composable
+private fun OfferContent(tag: String, text: String, yes: String, yesTag: String, onAnswer: (turnOn: Boolean) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).testTag(tag)) {
         Text(
-            tr(R.string.mirror_offer_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 16.dp),
         )
-        PrismButton(onClick = { onAnswer(true) }, modifier = Modifier.fillMaxWidth().testTag("mirror_offer_yes")) { Text(tr(R.string.mirror_offer_yes)) }
-        PrismTextButton(onClick = { onAnswer(false) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("mirror_offer_not_now")) {
+        PrismButton(onClick = { onAnswer(true) }, modifier = Modifier.fillMaxWidth().testTag(yesTag)) { Text(yes) }
+        PrismTextButton(onClick = { onAnswer(false) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("${tag}_not_now")) {
             Text(tr(R.string.not_now))
         }
     }
@@ -509,7 +513,8 @@ private fun SpotifyConnectSheet(reconnect: Boolean, onDismiss: () -> Unit) {
                 }
             }
         }
-        (connection as? Spotify.Connection.Failed)?.let { ConnectSheetText(it.message) }
+        val connectError by spotify.connectError.collectAsState()
+        ((connection as? Spotify.Connection.Failed)?.message ?: connectError)?.let { ConnectSheetText(it) }
     }
 }
 

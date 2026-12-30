@@ -108,7 +108,7 @@ class SharedPlaylistsViewModelTest {
             return playlistsToReturn
         }
 
-        override suspend fun fetchTracks(playlistId: String): List<SharedPlaylistTrack> {
+        override suspend fun fetchTracks(playlistId: String, setAsActive: Boolean): List<SharedPlaylistTrack> {
             fetchError?.let { throw it }
             val list = tracksToReturn[playlistId].orEmpty()
             tracksByPlaylist.value = tracksByPlaylist.value + (playlistId to list)
@@ -541,8 +541,8 @@ class SharedPlaylistsViewModelTest {
             tracksToReturn = mapOf("pl-2" to listOf(track("r2", 1024.0)))
         }
         val gatedRepo = object : SharedPlaylistRepository by baseRepo {
-            override suspend fun fetchTracks(playlistId: String): List<SharedPlaylistTrack> {
-                return if (playlistId == "pl-1") pl1Gate.await() else baseRepo.fetchTracks(playlistId)
+            override suspend fun fetchTracks(playlistId: String, setAsActive: Boolean): List<SharedPlaylistTrack> {
+                return if (playlistId == "pl-1") pl1Gate.await() else baseRepo.fetchTracks(playlistId, setAsActive)
             }
         }
         val vm = SharedPlaylistsViewModel(auth, spaceRepo, gatedRepo)

@@ -57,6 +57,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
+import android.content.Context
+import java.io.File
 
 private val page = SettingsPageId.BACKUP_ABOUT
 
@@ -89,14 +91,19 @@ fun BackupAboutPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
         checkNow = { c.updates.checkNow() },
         shareDiagnostics = {
             scope.launch {
-                val file = withContext(Dispatchers.IO) {
+                sendDiagnostics(context) {
                     AudioDiagnostics.export(context, diagnosticsAbout(AudioDiagnostics.about(c), AudioDiagnostics.canvas(c), SelfTestText.last))
                 }
-                val uri = FileProvider.getUriForFile(context, "${context.packageName}.share", file)
-                context.startActivity(Intent.createChooser(diagnosticsShareIntent(uri), tr(R.string.share_diagnostics)))
             }
         },
     )
+}
+
+/** Writes the diagnostics file ([export]) and opens the share sheet with it. A full phone can't write it: nothing opens. */
+internal suspend fun sendDiagnostics(context: Context, export: suspend () -> File) {
+    val file = withContext(Dispatchers.IO) { runCatching { export() }.getOrNull() } ?: return
+    val uri = FileProvider.getUriForFile(context, "${context.packageName}.share", file)
+    context.startActivity(Intent.createChooser(diagnosticsShareIntent(uri), tr(R.string.share_diagnostics)))
 }
 
 /**
@@ -364,9 +371,9 @@ val backupAboutIndex: List<SettingEntry> by lazy {
         SettingEntry(page, backup, tr(R.string.back_up), tr(R.string.backup_export_save_move_new_phone)),
         SettingEntry(page, backup, tr(R.string.restore_from_a_backup), tr(R.string.import_move_new_phone)),
         // "Your data stays here" is the group's ⓘ now: its words still find About.
-        SettingEntry(page, about, tr(R.string.everwave_app_version), "version ${com.prism.music.BuildConfig.VERSION_NAME}"),
-        SettingEntry(page, about, tr(R.string.check_for_updates), "update release github version"),
-        SettingEntry(page, about, tr(R.string.open_source_licenses), tr(R.string.license_gpl) + " " + tr(R.string.app_name) + " version privacy " + tr(R.string.your_data_stays_here)),
+        SettingEntry(page, about, tr(R.string.everwave_app_version), tr(R.string.everwave_backup_app_version_keywords, com.prism.music.BuildConfig.VERSION_NAME)),
+        SettingEntry(page, about, tr(R.string.check_for_updates), tr(R.string.everwave_backup_check_updates_keywords)),
+        SettingEntry(page, about, tr(R.string.open_source_licenses), tr(R.string.license_gpl) + " " + tr(R.string.app_name) + " " + tr(R.string.everwave_backup_licenses_keywords) + " " + tr(R.string.your_data_stays_here)),
         SettingEntry(page, diagnostics, tr(R.string.selftest_title), tr(R.string.selftest_keywords)),
         SettingEntry(page, diagnostics, tr(R.string.playback_diagnostics), tr(R.string.stutter_judder_skip_glitch_lag_bluetooth) + " " + tr(R.string.a_log_for_tracking_down_stutters)),
         // The two crash rows show while a crash is kept on the phone (not a setting to turn on).

@@ -143,16 +143,13 @@ internal fun PrivateSpaceContent(
         val hasPartner = (state.space?.members?.size ?: 0) > 1
         AlertDialog(
             onDismissRequest = { leaveDialogOpen = false },
-            title = { Text("Leave Private Space?") },
+            title = { Text(tr(R.string.everwave_ps_leave_title)) },
             text = {
                 Text(
                     when {
-                        isCreator && hasPartner ->
-                            "Leaving removes you from this Private Space. Your partner will automatically become the creator, and any active invitation will be revoked."
-                        !hasPartner ->
-                            "You are the only member. Leaving will delete this Private Space."
-                        else ->
-                            "Leaving removes you from this Private Space. You will need a new invitation to rejoin."
+                        isCreator && hasPartner -> tr(R.string.everwave_ps_leave_creator_body)
+                        !hasPartner -> tr(R.string.everwave_ps_leave_only_member_body)
+                        else -> tr(R.string.everwave_ps_leave_member_body)
                     },
                 )
             },
@@ -163,16 +160,16 @@ internal fun PrivateSpaceContent(
                         vm.leaveSpace()
                     },
                     enabled = !state.busy,
-                ) { Text("Leave") }
+                ) { Text(tr(R.string.everwave_ps_leave_confirm)) }
             },
             dismissButton = {
-                PrismTextButton(onClick = { leaveDialogOpen = false }) { Text("Cancel") }
+                PrismTextButton(onClick = { leaveDialogOpen = false }) { Text(tr(R.string.everwave_ps_cancel)) }
             },
         )
     }
 
     SettingsPageScaffold(
-        title = "Everwave Account & Space",
+        title = tr(R.string.everwave_ps_title),
         bottomPadding = bottomPadding,
         showBack = showBack,
     ) {
@@ -209,7 +206,7 @@ internal fun PrivateSpaceContent(
                     ) {
                         CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.width(12.dp))
-                        Text("Checking Everwave session…", style = MaterialTheme.typography.bodyMedium)
+                        Text(tr(R.string.everwave_ps_checking_session), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
@@ -217,7 +214,7 @@ internal fun PrivateSpaceContent(
             is EverwaveAuthState.SignedOut,
             is EverwaveAuthState.AwaitingEmailConfirmation,
             -> {
-                group("Everwave account") {
+                group(tr(R.string.everwave_ps_account_group)) {
                     AuthCard(
                         awaitingEmail = (auth as? EverwaveAuthState.AwaitingEmailConfirmation)?.email,
                         initialCreateMode = initialCreateMode,
@@ -230,14 +227,14 @@ internal fun PrivateSpaceContent(
             }
 
             is EverwaveAuthState.SignedIn -> {
-                group("Everwave account") {
+                group(tr(R.string.everwave_ps_account_group)) {
                     Column(Modifier.fillMaxWidth().padding(16.dp).testTag("everwave:account"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            auth.email ?: "Signed in",
+                            auth.email ?: tr(R.string.everwave_ps_signed_in),
                             style = MaterialTheme.typography.titleSmall,
                         )
                         Text(
-                            "Independent of YouTube Music. Your local music and playback work with or without an Everwave account.",
+                            tr(R.string.everwave_ps_account_independent),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -248,10 +245,10 @@ internal fun PrivateSpaceContent(
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             PrismOutlinedButton(onClick = vm::refreshSignedInData, enabled = !state.busy) {
-                                Text("Refresh")
+                                Text(tr(R.string.everwave_ps_refresh))
                             }
                             PrismTextButton(onClick = vm::signOut, enabled = !state.busy) {
-                                Text("Sign out")
+                                Text(tr(R.string.everwave_ps_sign_out))
                             }
                         }
                         if (onboarding && onContinueOnboarding != null) {
@@ -260,7 +257,7 @@ internal fun PrivateSpaceContent(
                                 enabled = !state.busy,
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                Text("Continue")
+                                Text(tr(R.string.everwave_ps_continue))
                             }
                         }
                     }
@@ -274,13 +271,13 @@ internal fun PrivateSpaceContent(
                         ) {
                             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(12.dp))
-                            Text("Loading Private Space…", style = MaterialTheme.typography.bodyMedium)
+                            Text(tr(R.string.everwave_ps_loading_space), style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                 } else {
                     val space = state.space
                     if (space == null) {
-                        group("Create or join a Private Space") {
+                        group(tr(R.string.everwave_ps_create_or_join_group)) {
                             NoSpaceCard(
                                 busy = state.busy,
                                 onCreate = vm::createSpace,
@@ -288,19 +285,26 @@ internal fun PrivateSpaceContent(
                             )
                         }
                     } else {
-                        group("Private Space") {
+                        group(tr(R.string.everwave_ps_space_group)) {
                             Column(Modifier.fillMaxWidth().padding(16.dp).testTag("everwave:space"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 Text(space.name, style = MaterialTheme.typography.titleMedium)
                                 Text(
-                                    "Your role: ${if (space.isCreator) "Creator" else "Member"} · ${space.members.size}/2 members",
+                                    tr(
+                                        R.string.everwave_ps_role_summary,
+                                        tr(if (space.isCreator) R.string.everwave_ps_role_creator else R.string.everwave_ps_role_member),
+                                        space.members.size,
+                                    ),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 space.members.forEach { member ->
-                                    val you = if (member.isCurrentUser) " (You)" else ""
-                                    val roleLabel = if (member.role == SpaceRole.CREATOR) "Creator" else "Member"
+                                    val roleLabel = tr(if (member.role == SpaceRole.CREATOR) R.string.everwave_ps_role_creator else R.string.everwave_ps_role_member)
                                     Text(
-                                        "• ${member.displayName}$you — $roleLabel",
+                                        tr(
+                                            if (member.isCurrentUser) R.string.everwave_ps_member_row_you else R.string.everwave_ps_member_row,
+                                            member.displayName,
+                                            roleLabel,
+                                        ),
                                         style = MaterialTheme.typography.bodyMedium,
                                     )
                                 }
@@ -310,14 +314,14 @@ internal fun PrivateSpaceContent(
                                         onClick = { nav.go(Routes.SHARED_PLAYLISTS) },
                                         enabled = !state.busy,
                                     ) {
-                                        Text("Shared Playlists")
+                                        Text(tr(R.string.shared_playlists))
                                     }
                                 }
                                 PrismOutlinedButton(
                                     onClick = { leaveDialogOpen = true },
                                     enabled = !state.busy,
                                 ) {
-                                    Text("Leave Private Space")
+                                    Text(tr(R.string.everwave_ps_leave_button))
                                 }
                             }
                         }
@@ -377,7 +381,7 @@ internal fun PrivateSpaceContent(
                         }
 
                         if (space.isCreator) {
-                            group("Invitations") {
+                            group(tr(R.string.everwave_ps_invitations_group)) {
                                 CreatorInvitationCard(
                                     memberCount = space.members.size,
                                     active = state.activeInvitation,
@@ -388,18 +392,18 @@ internal fun PrivateSpaceContent(
                                     onCopyToken = { token ->
                                         val cleanToken = token.trim()
                                         val clipboard = context.getSystemService(ClipboardManager::class.java)
-                                        clipboard?.setPrimaryClip(ClipData.newPlainText("Invitation code", cleanToken))
-                                        Toast.makeText(context, "Invitation code copied", Toast.LENGTH_SHORT).show()
+                                        clipboard?.setPrimaryClip(ClipData.newPlainText(tr(R.string.everwave_ps_invitation_clip_label), cleanToken))
+                                        Toast.makeText(context, tr(R.string.everwave_ps_invitation_copied), Toast.LENGTH_SHORT).show()
                                     },
                                     onShareToken = { token ->
                                         val send = Intent(Intent.ACTION_SEND).apply {
                                             type = "text/plain"
                                             putExtra(
                                                 Intent.EXTRA_TEXT,
-                                                "Join my Everwave Private Space with this single-use token:\n${token.trim()}",
+                                                tr(R.string.everwave_ps_share_token_message, token.trim()),
                                             )
                                         }
-                                        context.startActivity(Intent.createChooser(send, "Share Private Space invitation"))
+                                        context.startActivity(Intent.createChooser(send, tr(R.string.everwave_ps_share_chooser_title)))
                                     },
                                 )
                             }
@@ -427,17 +431,17 @@ private fun AuthCard(
 
     Column(Modifier.fillMaxWidth().padding(16.dp).testTag("everwave:auth"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            if (createMode) "Create an Everwave Account" else "Sign in to Everwave",
+            tr(if (createMode) R.string.everwave_ps_create_account_title else R.string.everwave_ps_sign_in_title),
             style = MaterialTheme.typography.titleMedium,
         )
         Text(
-            "Optional. Needed only for Private Spaces; YouTube Music sign-in and local playback remain independent.",
+            tr(R.string.everwave_ps_auth_optional_info),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (awaitingEmail != null) {
             Text(
-                "A confirmation email was sent to $awaitingEmail. Confirm it, then sign in below.",
+                tr(R.string.everwave_ps_confirmation_sent, awaitingEmail),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -445,7 +449,7 @@ private fun AuthCard(
         PrismTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Email") },
+            label = { Text(tr(R.string.everwave_ps_email_label)) },
             singleLine = true,
             enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
@@ -453,7 +457,7 @@ private fun AuthCard(
         PrismTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password") },
+            label = { Text(tr(R.string.everwave_ps_password_label)) },
             singleLine = true,
             enabled = !busy,
             visualTransformation = PasswordVisualTransformation(),
@@ -463,7 +467,7 @@ private fun AuthCard(
             PrismTextField(
                 value = displayName,
                 onValueChange = { if (it.length <= EverwaveErrors.MAX_DISPLAY_NAME) displayName = it },
-                label = { Text("Display name (optional, max ${EverwaveErrors.MAX_DISPLAY_NAME})") },
+                label = { Text(tr(R.string.everwave_ps_display_name_optional, EverwaveErrors.MAX_DISPLAY_NAME)) },
                 singleLine = true,
                 enabled = !busy,
                 modifier = Modifier.fillMaxWidth(),
@@ -474,13 +478,13 @@ private fun AuthCard(
                 onClick = { if (createMode) onSignUp(email, password, displayName) else onSignIn(email, password) },
                 enabled = !busy,
             ) {
-                Text(if (createMode) "Create account" else "Sign in")
+                Text(tr(if (createMode) R.string.everwave_ps_create_account_button else R.string.everwave_ps_sign_in_button))
             }
             PrismTextButton(
                 onClick = { createMode = !createMode },
                 enabled = !busy,
             ) {
-                Text(if (createMode) "Already have an account?" else "Create account")
+                Text(tr(if (createMode) R.string.everwave_ps_already_have_account else R.string.everwave_ps_create_account_button))
             }
         }
         if (onSkipOnboarding != null) {
@@ -488,7 +492,7 @@ private fun AuthCard(
                 onClick = onSkipOnboarding,
                 enabled = !busy,
             ) {
-                Text("Skip for now")
+                Text(tr(R.string.everwave_bg_skip))
             }
         }
     }
@@ -505,7 +509,7 @@ private fun ProfileEditor(
         PrismTextField(
             value = draft,
             onValueChange = { if (it.length <= EverwaveErrors.MAX_DISPLAY_NAME) draft = it },
-            label = { Text("Display name (max ${EverwaveErrors.MAX_DISPLAY_NAME} chars)") },
+            label = { Text(tr(R.string.everwave_ps_display_name_max, EverwaveErrors.MAX_DISPLAY_NAME)) },
             singleLine = true,
             enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
@@ -514,7 +518,7 @@ private fun ProfileEditor(
             onClick = { onSave(draft) },
             enabled = !busy && draft.trim().isNotEmpty() && draft.trim() != currentName,
         ) {
-            Text("Save display name")
+            Text(tr(R.string.everwave_ps_save_display_name))
         }
     }
 }
@@ -530,14 +534,14 @@ private fun NoSpaceCard(
 
     Column(Modifier.fillMaxWidth().padding(16.dp).testTag("everwave:no_space"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            "You do not belong to a Private Space yet. Create one for two members, or join with an invitation token.",
+            tr(R.string.everwave_ps_no_space_info),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         PrismTextField(
             value = spaceName,
             onValueChange = { if (it.length <= EverwaveErrors.MAX_SPACE_NAME) spaceName = it },
-            label = { Text("Space name (optional)") },
+            label = { Text(tr(R.string.everwave_ps_space_name_label)) },
             singleLine = true,
             enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
@@ -546,13 +550,13 @@ private fun NoSpaceCard(
             onClick = { onCreate(spaceName) },
             enabled = !busy,
         ) {
-            Text("Create Private Space")
+            Text(tr(R.string.everwave_ps_create_space_button))
         }
         Spacer(Modifier.height(4.dp))
         PrismTextField(
             value = inviteToken,
             onValueChange = { inviteToken = it },
-            label = { Text("Invitation token") },
+            label = { Text(tr(R.string.everwave_ps_invitation_token_label)) },
             singleLine = true,
             enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
@@ -561,7 +565,7 @@ private fun NoSpaceCard(
             onClick = { onJoin(inviteToken) },
             enabled = !busy && inviteToken.isNotBlank(),
         ) {
-            Text("Join Private Space")
+            Text(tr(R.string.everwave_ps_join_space_button))
         }
     }
 }
@@ -584,20 +588,20 @@ private fun CreatorInvitationCard(
     Column(Modifier.fillMaxWidth().padding(16.dp).testTag("everwave:invitations"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (memberCount >= 2) {
             Text(
-                "This Private Space is full (2/2 members). No new invitations can be created.",
+                tr(R.string.everwave_ps_space_full),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             return@Column
         }
 
-        Text("Invitation expiry", style = MaterialTheme.typography.labelLarge)
+        Text(tr(R.string.everwave_ps_invitation_expiry), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ttlOptions.forEach { mins ->
                 PrismChip(
                     selected = ttl == mins,
                     onClick = { ttl = mins },
-                    label = "$mins min",
+                    label = tr(R.string.everwave_ps_expiry_minutes, mins),
                 )
             }
         }
@@ -607,21 +611,21 @@ private fun CreatorInvitationCard(
                 onClick = { onCreate(ttl) },
                 enabled = !busy,
             ) {
-                Text(if (active.hasActive) "Replace invitation" else "Generate invitation")
+                Text(tr(if (active.hasActive) R.string.everwave_ps_replace_invitation else R.string.everwave_ps_generate_invitation))
             }
             if (active.hasActive) {
                 PrismOutlinedButton(
                     onClick = onRevoke,
                     enabled = !busy,
                 ) {
-                    Text("Revoke")
+                    Text(tr(R.string.everwave_ps_revoke))
                 }
             }
         }
 
         if (active.hasActive && active.expiresAt != null) {
             Text(
-                "Active invitation expires at: ${active.expiresAt}",
+                tr(R.string.everwave_ps_active_invitation_expires, active.expiresAt),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -629,7 +633,7 @@ private fun CreatorInvitationCard(
 
         if (generated != null) {
             Text(
-                "Token (shown once — copy or share now):",
+                tr(R.string.everwave_ps_token_shown_once),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -642,13 +646,13 @@ private fun CreatorInvitationCard(
                     onClick = { onCopyToken(generated.token) },
                     enabled = !busy,
                 ) {
-                    Text("Copy invitation code")
+                    Text(tr(R.string.everwave_ps_copy_invitation_code))
                 }
                 PrismOutlinedButton(
                     onClick = { onShareToken(generated.token) },
                     enabled = !busy,
                 ) {
-                    Text("Share invitation token")
+                    Text(tr(R.string.everwave_ps_share_invitation_token))
                 }
             }
         }

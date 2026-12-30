@@ -3,6 +3,7 @@ package com.prism.music.ui.screens.everwave
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.prism.music.R
 import com.prism.music.data.everwave.ActiveInvitationStatus
 import com.prism.music.data.everwave.CreatedInvitation
 import com.prism.music.data.everwave.EverwaveAuthRepository
@@ -11,6 +12,7 @@ import com.prism.music.data.everwave.EverwaveErrors
 import com.prism.music.data.everwave.EverwaveProfile
 import com.prism.music.data.everwave.PrivateSpaceDetails
 import com.prism.music.data.everwave.PrivateSpaceRepository
+import com.prism.music.tr
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -69,31 +71,31 @@ class PrivateSpaceViewModel(
 
     fun signIn(email: String, password: String) {
         if (email.isBlank() || password.isEmpty()) {
-            _ui.update { it.copy(error = "Please enter both email and password.") }
+            _ui.update { it.copy(error = tr(R.string.everwave_private_space_error_credentials)) }
             return
         }
-        runAction("Could not sign in.") {
+        runAction(tr(R.string.everwave_private_space_error_sign_in)) {
             authRepo.signIn(email, password)
         }
     }
 
     fun signUp(email: String, password: String, displayName: String) {
         if (email.isBlank() || password.length < 6) {
-            _ui.update { it.copy(error = "Enter a valid email and a password of at least 6 characters.") }
+            _ui.update { it.copy(error = tr(R.string.everwave_private_space_error_sign_up_validation)) }
             return
         }
-        runAction("Could not create your Everwave account.") {
+        runAction(tr(R.string.everwave_private_space_error_create_account)) {
             authRepo.signUp(email, password, displayName)
             if (authRepo.authState.value is EverwaveAuthState.AwaitingEmailConfirmation) {
                 _ui.update {
-                    it.copy(statusMessage = "Check your email to confirm your Everwave account, then sign in.")
+                    it.copy(statusMessage = tr(R.string.everwave_private_space_status_confirm_email))
                 }
             }
         }
     }
 
     fun signOut() {
-        runAction("Could not sign out.") {
+        runAction(tr(R.string.everwave_private_space_error_sign_out)) {
             authRepo.signOut()
             _ui.update {
                 it.copy(
@@ -101,7 +103,7 @@ class PrivateSpaceViewModel(
                     space = null,
                     activeInvitation = ActiveInvitationStatus(hasActive = false),
                     generatedInvitation = null,
-                    statusMessage = "Signed out of Everwave.",
+                    statusMessage = tr(R.string.everwave_private_space_status_signed_out),
                 )
             }
         }
@@ -133,7 +135,7 @@ class PrivateSpaceViewModel(
                 _ui.update {
                     it.copy(
                         loadingSpace = false,
-                        error = EverwaveErrors.friendlyMessage(err, "Couldn't load your Private Space."),
+                        error = EverwaveErrors.friendlyMessage(err, tr(R.string.everwave_shared_playlist_error_load_space)),
                     )
                 }
             }
@@ -144,18 +146,18 @@ class PrivateSpaceViewModel(
         val clean = name.trim()
         if (clean.isEmpty() || clean.length > EverwaveErrors.MAX_DISPLAY_NAME) {
             _ui.update {
-                it.copy(error = "Display name must be between 1 and ${EverwaveErrors.MAX_DISPLAY_NAME} characters.")
+                it.copy(error = tr(R.string.everwave_private_space_error_display_name_length, EverwaveErrors.MAX_DISPLAY_NAME))
             }
             return
         }
-        runAction("Couldn't update display name.") {
+        runAction(tr(R.string.everwave_private_space_error_update_display_name)) {
             val updated = spaceRepo.updateDisplayName(clean)
             val space = spaceRepo.fetchCurrentSpace()
             _ui.update {
                 it.copy(
                     profile = updated,
                     space = space ?: it.space,
-                    statusMessage = "Display name updated.",
+                    statusMessage = tr(R.string.everwave_private_space_status_display_name_updated),
                 )
             }
         }
@@ -164,10 +166,10 @@ class PrivateSpaceViewModel(
     fun createSpace(name: String) {
         val trimmed = name.trim()
         if (trimmed.length > EverwaveErrors.MAX_SPACE_NAME) {
-            _ui.update { it.copy(error = "Space name must be at most ${EverwaveErrors.MAX_SPACE_NAME} characters.") }
+            _ui.update { it.copy(error = tr(R.string.everwave_private_space_error_space_name_length, EverwaveErrors.MAX_SPACE_NAME)) }
             return
         }
-        runAction("Couldn't create Private Space.") {
+        runAction(tr(R.string.everwave_private_space_error_create_space)) {
             val space = spaceRepo.createSpace(trimmed.ifEmpty { null })
             _ui.update {
                 it.copy(
@@ -175,7 +177,7 @@ class PrivateSpaceViewModel(
                     activeInvitation = ActiveInvitationStatus(hasActive = false),
                     generatedInvitation = null,
                     backgroundSetupPromptPending = space != null,
-                    statusMessage = "Private Space created.",
+                    statusMessage = tr(R.string.everwave_private_space_status_space_created),
                 )
             }
         }
@@ -183,10 +185,10 @@ class PrivateSpaceViewModel(
 
     fun redeemInvitation(token: String) {
         if (token.isBlank()) {
-            _ui.update { it.copy(error = "Paste an invitation token to join a Private Space.") }
+            _ui.update { it.copy(error = tr(R.string.everwave_private_space_error_empty_token)) }
             return
         }
-        runAction("Couldn't join Private Space.") {
+        runAction(tr(R.string.everwave_private_space_error_join_space)) {
             val space = spaceRepo.redeemInvitation(token)
             _ui.update {
                 it.copy(
@@ -194,7 +196,7 @@ class PrivateSpaceViewModel(
                     activeInvitation = ActiveInvitationStatus(hasActive = false),
                     generatedInvitation = null,
                     backgroundSetupPromptPending = space != null,
-                    statusMessage = "Joined Private Space.",
+                    statusMessage = tr(R.string.everwave_private_space_status_joined_space),
                 )
             }
         }
@@ -207,17 +209,17 @@ class PrivateSpaceViewModel(
     fun createInvitation(ttlMinutes: Int) {
         val current = _ui.value.space
         if (current?.isCreator != true) {
-            _ui.update { it.copy(error = "Only the space creator can generate invitations.") }
+            _ui.update { it.copy(error = tr(R.string.everwave_private_space_error_creator_only_create_invite)) }
             return
         }
-        runAction("Couldn't create invitation.") {
+        runAction(tr(R.string.everwave_private_space_error_create_invite)) {
             val created = spaceRepo.createInvitation(ttlMinutes)
             val active = spaceRepo.getActiveInvitation()
             _ui.update {
                 it.copy(
                     generatedInvitation = created,
                     activeInvitation = active,
-                    statusMessage = "Invitation created. Share it now — it is only shown once.",
+                    statusMessage = tr(R.string.everwave_private_space_status_invite_created),
                 )
             }
         }
@@ -225,24 +227,24 @@ class PrivateSpaceViewModel(
 
     fun revokeInvitation() {
         if (_ui.value.space?.isCreator != true) {
-            _ui.update { it.copy(error = "Only the space creator can revoke invitations.") }
+            _ui.update { it.copy(error = tr(R.string.everwave_private_space_error_creator_only_revoke_invite)) }
             return
         }
-        runAction("Couldn't revoke invitation.") {
+        runAction(tr(R.string.everwave_private_space_error_revoke_invite)) {
             spaceRepo.revokeInvitation()
             val active = spaceRepo.getActiveInvitation()
             _ui.update {
                 it.copy(
                     generatedInvitation = null,
                     activeInvitation = active,
-                    statusMessage = "Active invitation revoked.",
+                    statusMessage = tr(R.string.everwave_private_space_status_invite_revoked),
                 )
             }
         }
     }
 
     fun leaveSpace() {
-        runAction("Couldn't leave Private Space.") {
+        runAction(tr(R.string.everwave_private_space_error_leave_space)) {
             spaceRepo.leaveSpace()
             val space = spaceRepo.fetchCurrentSpace()
             _ui.update {
@@ -250,7 +252,7 @@ class PrivateSpaceViewModel(
                     space = space,
                     activeInvitation = ActiveInvitationStatus(hasActive = false),
                     generatedInvitation = null,
-                    statusMessage = "You left the Private Space.",
+                    statusMessage = tr(R.string.everwave_private_space_status_left_space),
                 )
             }
         }
