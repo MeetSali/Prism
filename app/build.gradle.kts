@@ -26,8 +26,8 @@ android {
         applicationId = "com.meetsali.everwave"
         minSdk = 26
         targetSdk = 36
-        versionCode = 75
-        versionName = "1.9.2"
+        versionCode = 76
+        versionName = "1.9.3"
         vectorDrawables { useSupportLibrary = true }
         // The name under the launcher icon; a side-by-side build (below) is called "Everwave Dev" so it can't be mistaken for Everwave.
         manifestPlaceholders["appLabel"] = "@string/app_name"
